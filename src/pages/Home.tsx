@@ -6,12 +6,13 @@ import InstagramFeedCarousel from "@/components/InstagramFeedCarousel";
 import Testimonials from "@/components/Testimonials";
 import GoogleReviews from "@/components/GoogleReviews";
 import ReviewLinks from "@/components/ReviewLinks";
-import heroImage from "@/assets/hero-moving.jpg";
 import residentialImage from "@/assets/residential-moving.jpg";
 import commercialImage from "@/assets/commercial-moving.jpg";
 import storageImage from "@/assets/storage-services.jpg";
 import BackToTopButton from "@/components/BackToTopButton";
 import { areas } from "@/areas";
+import MovingDayStory, { QUOTE_ANCHOR } from "@/components/moving-day/MovingDayStory";
+import QuoteForm from "@/components/QuoteForm";
 
 const Home = () => {
   const services = [
@@ -74,33 +75,33 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative h-[650px] md:h-[720px] flex items-center justify-center overflow-hidden">
-        <div 
-          className="absolute inset-0 z-0"
-          style={{
-            backgroundImage: `linear-gradient(rgba(10, 43, 83, 0.7), rgba(31, 97, 94, 0.7)), url(${heroImage})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center 40%',
-          }}
-        />
-        <div className="relative z-10 container mx-auto px-4 text-center text-white">
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-center leading-tight mb-8 text-white">
-            Moving United{" "}
-            <br className="hidden sm:block" />
-            <span className="block text-white">Your Move, Our Mission</span>
-          </h1>
-          <p className="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">
-            Professional moving services for homes and businesses in Toronto, York Region and nearby. 
-            We handle your belongings with care.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" asChild className="bg-white text-primary hover:bg-white/90">
-              <Link to="/contact">Get Free Quote</Link>
-            </Button>
-            <Button size="lg" asChild className="bg-primary text-white hover:bg-primary/90">
-              <Link to="/services">Our Services</Link>
-            </Button>
+      {/* Moving day story: scroll through a moving day, ending at the quote form */}
+      <MovingDayStory />
+
+      {/* Quote form: the last stop of the story */}
+      <section id={QUOTE_ANCHOR} className="scroll-mt-20 py-20 bg-gradient-to-b from-primary to-secondary">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
+            <div className="lg:col-span-2 text-white">
+              <h2 className="text-4xl font-bold mb-4">Get your free moving quote</h2>
+              <p className="text-xl text-white/85 mb-6">
+                Tell us where you're moving from, where you're going and when. We'll get back to you
+                quickly with a clear, no-obligation estimate.
+              </p>
+              <ul className="space-y-3 text-lg">
+                {["Free estimates", "Licensed & insured movers", "Packing, wrapping and assembly"].map((f) => (
+                  <li key={f} className="flex items-center gap-3">
+                    <CheckCircle className="h-6 w-6 flex-shrink-0" /> {f}
+                  </li>
+                ))}
+              </ul>
+              <a href="tel:4375058275" className="mt-8 inline-flex items-center gap-2 text-lg font-semibold underline">
+                <Phone className="h-5 w-5" /> Prefer to talk? 437-505-8275
+              </a>
+            </div>
+            <Card className="lg:col-span-3 p-6 md:p-8">
+              <QuoteForm />
+            </Card>
           </div>
         </div>
       </section>
