@@ -1,17 +1,18 @@
 // Light version of the story for phones, older devices and visitors who
-// prefer reduced motion: real photos that cross-fade, plus a van on a road.
+// prefer reduced motion: stills from the moving day film that cross-fade,
+// plus a van on a road.
 import { Truck } from "lucide-react";
-import heroImage from "@/assets/hero-moving.jpg";
-import packingImage from "@/assets/fragile.jpg";
-import loadingImage from "@/assets/residential-moving.jpg";
-import arrivalImage from "@/assets/bigmove.jpg";
+import packingImage from "@/assets/moving-day/scene-1.jpg";
+import loadingImage from "@/assets/moving-day/scene-2.jpg";
+import driveImage from "@/assets/moving-day/scene-3.jpg";
+import arrivalImage from "@/assets/moving-day/scene-4.jpg";
 import { chapters } from "./story";
 
 const photos: Record<string, string> = {
-  intro: heroImage,
+  intro: driveImage,
   packing: packingImage,
   loading: loadingImage,
-  drive: heroImage,
+  drive: driveImage,
   arrival: arrivalImage,
   quote: arrivalImage,
 };
@@ -24,7 +25,7 @@ const StoryFallback = ({ active, progress }: { active: number; progress: number 
         className="absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none"
         style={{
           opacity: i === active ? 1 : 0,
-          backgroundImage: `linear-gradient(rgba(10, 43, 83, 0.55), rgba(31, 97, 94, 0.55)), url(${photos[c.id]})`,
+          backgroundImage: `linear-gradient(rgba(10, 43, 83, 0.25), rgba(31, 97, 94, 0.35)), url(${photos[c.id]})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
