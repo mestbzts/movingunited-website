@@ -1,7 +1,7 @@
 // The 3D moving day world. Loaded lazily, in the browser only, so it never
 // slows down the first paint or the pre-rendered HTML.
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { memo, useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import * as THREE from "three";
 import logoUrl from "@/assets/moving-united-logo.png";
 import { clamp01, easeInOut, easeOutBack, range, smooth } from "./story";
@@ -29,6 +29,19 @@ const TOON = (() => {
   return t;
 })();
 const INK_MAT = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+const BLOB_MAT = new THREE.MeshBasicMaterial({ color: "#1c2a1c", transparent: true, opacity: 0.22, depthWrite: false });
+
+// One shared toon material per colour keeps the GPU state changes down.
+const toonCache = new Map<string, THREE.MeshToonMaterial>();
+const toon = (color: string) => {
+  let m = toonCache.get(color);
+  if (!m) {
+    m = new THREE.MeshToonMaterial({ color, gradientMap: TOON });
+    toonCache.set(color, m);
+  }
+  return m;
+};
+const T = ({ c }: { c: string }) => <primitive object={toon(c)} attach="material" />;
 
 // Inverted-hull outline for a box of the given size (a fixed line width).
 const Ink = ({ s, w = 0.035 }: { s: [number, number, number]; w?: number }) => (
@@ -193,34 +206,34 @@ const House = ({
   return (
     <group position={[x, 0, -2]}>
       {/* floor */}
-      <mesh position={[0, 0.03, 0]} receiveShadow>
+      <mesh position={[0, 0.03, 0]}>
         <boxGeometry args={[6, 0.06, 5]} />
-        <meshToonMaterial gradientMap={TOON} color="#c9a57a" />
+        <T c="#c9a57a" />
       </mesh>
       {/* back + side walls: the front is open like a doll house */}
-      <mesh position={[0, 1.5, -2.45]} castShadow receiveShadow>
+      <mesh position={[0, 1.5, -2.45]}>
         <boxGeometry args={[6, 3, 0.1]} />
-        <meshToonMaterial gradientMap={TOON} color={wall} />
+        <T c={wall} />
         <Ink s={[6, 3, 0.1]} />
       </mesh>
       {[-2.95, 2.95].map((wx) => (
-        <mesh key={wx} position={[wx, 1.5, 0]} castShadow receiveShadow>
+        <mesh key={wx} position={[wx, 1.5, 0]}>
           <boxGeometry args={[0.1, 3, 5]} />
-          <meshToonMaterial gradientMap={TOON} color={wall} />
+          <T c={wall} />
           <Ink s={[0.1, 3, 5]} />
         </mesh>
       ))}
       {/* front corner pillars and lintel */}
       {[-2.75, 2.75].map((wx) => (
-        <mesh key={wx} position={[wx, 1.5, 2.45]} castShadow>
+        <mesh key={wx} position={[wx, 1.5, 2.45]}>
           <boxGeometry args={[0.5, 3, 0.1]} />
-          <meshToonMaterial gradientMap={TOON} color={trim} />
+          <T c={trim} />
           <Ink s={[0.5, 3, 0.1]} />
         </mesh>
       ))}
-      <mesh position={[0, 2.85, 2.45]} castShadow>
+      <mesh position={[0, 2.85, 2.45]}>
         <boxGeometry args={[6, 0.3, 0.1]} />
-        <meshToonMaterial gradientMap={TOON} color={trim} />
+        <T c={trim} />
         <Ink s={[6, 0.3, 0.1]} />
       </mesh>
       {/* windows on the back wall */}
@@ -236,18 +249,18 @@ const House = ({
         </mesh>
       ))}
       {/* roof */}
-      <mesh position={[0, 3, -2.6]} castShadow>
+      <mesh position={[0, 3, -2.6]}>
         <extrudeGeometry args={[roofShape, { depth: 5.2, bevelEnabled: false }]} />
         <meshToonMaterial gradientMap={TOON} color={roof} side={THREE.DoubleSide} />
       </mesh>
-      <mesh position={[1.8, 4.2, -1.2]} castShadow>
+      <mesh position={[1.8, 4.2, -1.2]}>
         <boxGeometry args={[0.5, 1.1, 0.5]} />
-        <meshToonMaterial gradientMap={TOON} color="#8a5a44" />
+        <T c="#8a5a44" />
       </mesh>
       {/* path to the road */}
-      <mesh position={[0, 0.02, 3.4]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <mesh position={[0, 0.02, 3.4]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[1.4, 2]} />
-        <meshToonMaterial gradientMap={TOON} color="#d8d2c4" />
+        <T c="#d8d2c4" />
       </mesh>
     </group>
   );
@@ -257,35 +270,35 @@ const Decor = ({ x, refs }: { x: number; refs: MutableRefObject<(THREE.Group | n
   <>
     {/* lamp */}
     <group ref={(g) => (refs.current[0] = g)} position={[x + 2.2, 0, -3.9]}>
-      <mesh position={[0, 0.7, 0]} castShadow>
+      <mesh position={[0, 0.7, 0]}>
         <cylinderGeometry args={[0.04, 0.04, 1.4]} />
-        <meshToonMaterial gradientMap={TOON} color="#333" />
+        <T c="#333" />
       </mesh>
-      <mesh position={[0, 1.45, 0]} castShadow>
+      <mesh position={[0, 1.45, 0]}>
         <coneGeometry args={[0.3, 0.35, 16, 1, true]} />
         <meshToonMaterial gradientMap={TOON} color="#f1e3c3" side={THREE.DoubleSide} />
       </mesh>
     </group>
     {/* plant */}
     <group ref={(g) => (refs.current[1] = g)} position={[x - 2.3, 0, -1.3]}>
-      <mesh position={[0, 0.2, 0]} castShadow>
+      <mesh position={[0, 0.2, 0]}>
         <cylinderGeometry args={[0.2, 0.15, 0.4, 12]} />
-        <meshToonMaterial gradientMap={TOON} color="#b5643c" />
+        <T c="#b5643c" />
       </mesh>
-      <mesh position={[0, 0.65, 0]} castShadow>
+      <mesh position={[0, 0.65, 0]}>
         <icosahedronGeometry args={[0.35, 0]} />
-        <meshToonMaterial gradientMap={TOON} color="#3f8f4f" />
+        <T c="#3f8f4f" />
       </mesh>
     </group>
     {/* picture frame */}
     <group ref={(g) => (refs.current[2] = g)} position={[x + 0.3, 1.8, -4.38]}>
       <mesh>
         <boxGeometry args={[1.2, 0.8, 0.05]} />
-        <meshToonMaterial gradientMap={TOON} color={NAVY} />
+        <T c={NAVY} />
       </mesh>
       <mesh position={[0, 0, 0.03]}>
         <planeGeometry args={[1.05, 0.65]} />
-        <meshToonMaterial gradientMap={TOON} color="#9ad0c9" />
+        <T c="#9ad0c9" />
       </mesh>
     </group>
   </>
@@ -333,33 +346,52 @@ type MoverRig = {
   arms: (THREE.Group | null)[];
 };
 
-// Stick-figure mover: round white head, navy cap, teal tee, ink-line limbs.
-const Mover = ({ rig, face }: { rig: MoverRig; face: THREE.Texture }) => (
-  <group ref={(g) => (rig.root = g)}>
+// Stick figure like the film: round white head, ink-line limbs. The crew wear
+// navy caps and teal tees; the family get hair and their own colours.
+const Mover = ({
+  rig,
+  face,
+  shirt = TEAL,
+  hair,
+  scale = 1,
+  position,
+}: {
+  rig: MoverRig;
+  face: THREE.Texture;
+  shirt?: string;
+  hair?: string;
+  scale?: number;
+  position?: [number, number, number];
+}) => (
+  <group ref={(g) => (rig.root = g)} scale={scale} position={position}>
+    {/* soft contact shadow instead of real-time shadows */}
+    <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} material={BLOB_MAT}>
+      <circleGeometry args={[0.32, 16]} />
+    </mesh>
     {/* legs swing from the hips */}
     {[-0.09, 0.09].map((x, i) => (
       <group key={x} ref={(g) => (rig.legs[i] = g)} position={[x, 0.8, 0]}>
-        <mesh position={[0, -0.38, 0]} castShadow>
+        <mesh position={[0, -0.38, 0]}>
           <cylinderGeometry args={[0.035, 0.035, 0.76, 8]} />
           <meshBasicMaterial color={INK} />
         </mesh>
-        <mesh position={[0, -0.76, 0.06]} castShadow>
+        <mesh position={[0, -0.76, 0.06]}>
           <boxGeometry args={[0.12, 0.08, 0.22]} />
-          <meshToonMaterial gradientMap={TOON} color="#ffffff" />
+          <T c="#ffffff" />
           <Ink s={[0.12, 0.08, 0.22]} w={0.015} />
         </mesh>
       </group>
     ))}
     {/* tee shirt */}
-    <mesh position={[0, 1.05, 0]} castShadow>
+    <mesh position={[0, 1.05, 0]}>
       <boxGeometry args={[0.4, 0.5, 0.24]} />
-      <meshToonMaterial gradientMap={TOON} color={TEAL} />
+      <T c={shirt} />
       <Ink s={[0.4, 0.5, 0.24]} w={0.02} />
     </mesh>
     {/* arms swing from the shoulders */}
     {[-0.24, 0.24].map((x, i) => (
       <group key={x} ref={(g) => (rig.arms[i] = g)} position={[x, 1.24, 0]}>
-        <mesh position={[0, -0.3, 0]} castShadow>
+        <mesh position={[0, -0.3, 0]}>
           <cylinderGeometry args={[0.03, 0.03, 0.6, 8]} />
           <meshBasicMaterial color={INK} />
         </mesh>
@@ -371,228 +403,342 @@ const Mover = ({ rig, face }: { rig: MoverRig; face: THREE.Texture }) => (
     ))}
     {/* head, face and cap */}
     <group position={[0, 1.62, 0]}>
-      <mesh castShadow>
-        <sphereGeometry args={[0.28, 24, 18]} />
-        <meshToonMaterial gradientMap={TOON} color="#ffffff" />
+      <mesh>
+        <sphereGeometry args={[0.28, 20, 14]} />
+        <T c="#ffffff" />
       </mesh>
       <InkSphere r={0.28} w={0.02} />
       <mesh position={[0, -0.06, 0.29]}>
         <planeGeometry args={[0.36, 0.36]} />
         <meshBasicMaterial map={face} transparent depthWrite={false} />
       </mesh>
-      <mesh position={[0, 0.11, 0]} rotation={[-0.2, 0, 0]} castShadow>
-        <sphereGeometry args={[0.295, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshToonMaterial gradientMap={TOON} color={NAVY} />
-      </mesh>
-      <mesh position={[0, 0.14, 0.3]} rotation={[0.2, 0, 0]}>
-        <boxGeometry args={[0.34, 0.03, 0.2]} />
-        <meshToonMaterial gradientMap={TOON} color={NAVY} />
-      </mesh>
+      {hair ? (
+        <mesh position={[0, 0.06, -0.03]} rotation={[-0.35, 0, 0]}>
+          <sphereGeometry args={[0.3, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <T c={hair} />
+        </mesh>
+      ) : (
+        <>
+          <mesh position={[0, 0.11, 0]} rotation={[-0.2, 0, 0]}>
+            <sphereGeometry args={[0.295, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+            <T c={NAVY} />
+          </mesh>
+          <mesh position={[0, 0.14, 0.3]} rotation={[0.2, 0, 0]}>
+            <boxGeometry args={[0.34, 0.03, 0.2]} />
+            <T c={NAVY} />
+          </mesh>
+        </>
+      )}
     </group>
   </group>
 );
 
+// White box truck like the film: tall cargo box with the logo, a separate
+// cab, a roll-up back door and a loading ramp.
 const Van = ({
   groupRef,
   wheelRefs,
-  doorRefs,
+  doorRef,
+  rampRef,
 }: {
   groupRef: MutableRefObject<THREE.Group | null>;
   wheelRefs: MutableRefObject<(THREE.Mesh | null)[]>;
-  doorRefs: MutableRefObject<(THREE.Group | null)[]>;
+  doorRef: MutableRefObject<THREE.Mesh | null>;
+  rampRef: MutableRefObject<THREE.Group | null>;
 }) => {
   const decal = useMemo(makeVanDecal, []);
-  useEffect(() => () => decal.dispose(), [decal]);
+  const decalMat = useMemo(() => new THREE.MeshToonMaterial({ map: decal, gradientMap: TOON }), [decal]);
+  useEffect(
+    () => () => {
+      decal.dispose();
+      decalMat.dispose();
+    },
+    [decal, decalMat]
+  );
   return (
     <group ref={groupRef} position={[VAN_START_X, 0, ROAD_Z]}>
+      <mesh position={[-0.1, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]} material={BLOB_MAT}>
+        <planeGeometry args={[5, 2.4]} />
+      </mesh>
       {/* cargo box */}
-      <mesh position={[-0.55, 1.35, 0]} castShadow>
-        <boxGeometry args={[3.6, 1.9, 1.9]} />
-        <meshToonMaterial gradientMap={TOON} color="#ffffff" />
-        <Ink s={[3.6, 1.9, 1.9]} w={0.03} />
+      <mesh position={[-0.6, 1.6, 0]}>
+        <boxGeometry args={[3.5, 2.3, 2]} />
+        <T c="#ffffff" />
+        <Ink s={[3.5, 2.3, 2]} w={0.03} />
+      </mesh>
+      {/* logo panels on both sides */}
+      <mesh position={[-0.6, 1.62, 1.005]} material={decalMat}>
+        <planeGeometry args={[3.3, 1.24 * (3.3 / 3.4)]} />
+      </mesh>
+      <mesh position={[-0.6, 1.62, -1.005]} rotation={[0, Math.PI, 0]} material={decalMat}>
+        <planeGeometry args={[3.3, 1.24 * (3.3 / 3.4)]} />
       </mesh>
       {/* cab */}
-      <mesh position={[1.65, 0.95, 0]} castShadow>
-        <boxGeometry args={[0.9, 1.1, 1.9]} />
-        <meshToonMaterial gradientMap={TOON} color="#ffffff" />
-        <Ink s={[0.9, 1.1, 1.9]} w={0.03} />
+      <mesh position={[1.7, 1.05, 0]}>
+        <boxGeometry args={[1.0, 1.3, 1.9]} />
+        <T c="#ffffff" />
+        <Ink s={[1.0, 1.3, 1.9]} w={0.03} />
       </mesh>
-      <mesh position={[1.62, 1.75, 0]} rotation={[0, 0, -0.45]} castShadow>
-        <boxGeometry args={[0.95, 0.6, 1.86]} />
-        <meshToonMaterial gradientMap={TOON} color="#ffffff" />
-        <Ink s={[0.95, 0.6, 1.86]} w={0.03} />
+      <mesh position={[2.205, 1.3, 0]}>
+        <boxGeometry args={[0.02, 0.55, 1.6]} />
+        <T c="#33475c" />
       </mesh>
-      {/* windscreen and side windows */}
-      <mesh position={[1.86, 1.72, 0]} rotation={[0, 0, -0.45]}>
-        <boxGeometry args={[0.6, 0.5, 1.88]} />
-        <meshToonMaterial gradientMap={TOON} color="#2a3c4f" />
+      {[0.955, -0.955].map((z) => (
+        <mesh key={z} position={[1.78, 1.32, z]}>
+          <boxGeometry args={[0.6, 0.45, 0.02]} />
+          <T c="#33475c" />
+        </mesh>
+      ))}
+      {/* grille, bumper, chassis */}
+      <mesh position={[2.21, 0.72, 0]}>
+        <boxGeometry args={[0.04, 0.3, 1.2]} />
+        <T c="#2a2d33" />
       </mesh>
-      {/* bumper + chassis stripe */}
       <mesh position={[0.1, 0.42, 0]}>
-        <boxGeometry args={[4.75, 0.22, 1.95]} />
-        <meshToonMaterial gradientMap={TOON} color="#3a3f46" />
+        <boxGeometry args={[4.6, 0.2, 1.7]} />
+        <T c="#2a2d33" />
       </mesh>
-      {/* brand decals on both sides */}
-      <mesh position={[-0.55, 1.35, 0.96]}>
-        <planeGeometry args={[3.4, 1.27]} />
-        <meshToonMaterial gradientMap={TOON} map={decal} />
-      </mesh>
-      <mesh position={[-0.55, 1.35, -0.96]} rotation={[0, Math.PI, 0]}>
-        <planeGeometry args={[3.4, 1.27]} />
-        <meshToonMaterial gradientMap={TOON} map={decal} />
-      </mesh>
-      {/* headlights */}
-      <mesh position={[2.11, 0.85, 0.6]}>
-        <boxGeometry args={[0.02, 0.16, 0.3]} />
-        <meshToonMaterial gradientMap={TOON} color="#fff6d6" emissive="#fff1b8" emissiveIntensity={0.6} />
-      </mesh>
-      <mesh position={[2.11, 0.85, -0.6]}>
-        <boxGeometry args={[0.02, 0.16, 0.3]} />
-        <meshToonMaterial gradientMap={TOON} color="#fff6d6" emissive="#fff1b8" emissiveIntensity={0.6} />
-      </mesh>
+      {[0.65, -0.65].map((z) => (
+        <mesh key={z} position={[2.22, 0.92, z]}>
+          <boxGeometry args={[0.02, 0.14, 0.26]} />
+          <meshBasicMaterial color="#fff3c4" />
+        </mesh>
+      ))}
       {/* wheels */}
       {[
-        [-1.5, 0.98],
-        [-1.5, -0.98],
-        [1.4, 0.98],
-        [1.4, -0.98],
+        [-1.5, 0.92],
+        [-1.5, -0.92],
+        [1.55, 0.92],
+        [1.55, -0.92],
       ].map(([wx, wz], i) => (
         <mesh
           key={i}
           ref={(m) => (wheelRefs.current[i] = m)}
-          position={[wx, 0.36, wz]}
+          position={[wx, 0.38, wz]}
           rotation={[Math.PI / 2, 0, 0]}
-          castShadow
+         
         >
-          <cylinderGeometry args={[0.36, 0.36, 0.26, 18]} />
-          <meshToonMaterial gradientMap={TOON} color="#1d1f22" />
+          <cylinderGeometry args={[0.38, 0.38, 0.28, 14]} />
+          <T c="#1d1f22" />
         </mesh>
       ))}
-      {/* rear doors hinge on the outer edges */}
-      {[1, -1].map((side, i) => (
-        <group
-          key={side}
-          ref={(g) => (doorRefs.current[i] = g)}
-          position={[-VAN_REAR, 1.35, 0.95 * side]}
-        >
-          <mesh position={[0, 0, -0.475 * side]} castShadow>
-            <boxGeometry args={[0.05, 1.85, 0.93]} />
-            <meshToonMaterial gradientMap={TOON} color="#f4f4f4" />
-            <Ink s={[0.05, 1.85, 0.93]} w={0.02} />
-          </mesh>
-        </group>
-      ))}
+      {/* dark cargo opening, revealed as the door rolls up */}
+      <mesh position={[-VAN_REAR - 0.005, 1.6, 0]} rotation={[0, -Math.PI / 2, 0]}>
+        <planeGeometry args={[1.85, 2.15]} />
+        <meshBasicMaterial color="#3b3a38" />
+      </mesh>
+      {/* roll-up door: scales up towards the roof */}
+      <mesh ref={doorRef} position={[-VAN_REAR - 0.02, 1.6, 0]}>
+        <boxGeometry args={[0.04, 2.15, 1.85]} />
+        <T c="#eeeeee" />
+      </mesh>
+      {/* ramp, hinged at the cargo floor */}
+      <group ref={rampRef} position={[-VAN_REAR, 0.5, 0]} visible={false}>
+        <mesh position={[-0.9, 0, 0]}>
+          <boxGeometry args={[1.8, 0.05, 1.0]} />
+          <T c="#a9b0b8" />
+          <Ink s={[1.8, 0.05, 1.0]} w={0.015} />
+        </mesh>
+      </group>
     </group>
   );
 };
 
+// Draws many copies of one shape in a single call.
+const Instances = ({
+  geometry,
+  color,
+  items,
+  basic,
+}: {
+  geometry: THREE.BufferGeometry;
+  color?: string;
+  items: { p: [number, number, number]; s?: [number, number, number]; r?: [number, number, number]; c?: string }[];
+  basic?: boolean;
+}) => {
+  const mesh = useMemo(() => {
+    const mat = basic
+      ? new THREE.MeshBasicMaterial({ color: color ?? "#ffffff" })
+      : new THREE.MeshToonMaterial({ color: color ?? "#ffffff", gradientMap: TOON });
+    const m = new THREE.InstancedMesh(geometry, mat, items.length);
+    const o = new THREE.Object3D();
+    const c = new THREE.Color();
+    items.forEach((it, i) => {
+      o.position.set(...it.p);
+      o.scale.set(...(it.s ?? [1, 1, 1]));
+      o.rotation.set(...(it.r ?? [0, 0, 0]));
+      o.updateMatrix();
+      m.setMatrixAt(i, o.matrix);
+      if (it.c) m.setColorAt(i, c.set(it.c));
+    });
+    m.frustumCulled = false;
+    return m;
+  }, [geometry, color, items, basic,]);
+  useEffect(
+    () => () => {
+      (mesh.material as THREE.Material).dispose();
+      mesh.dispose();
+    },
+    [mesh]
+  );
+  return <primitive object={mesh} />;
+};
+
+const BRIDGE = { start: 18, end: 34 };
+
 const Environment = () => {
-  const trees = useMemo(() => {
-    const list: [number, number, number][] = [];
+  const geo = useMemo(
+    () => ({
+      box: new THREE.BoxGeometry(1, 1, 1),
+      plane: new THREE.PlaneGeometry(1, 1),
+      trunk: new THREE.CylinderGeometry(0.12, 0.16, 1, 6),
+      cone: new THREE.ConeGeometry(0.8, 1.9, 7),
+      blossom: new THREE.IcosahedronGeometry(1, 1),
+      puff: new THREE.SphereGeometry(1, 12, 8),
+      rod: new THREE.CylinderGeometry(1, 1, 1, 5),
+    }),
+    []
+  );
+  useEffect(() => () => Object.values(geo).forEach((g) => g.dispose()), [geo]);
+
+  const scenery = useMemo(() => {
+    const trunks: { p: [number, number, number] }[] = [];
+    const pines: { p: [number, number, number]; c: string }[] = [];
+    const blossoms: { p: [number, number, number]; c: string }[] = [];
+    let i = 0;
     for (let x = -14; x <= 66; x += 4.5) {
       if (Math.abs(x - OLD_HOUSE_X) < 4 || Math.abs(x - NEW_HOUSE_X) < 4) continue;
-      list.push([x + ((x * 7) % 3) * 0.4, 0, 7.6 + ((x * 3) % 2)]);
-      if (x < 12 || x > 42) list.push([x + 1.5, 0, -6.5 - ((x * 5) % 3)]);
+      if (x > BRIDGE.start - 2 && x < BRIDGE.end + 2) continue; // water under the bridge
+      const spots: [number, number][] = [[x + ((x * 7) % 3) * 0.4, 7.6 + ((x * 3) % 2)]];
+      if (x < 12 || x > 40) spots.push([x + 1.5, -6.5 - ((x * 5) % 3)]);
+      for (const [tx, tz] of spots) {
+        trunks.push({ p: [tx, 0.5, tz] });
+        if (tx > 40) blossoms.push({ p: [tx, 1.8, tz], c: i % 2 ? "#f6b6cc" : "#f19bb8" });
+        else pines.push({ p: [tx, 1.6, tz], c: i % 3 ? "#3f8a52" : "#5aa05f" });
+        i++;
+      }
     }
-    return list;
-  }, []);
-  const buildings = useMemo(() => {
-    const list: { pos: [number, number, number]; size: [number, number, number]; color: string }[] = [];
-    const colors = ["#9fb4c7", "#c7cdd3", "#7f97ad", "#d8c9b4", "#a6b9b5"];
-    let i = 0;
-    for (let x = 14; x <= 40; x += 2.6) {
-      const h = 4 + ((i * 37) % 11);
-      list.push({ pos: [x, h / 2, -9 - (i % 3)], size: [2.2, h, 2.2], color: colors[i % colors.length] });
-      i++;
+    const towers: { p: [number, number, number]; s: [number, number, number]; c: string }[] = [];
+    const colors = ["#9fb4c7", "#c9cfd6", "#7f97ad", "#e2cdb4", "#a6b9b5", "#b7a7c9"];
+    let k = 0;
+    // the skyline sits across the river, behind the bridge
+    for (let x = 12; x <= 42; x += 2.2) {
+      const h = 5 + ((k * 37) % 14);
+      towers.push({ p: [x, h / 2, -24 - (k % 3) * 1.8], s: [2, h, 2], c: colors[k % colors.length] });
+      k++;
     }
-    return list;
+    const dashes: { p: [number, number, number]; s: [number, number, number]; r: [number, number, number] }[] = [];
+    for (let x = -16; x <= 70; x += 2) dashes.push({ p: [x, 0.035, ROAD_Z], s: [0.9, 0.1, 1], r: [-Math.PI / 2, 0, 0] });
+    const clouds: { p: [number, number, number]; s: [number, number, number] }[] = [];
+    [
+      [-6, 12, -26, 1.4],
+      [12, 14, -30, 1.8],
+      [28, 13, -28, 1.5],
+      [46, 12, -26, 1.7],
+      [62, 14, -30, 1.3],
+    ].forEach(([cx, cy, cz, k2]) => {
+      [
+        [0, 0, 0, 1.4],
+        [1.5, -0.2, 0.2, 1.1],
+        [-1.5, -0.3, 0, 1],
+        [0.6, 0.6, -0.2, 1],
+      ].forEach(([px, py, pz, r]) =>
+        clouds.push({ p: [cx + px * k2, cy + py * k2, cz + pz * k2], s: [r * k2, r * 0.7 * k2, r * 0.8 * k2] })
+      );
+    });
+    // suspension bridge: hangers between the main cables and the deck
+    const hangers: { p: [number, number, number]; s: [number, number, number] }[] = [];
+    const cableY = (x: number) => {
+      const mid = (BRIDGE.start + BRIDGE.end) / 2;
+      const half = (BRIDGE.end - BRIDGE.start) / 2;
+      return 1.6 + 5.4 * Math.pow((x - mid) / half, 2);
+    };
+    for (let x = BRIDGE.start + 0.5; x < BRIDGE.end; x += 1) {
+      for (const z of [ROAD_Z - 2.1, ROAD_Z + 2.1]) {
+        const top = cableY(x);
+        hangers.push({ p: [x, (top + 0.3) / 2, z], s: [0.025, top - 0.3, 0.025] });
+      }
+    }
+    const cables = [ROAD_Z - 2.1, ROAD_Z + 2.1].map((z) => {
+      const pts: THREE.Vector3[] = [];
+      for (let x = BRIDGE.start - 3; x <= BRIDGE.end + 3; x += 0.5) pts.push(new THREE.Vector3(x, cableY(x), z));
+      return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.05, 5, false);
+    });
+    return { trunks, pines, blossoms, towers, dashes, clouds, hangers, cables };
   }, []);
-  const dashes = useMemo(() => {
-    const list: number[] = [];
-    for (let x = -16; x <= 70; x += 2) list.push(x);
-    return list;
-  }, []);
+  useEffect(() => () => scenery.cables.forEach((c) => c.dispose()), [scenery]);
+
+  const mid = (BRIDGE.start + BRIDGE.end) / 2;
   return (
     <>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[25, 0, 0]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[25, 0, 0]}>
         <planeGeometry args={[160, 80]} />
-        <meshToonMaterial gradientMap={TOON} color="#9ccf7f" />
+        <T c="#9ccf7f" />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[25, 0.01, ROAD_Z]} receiveShadow>
+      {/* river under the bridge */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[mid, 0.012, -10]}>
+        <planeGeometry args={[BRIDGE.end - BRIDGE.start + 2, 70]} />
+        <T c="#5fb0d6" />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[25, 0.02, ROAD_Z]}>
         <planeGeometry args={[110, 3.4]} />
-        <meshToonMaterial gradientMap={TOON} color="#4a4f57" />
+        <T c="#4a4f57" />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[25, 0.015, ROAD_Z - 2.1]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[25, 0.025, ROAD_Z - 2.1]}>
         <planeGeometry args={[110, 0.8]} />
-        <meshToonMaterial gradientMap={TOON} color="#d8d2c4" />
+        <T c="#d8d2c4" />
       </mesh>
-      {dashes.map((x) => (
-        <mesh key={x} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.02, ROAD_Z]}>
-          <planeGeometry args={[0.9, 0.1]} />
-          <meshBasicMaterial color="#f3e6a1" />
+      <Instances geometry={geo.plane} color="#f3e6a1" items={scenery.dashes} basic />
+      <Instances geometry={geo.trunk} color="#7b5236" items={scenery.trunks} />
+      <Instances geometry={geo.cone} items={scenery.pines} />
+      <Instances geometry={geo.blossom} items={scenery.blossoms} />
+      <Instances geometry={geo.box} items={scenery.towers} />
+      <Instances geometry={geo.puff} items={scenery.clouds} />
+      {/* bridge: rails, two towers, main cables and hangers */}
+      {[ROAD_Z - 2.1, ROAD_Z + 2.1].map((z) => (
+        <mesh key={z} position={[mid, 0.35, z]}>
+          <boxGeometry args={[BRIDGE.end - BRIDGE.start + 6, 0.3, 0.12]} />
+          <T c="#c0392b" />
+          <Ink s={[BRIDGE.end - BRIDGE.start + 6, 0.3, 0.12]} w={0.02} />
         </mesh>
       ))}
-      {trees.map(([x, y, z], i) => (
-        <group key={i} position={[x, y, z]}>
-          <mesh position={[0, 0.5, 0]} castShadow>
-            <cylinderGeometry args={[0.12, 0.16, 1, 8]} />
-            <meshToonMaterial gradientMap={TOON} color="#7b5236" />
-          </mesh>
-          {x > 40 ? (
-            // cherry blossoms around the new home
-            <mesh position={[0, 1.8, 0]} castShadow>
-              <icosahedronGeometry args={[1, 1]} />
-              <meshToonMaterial gradientMap={TOON} color={i % 2 ? "#f6b6cc" : "#f19bb8"} />
+      {[BRIDGE.start, BRIDGE.end].map((x) => (
+        <group key={x} position={[x, 0, ROAD_Z]}>
+          {[-2.1, 2.1].map((z) => (
+            <mesh key={z} position={[0, 3.6, z]}>
+              <boxGeometry args={[0.45, 7.2, 0.45]} />
+              <T c="#c0392b" />
+              <Ink s={[0.45, 7.2, 0.45]} w={0.03} />
             </mesh>
-          ) : (
-            <mesh position={[0, 1.6, 0]} castShadow>
-              <coneGeometry args={[0.8, 1.9, 8]} />
-              <meshToonMaterial gradientMap={TOON} color={i % 3 ? "#3f8a52" : "#5aa05f"} />
-            </mesh>
-          )}
-        </group>
-      ))}
-      {buildings.map((b, i) => (
-        <mesh key={i} position={b.pos} castShadow receiveShadow>
-          <boxGeometry args={b.size} />
-          <meshToonMaterial gradientMap={TOON} color={b.color} />
-        </mesh>
-      ))}
-      {/* soft anime clouds */}
-      {[
-        [-6, 12, -26, 1.4],
-        [12, 14, -30, 1.8],
-        [30, 13, -28, 1.5],
-        [48, 12, -26, 1.7],
-        [62, 14, -30, 1.3],
-      ].map(([cx, cy, cz, k], i) => (
-        <group key={i} position={[cx, cy, cz]} scale={k}>
-          {[
-            [0, 0, 0, 1.4],
-            [1.5, -0.2, 0.2, 1.1],
-            [-1.5, -0.3, 0, 1],
-            [0.6, 0.6, -0.2, 1],
-          ].map(([px, py, pz, r], j) => (
-            <mesh key={j} position={[px, py, pz]} scale={[1, 0.7, 0.8]}>
-              <sphereGeometry args={[r, 16, 12]} />
-              <meshToonMaterial gradientMap={TOON} color="#ffffff" />
+          ))}
+          {[5.2, 7].map((y) => (
+            <mesh key={y} position={[0, y, 0]}>
+              <boxGeometry args={[0.35, 0.35, 4.6]} />
+              <T c="#c0392b" />
+              <Ink s={[0.35, 0.35, 4.6]} w={0.03} />
             </mesh>
           ))}
         </group>
       ))}
+      {scenery.cables.map((g, i) => (
+        <mesh key={i} geometry={g}>
+          <meshBasicMaterial color="#8e2a20" />
+        </mesh>
+      ))}
+      <Instances geometry={geo.rod} color="#8e2a20" items={scenery.hangers} basic />
       {/* a tall needle tower on the skyline */}
-      <group position={[28, 0, -20]}>
+      <group position={[30, 0, -24]}>
         <mesh position={[0, 9, 0]}>
-          <cylinderGeometry args={[0.25, 0.7, 18, 10]} />
-          <meshToonMaterial gradientMap={TOON} color="#b9c2cb" />
+          <cylinderGeometry args={[0.25, 0.7, 18, 8]} />
+          <T c="#b9c2cb" />
         </mesh>
         <mesh position={[0, 13.5, 0]}>
-          <sphereGeometry args={[1, 16, 12]} />
-          <meshToonMaterial gradientMap={TOON} color="#9aa6b2" />
+          <sphereGeometry args={[1, 12, 8]} />
+          <T c="#9aa6b2" />
         </mesh>
         <mesh position={[0, 20, 0]}>
-          <cylinderGeometry args={[0.06, 0.2, 9, 8]} />
-          <meshToonMaterial gradientMap={TOON} color="#c9d0d6" />
+          <cylinderGeometry args={[0.06, 0.2, 9, 6]} />
+          <T c="#c9d0d6" />
         </mesh>
       </group>
     </>
@@ -620,7 +766,7 @@ const camKeys: Key[] = [
 const keyPose = (k: Key, pos: THREE.Vector3, look: THREE.Vector3) => {
   if ("follow" in k) {
     const x = vanX(k.p);
-    pos.set(x - 5, 2.9, 10.5);
+    pos.set(x - 6.5, 3.6, 12.5);
     look.set(x + 1, 1.1, ROAD_Z - 1);
   } else {
     pos.set(...k.pos);
@@ -654,19 +800,23 @@ const World = ({ progress, registerInvalidate }: Omit<Props, "onReady">) => {
 
   const van = useRef<THREE.Group | null>(null);
   const wheels = useRef<(THREE.Mesh | null)[]>([]);
-  const doors = useRef<(THREE.Group | null)[]>([]);
+  const door = useRef<THREE.Mesh | null>(null);
+  const ramp = useRef<THREE.Group | null>(null);
+  const family = useMemo<MoverRig[]>(() => [0, 1, 2].map(() => ({ root: null, legs: [], arms: [] })), []);
   const itemRefs = useRef<(THREE.Group | null)[]>([]);
   const sofaMat = useRef<THREE.MeshToonMaterial | null>(null);
   const rigs = useMemo<MoverRig[]>(() => [0, 1].map(() => ({ root: null, legs: [], arms: [] })), []);
   const moverPrev = useRef([v3(), v3()]);
   const face = useMemo(makeFace, []);
   const boxTexture = useMemo(makeBoxTexture, []);
+  const boxMat = useMemo(() => new THREE.MeshToonMaterial({ map: boxTexture, gradientMap: TOON }), [boxTexture]);
   useEffect(
     () => () => {
       face.dispose();
       boxTexture.dispose();
+      boxMat.dispose();
     },
-    [face, boxTexture]
+    [face, boxTexture, boxMat]
   );
   const oldDecor = useRef<(THREE.Group | null)[]>([]);
   const newDecor = useRef<(THREE.Group | null)[]>([]);
@@ -797,8 +947,29 @@ const World = ({ progress, registerInvalidate }: Omit<Props, "onReady">) => {
       smooth(range(p, 0.27, 0.285)) * (1 - smooth(range(p, 0.462, 0.474))),
       smooth(range(p, 0.705, 0.725))
     );
-    doors.current.forEach((d, i) => {
-      if (d) d.rotation.y = (i === 0 ? 1 : -1) * doorOpen * 1.9;
+    // roll-up door slides into the roof, then the ramp swings down
+    if (door.current) {
+      door.current.scale.y = Math.max(0.05, 1 - doorOpen * 0.95);
+      door.current.position.y = 1.6 + (2.15 * (1 - door.current.scale.y)) / 2;
+    }
+    if (ramp.current) {
+      const r = smooth(range(doorOpen, 0.4, 1));
+      ramp.current.visible = r > 0.01;
+      // stowed upright against the door, lowered to the road at ~16 degrees
+      ramp.current.rotation.z = -(Math.PI / 2) * (1 - r) + 0.28 * r;
+    }
+
+    // the family waits at the new home and waves when the truck arrives
+    family.forEach((rig, f) => {
+      if (!rig.root) return;
+      rig.root.visible = p > 0.69;
+      rig.root.rotation.y = -0.5;
+      const wave = Math.sin(p * 520 + f) * 0.35;
+      if (rig.arms[1]) {
+        rig.arms[1].rotation.z = 2.5 + wave;
+        rig.arms[1].rotation.x = 0;
+      }
+      if (rig.arms[0]) rig.arms[0].rotation.z = -0.15;
     });
 
     // boxes and sofa
@@ -864,7 +1035,8 @@ const World = ({ progress, registerInvalidate }: Omit<Props, "onReady">) => {
     if (newWindows.current) newWindows.current.emissiveIntensity = smooth(range(p, 0.88, 0.95)) * 0.9;
 
     // light: morning to golden hour
-    const dusk = smooth(range(p, 0.86, 1));
+    // the drive heads into a sunset over the bridge, as in the film
+    const dusk = smooth(range(p, 0.5, 0.66)) * 0.7 + smooth(range(p, 0.86, 1)) * 0.3;
     sky.copy(SKY_DAY).lerp(SKY_DUSK, dusk);
     if (scene.fog) (scene.fog as THREE.Fog).color.copy(sky);
     if (sun.current) {
@@ -887,43 +1059,33 @@ const World = ({ progress, registerInvalidate }: Omit<Props, "onReady">) => {
         ref={sun}
         position={[12, 14, 10]}
         intensity={1.8}
-        castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-16}
-        shadow-camera-right={16}
-        shadow-camera-top={12}
-        shadow-camera-bottom={-12}
-        shadow-camera-near={1}
-        shadow-camera-far={50}
-        shadow-bias={-0.0005}
-        shadow-normalBias={0.04}
       />
       <Environment />
-      <House x={OLD_HOUSE_X} wall="#b8674c" trim="#efe3cf" roof="#5d3a33" />
+      <House x={OLD_HOUSE_X} wall="#f1ebe0" trim="#b8674c" roof="#5d3a33" />
       <House x={NEW_HOUSE_X} wall="#f3e6cf" trim="#ffffff" roof="#7a4f3a" windowsRef={newWindows} />
       <Decor x={OLD_HOUSE_X} refs={oldDecor} />
       <Decor x={NEW_HOUSE_X} refs={newDecor} />
-      <Van groupRef={van} wheelRefs={wheels} doorRefs={doors} />
+      <Van groupRef={van} wheelRefs={wheels} doorRef={door} rampRef={ramp} />
       {items.map((it, j) => (
         <group key={j} ref={(g) => (itemRefs.current[j] = g)} position={it.house}>
           {it.sofa ? (
             <>
-              <mesh position={[0, -0.1, 0]} castShadow>
+              <mesh position={[0, -0.1, 0]}>
                 <boxGeometry args={[it.size[0], it.size[1] * 0.5, it.size[2]]} />
                 <meshToonMaterial gradientMap={TOON} ref={sofaMat} color="#7fb7b0" />
                 <Ink s={[it.size[0], it.size[1] * 0.5, it.size[2]]} w={0.02} />
               </mesh>
-              <mesh position={[0, 0.1, -it.size[2] / 2 + 0.1]} castShadow>
+              <mesh position={[0, 0.1, -it.size[2] / 2 + 0.1]}>
                 <boxGeometry args={[it.size[0], it.size[1], 0.2]} />
-                <meshToonMaterial gradientMap={TOON} color="#6aa39c" />
+                <T c="#6aa39c" />
                 <Ink s={[it.size[0], it.size[1], 0.2]} w={0.02} />
               </mesh>
             </>
           ) : (
             <>
-              <mesh castShadow receiveShadow>
+              <mesh>
                 <boxGeometry args={it.size} />
-                <meshToonMaterial gradientMap={TOON} map={boxTexture} />
+                <primitive object={boxMat} attach="material" />
                 <Ink s={it.size} w={0.018} />
               </mesh>
             </>
@@ -933,15 +1095,18 @@ const World = ({ progress, registerInvalidate }: Omit<Props, "onReady">) => {
       {[0, 1].map((m) => (
         <Mover key={m} rig={rigs[m]} face={face} />
       ))}
+      {/* the family at their new home */}
+      <Mover rig={family[0]} face={face} shirt="#ffffff" hair="#1c1c22" position={[NEW_HOUSE_X + 2.0, 0, 1.6]} />
+      <Mover rig={family[1]} face={face} shirt="#f2a7b5" hair="#3b2a22" position={[NEW_HOUSE_X + 2.8, 0, 1.3]} />
+      <Mover rig={family[2]} face={face} shirt="#ffffff" hair="#1c1c22" scale={0.65} position={[NEW_HOUSE_X + 2.4, 0, 2.0]} />
     </>
   );
 };
 
 const MovingDayScene = ({ progress, onReady, registerInvalidate }: Props) => (
   <Canvas
-    shadows
     frameloop="demand"
-    dpr={[1, 1.75]}
+    dpr={[1, 1.5]}
     camera={{ fov: 42, near: 0.1, far: 120, position: [-3, 5.5, 15] }}
     gl={{ antialias: true, powerPreference: "high-performance" }}
     onCreated={() => onReady?.()}
@@ -951,4 +1116,4 @@ const MovingDayScene = ({ progress, onReady, registerInvalidate }: Props) => (
   </Canvas>
 );
 
-export default MovingDayScene;
+export default memo(MovingDayScene);

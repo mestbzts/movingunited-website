@@ -22,9 +22,13 @@ const MovingDayStory = () => {
   const [fallbackProgress, setFallbackProgress] = useState(0);
   const [use3D, setUse3D] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+  const use3DRef = useRef(false);
+  const onSceneReady = useCallback(() => setSceneReady(true), []);
 
   useEffect(() => {
-    setUse3D(canRun3D());
+    const ok = canRun3D();
+    use3DRef.current = ok;
+    setUse3D(ok);
   }, []);
 
   const registerInvalidate = useCallback((fn: () => void) => {
@@ -44,8 +48,10 @@ const MovingDayStory = () => {
       if (p === progress.current) return;
       progress.current = p;
       invalidate.current?.();
+      // React only re-renders when the chapter changes; the 3D scene reads
+      // progress directly, so scrolling never re-renders the canvas.
       setActive(chapterAt(p));
-      setFallbackProgress(Math.round(p * 200) / 200);
+      if (!use3DRef.current) setFallbackProgress(Math.round(p * 100) / 100);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -68,7 +74,7 @@ const MovingDayStory = () => {
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         {/* background: photo version first, 3D fades in on top once ready */}
-        <StoryFallback active={active} progress={fallbackProgress} />
+        {!sceneReady && <StoryFallback active={active} progress={fallbackProgress} />}
         {use3D && (
           <div
             className="absolute inset-0 transition-opacity duration-1000"
@@ -78,7 +84,7 @@ const MovingDayStory = () => {
               <MovingDayScene
                 progress={progress}
                 registerInvalidate={registerInvalidate}
-                onReady={() => setSceneReady(true)}
+                onReady={onSceneReady}
               />
             </Suspense>
           </div>
@@ -96,7 +102,7 @@ const MovingDayStory = () => {
                   shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                 } ${shown ? "pointer-events-auto" : ""}`}
               >
-                <div className="rounded-2xl bg-white/90 dark:bg-background/90 backdrop-blur-md shadow-xl p-6 md:p-8">
+                <div className="rounded-2xl bg-white/95 dark:bg-background/95 shadow-xl p-6 md:p-8">
                   <p className="text-sm font-semibold uppercase tracking-wide text-secondary mb-2">
                     {c.eyebrow}
                   </p>
