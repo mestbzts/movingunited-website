@@ -6,11 +6,10 @@ import { Link } from "react-router-dom";
 import { ArrowDown, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import StoryFallback from "./StoryFallback";
-import { canRun3D, chapterAt, chapters, clamp01 } from "./story";
+import { QUOTE_ANCHOR, canRun3D, chapterAt, chapters, clamp01 } from "./story";
 
 const MovingDayScene = lazy(() => import("./MovingDayScene"));
 
-export const QUOTE_ANCHOR = "quote";
 
 const scrollToQuote = () =>
   document.getElementById(QUOTE_ANCHOR)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -89,7 +88,6 @@ const MovingDayStory = () => {
         <div className="pointer-events-none absolute inset-0 container mx-auto px-4 flex items-end md:items-center pb-36 md:pb-0">
           {chapters.map((c, i) => {
             const shown = i === active;
-            const Heading = c.id === "intro" ? "h1" : "h2";
             return (
               <div
                 key={c.id}
@@ -102,9 +100,9 @@ const MovingDayStory = () => {
                   <p className="text-sm font-semibold uppercase tracking-wide text-secondary mb-2">
                     {c.eyebrow}
                   </p>
-                  <Heading className="text-3xl md:text-5xl font-extrabold leading-tight text-primary mb-4">
+                  <h2 className="text-3xl md:text-5xl font-extrabold leading-tight text-primary mb-4">
                     {c.title}
-                  </Heading>
+                  </h2>
                   <p className="text-lg text-muted-foreground mb-6">{c.body}</p>
                   {(c.id === "intro" || c.id === "quote") && (
                     <div className="flex flex-col sm:flex-row gap-3">

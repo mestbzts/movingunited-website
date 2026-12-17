@@ -1,6 +1,8 @@
 // Shared timeline for the moving day story. Scroll progress runs from 0 to 1
 // across the whole story section; each chapter owns a slice of it.
 
+export const QUOTE_ANCHOR = "quote";
+
 export type Chapter = {
   id: string;
   start: number;
@@ -15,9 +17,9 @@ export const chapters: Chapter[] = [
     id: "intro",
     start: 0,
     end: 0.08,
-    eyebrow: "Toronto, York Region and nearby",
-    title: "Moving United. Your Move, Our Mission",
-    body: "Scroll to live a moving day with our crew, from the first box to the last one in your new home.",
+    eyebrow: "Scroll to begin",
+    title: "Live a moving day in 3D",
+    body: "Follow our crew from the first box to the last one in your new home.",
   },
   {
     id: "packing",

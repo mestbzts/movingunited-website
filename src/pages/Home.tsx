@@ -11,9 +11,10 @@ import commercialImage from "@/assets/commercial-moving.jpg";
 import storageImage from "@/assets/storage-services.jpg";
 import BackToTopButton from "@/components/BackToTopButton";
 import { areas } from "@/areas";
-import MovingDayStory, { QUOTE_ANCHOR } from "@/components/moving-day/MovingDayStory";
+import MovingDayStory from "@/components/moving-day/MovingDayStory";
+import { QUOTE_ANCHOR } from "@/components/moving-day/story";
 import QuoteForm from "@/components/QuoteForm";
-import MovingDayVideo from "@/components/moving-day/MovingDayVideo";
+import HeroVideo from "@/components/moving-day/HeroVideo";
 
 const Home = () => {
   const services = [
@@ -77,10 +78,10 @@ const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Moving day story: scroll through a moving day, ending at the quote form */}
-      <MovingDayStory />
+      {/* Hero: the moving day film on a floating 3D screen */}
+      <HeroVideo />
 
-      {/* Short animated film of a moving day */}
-      <MovingDayVideo />
+      <MovingDayStory />
 
       {/* Quote form: the last stop of the story */}
       <section id={QUOTE_ANCHOR} className="scroll-mt-20 py-20 bg-gradient-to-b from-primary to-secondary">

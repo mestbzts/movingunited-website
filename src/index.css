@@ -107,3 +107,13 @@ All colors MUST be HSL.
     @apply font-bold;
   }
 }
+
+/* Moving day hero: gentle float for the 3D video screen and boxes */
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes hero-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
