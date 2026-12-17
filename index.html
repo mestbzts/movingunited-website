@@ -80,44 +80,29 @@
     <noscript><style>#boot-loader{display:none!important}</style></noscript>
     <div id="boot-loader" aria-hidden="true">
       <style>
-        #boot-loader{position:fixed;inset:0;z-index:9999;background:#0a2b53;color:#f6f1e8;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .8s cubic-bezier(.7,0,.2,1);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+        #boot-loader{position:fixed;inset:0;z-index:9999;background:#0a2850;color:#f6f1e8;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .8s cubic-bezier(.7,0,.2,1);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
         #boot-loader.done{transform:translateY(-100%)}
         #boot-loader.skip{display:none}
-        #boot-loader svg{width:min(1100px,96vw);height:auto;overflow:visible}
-        #boot-loader .bl-num{margin-top:clamp(8px,3vh,28px);font-weight:800;font-size:clamp(56px,11vw,140px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(127,212,201,.8)}
+        #boot-loader video{height:min(44vh,360px);width:auto;aspect-ratio:586/664;display:block;margin-bottom:-2vh}
+        #boot-loader svg{width:min(720px,90vw);height:auto;overflow:visible}
+        @keyframes bl-walk{to{stroke-dashoffset:44}}
+        #boot-loader .bl-dash{animation:bl-walk .5s linear infinite}
+        #boot-loader .bl-num{margin-top:clamp(6px,2vh,20px);font-weight:800;font-size:clamp(48px,9vw,112px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(127,212,201,.8)}
         #boot-loader .bl-num b{color:#7fd4c9;-webkit-text-stroke:0;font-weight:800}
         #boot-loader .bl-l{position:absolute;font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,232,.6)}
         #boot-loader .bl-sub{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.25em;text-transform:uppercase;color:rgba(246,241,232,.6);margin-top:10px}
-        @keyframes bl-puff{0%{opacity:.7;transform:translate(0,0) scale(.4)}100%{opacity:0;transform:translate(-34px,-14px) scale(1.6)}}
-        #boot-loader .bl-puff{transform-box:fill-box;transform-origin:center;animation:bl-puff .9s ease-out infinite}
-        #boot-loader .bl-puff:nth-child(2){animation-delay:.3s}#boot-loader .bl-puff:nth-child(3){animation-delay:.6s}
       </style>
       <span class="bl-l" style="top:28px;left:28px">Moving United</span>
       <span class="bl-l" style="top:28px;right:28px">Toronto · GTA</span>
-      <svg viewBox="0 0 1000 300" role="presentation">
-        <!-- hills -->
-        <path d="M0 300 C150 180 260 170 380 230 S620 140 760 190 S930 210 1000 170 V300 Z" fill="#0d3563"/>
-        <g fill="#1f615e"><circle cx="210" cy="196" r="14"/><circle cx="232" cy="204" r="9"/><circle cx="700" cy="172" r="12"/><circle cx="880" cy="190" r="16"/><circle cx="905" cy="198" r="9"/></g>
-        <!-- the road ahead, and the part already driven -->
-        <path id="bl-road" d="M-40 236 C110 236 170 150 320 158 S500 250 640 222 S820 126 1040 160" fill="none" stroke="rgba(246,241,232,.14)" stroke-width="14" stroke-linecap="round"/>
-        <path d="M-40 236 C110 236 170 150 320 158 S500 250 640 222 S820 126 1040 160" fill="none" stroke="rgba(246,241,232,.35)" stroke-width="1.5" stroke-dasharray="10 12"/>
-        <path id="bl-done" d="M-40 236 C110 236 170 150 320 158 S500 250 640 222 S820 126 1040 160" fill="none" stroke="#7fd4c9" stroke-width="4" stroke-linecap="round"/>
-        <!-- the truck, side view, with the real logo on the box -->
-        <g id="bl-truck"><g id="bl-ts">
-          <g fill="rgba(246,241,232,.5)"><circle class="bl-puff" cx="-78" cy="-16" r="6"/><circle class="bl-puff" cx="-78" cy="-16" r="5"/><circle class="bl-puff" cx="-78" cy="-16" r="4"/></g>
-          <rect x="-72" y="-66" width="96" height="54" rx="5" fill="#f6f1e8" stroke="#16181d" stroke-width="2"/>
-          <rect x="-72" y="-66" width="96" height="7" rx="3" fill="#1f615e"/>
-          <image href="/brand/logo.png" x="-66" y="-52" width="84" height="25" preserveAspectRatio="xMidYMid meet"/>
-          <path d="M24 -12 V-52 H42 L56 -31 V-12 Z" fill="#1f615e" stroke="#16181d" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M29 -47 H40 L50 -32 H29 Z" fill="#cfeee9"/>
-          <rect x="52" y="-24" width="5" height="4" rx="1" fill="#ffe59a"/>
-          <rect x="-74" y="-14" width="132" height="6" rx="2" fill="#16181d"/>
-          <g id="bl-w1" transform="translate(-48 -6)"><circle r="11" fill="#16181d"/><circle r="5" fill="#f6f1e8"/><path d="M0 -9 V9 M-9 0 H9" stroke="#16181d" stroke-width="2"/></g>
-          <g id="bl-w2" transform="translate(36 -6)"><circle r="11" fill="#16181d"/><circle r="5" fill="#f6f1e8"/><path d="M0 -9 V9 M-9 0 H9" stroke="#16181d" stroke-width="2"/></g>
-        </g></g>
+      <!-- our mover carrying a box with the real logo (Buzzy art, on the same navy) -->
+      <video src="/road/mover-loader.mp4" poster="/road/mover-loader.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <svg viewBox="0 0 720 40" role="presentation">
+        <path d="M0 20 C120 6 240 6 360 20 S600 34 720 20" fill="none" stroke="rgba(246,241,232,.14)" stroke-width="10" stroke-linecap="round"/>
+        <path class="bl-dash" d="M0 20 C120 6 240 6 360 20 S600 34 720 20" fill="none" stroke="rgba(246,241,232,.4)" stroke-width="1.5" stroke-dasharray="10 12"/>
+        <path id="bl-done" d="M0 20 C120 6 240 6 360 20 S600 34 720 20" fill="none" stroke="#7fd4c9" stroke-width="4" stroke-linecap="round"/>
       </svg>
       <div class="bl-num"><b id="bl-n">000</b>%</div>
-      <div class="bl-sub" id="bl-s">Loading the truck</div>
+      <div class="bl-sub" id="bl-s">Carrying in your first box</div>
       <span class="bl-l" style="bottom:28px;left:28px">Your move</span>
       <span class="bl-l" style="bottom:28px;right:28px">Our mission</span>
       <script>
@@ -127,42 +112,22 @@
           var seen = false;
           try { seen = sessionStorage.getItem("mu-boot") === "1"; sessionStorage.setItem("mu-boot", "1"); } catch (e) {}
           if (seen || reduce) { el.className = "skip"; el.remove && el.remove(); return; }
-          var road = document.getElementById("bl-road"), done = document.getElementById("bl-done");
-          var truck = document.getElementById("bl-truck"), w1 = document.getElementById("bl-w1"), w2 = document.getElementById("bl-w2");
-          var n = document.getElementById("bl-n"), sub = document.getElementById("bl-s");
-          var len = road.getTotalLength(), start = performance.now(), dur = 1700, exit = 0, angle = 0;
+          var done = document.getElementById("bl-done"), n = document.getElementById("bl-n"), sub = document.getElementById("bl-s");
+          var len = done.getTotalLength(), start = performance.now(), dur = 1800, waited = 0;
           done.style.strokeDasharray = len + " " + len;
-          // phones: a bigger truck so the logo still reads
-          if (window.innerWidth < 640) document.getElementById("bl-ts").setAttribute("transform", "scale(1.8)");
-          function place(s) {
-            var p = road.getPointAtLength(Math.max(0, Math.min(len, s)));
-            var a = road.getPointAtLength(Math.max(0, s - 4)), b = road.getPointAtLength(Math.min(len, s + 4));
-            var want = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
-            angle += (want - angle) * 0.25;
-            truck.setAttribute("transform", "translate(" + p.x + " " + (p.y - 4) + ") rotate(" + angle + ")");
-            var spin = "rotate(" + (s * 5) % 360 + ")";
-            w1.setAttribute("transform", "translate(-48 -6) " + spin);
-            w2.setAttribute("transform", "translate(36 -6) " + spin);
-            done.style.strokeDashoffset = len - Math.max(0, s);
-          }
-          function slide() {
-            el.classList.add("done");
-            setTimeout(function () { el.remove && el.remove(); }, 900);
-          }
-          var waited = 0, ready = false;
+          done.style.strokeDashoffset = len;
           (function tick(now) {
             var t = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - t, 2.4);
-            var s = 60 + e * (len * 0.72 - 60);
-            if (t >= 1) {
-              ready = ready || el.getAttribute("data-app") === "ready" || waited > 4000;
-              waited += 16;
-              if (ready) { exit += 14; s = len * 0.72 + exit; sub.textContent = "On our way"; }
-              else sub.textContent = "Almost loaded";
-            }
-            place(s);
-            n.textContent = ("00" + Math.round(Math.min(1, s / (len * 0.72)) * 100)).slice(-3);
-            if (s > len + 160) { slide(); return; }
-            requestAnimationFrame(tick);
+            done.style.strokeDashoffset = len * (1 - e);
+            n.textContent = ("00" + Math.round(e * 100)).slice(-3);
+            if (t < 1) return requestAnimationFrame(tick);
+            sub.textContent = "On our way";
+            (function check() {
+              if (el.getAttribute("data-app") === "ready" || waited > 4000) {
+                el.classList.add("done");
+                setTimeout(function () { el.remove && el.remove(); }, 900);
+              } else { waited += 100; setTimeout(check, 100); }
+            })();
           })(start);
         })();
       </script>
