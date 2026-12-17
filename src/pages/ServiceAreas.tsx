@@ -4,17 +4,13 @@ import { Button } from "@/components/ui/button";
 import { MapPin } from "lucide-react";
 import BackToTopButton from "@/components/BackToTopButton";
 import { areas } from "@/areas";
+import PageHero from "@/components/site/PageHero";
 
 const ServiceAreas = () => (
   <div className="min-h-screen">
-    <section className="bg-gradient-to-r from-primary to-secondary text-white py-20">
-      <div className="container mx-auto px-4 text-center">
-        <h1 className="text-5xl font-bold mb-6">Areas We Serve</h1>
-        <p className="text-xl max-w-3xl mx-auto">
-          Moving United serves homes and businesses in Toronto, York Region and surrounding communities.
-        </p>
-      </div>
-    </section>
+    <PageHero index="07" label="Service areas" title="Areas we" accent="serve">
+        Moving United serves homes and businesses in Toronto, York Region and surrounding communities.
+      </PageHero>
 
     <section className="py-20 container mx-auto px-4">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

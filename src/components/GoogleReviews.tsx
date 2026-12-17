@@ -44,7 +44,8 @@ const GoogleReviews = () => {
     <div ref={anchor} className="min-h-px">
       {data && (
         <section className="py-20 container mx-auto px-4">
-          <h2 className="text-4xl font-bold mb-3 text-center">Our Google Reviews</h2>
+          <p className="label-mono mb-4 text-center">(01) — Our Google Reviews</p>
+          <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-3 text-center">Our Google <span className="accent">Reviews</span></h2>
           {data.rating && (
             <p className="text-center text-lg mb-2">
               {data.rating.toFixed(1)} out of 5 from {data.count} reviews

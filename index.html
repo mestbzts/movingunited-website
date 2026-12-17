@@ -76,6 +76,62 @@
   </head>
 
   <body>
+    <!-- Opening loader (first visit per session). Hidden without JavaScript. -->
+    <noscript><style>#boot-loader{display:none!important}</style></noscript>
+    <div id="boot-loader" aria-hidden="true">
+      <style>
+        #boot-loader{position:fixed;inset:0;z-index:9999;background:#0a2850;color:#f6f1e8;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .8s cubic-bezier(.7,0,.2,1);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+        #boot-loader.done{transform:translateY(-100%)}
+        #boot-loader.skip{display:none}
+        #boot-loader video{height:min(44vh,360px);width:auto;aspect-ratio:586/664;display:block;margin-bottom:-2vh}
+        #boot-loader svg{width:min(720px,90vw);height:auto;overflow:visible}
+        @keyframes bl-walk{to{stroke-dashoffset:44}}
+        #boot-loader .bl-dash{animation:bl-walk .5s linear infinite}
+        #boot-loader .bl-num{margin-top:clamp(6px,2vh,20px);font-weight:800;font-size:clamp(48px,9vw,112px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(127,212,201,.8)}
+        #boot-loader .bl-num b{color:#7fd4c9;-webkit-text-stroke:0;font-weight:800}
+        #boot-loader .bl-l{position:absolute;font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,232,.6)}
+        #boot-loader .bl-sub{font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.25em;text-transform:uppercase;color:rgba(246,241,232,.6);margin-top:10px}
+      </style>
+      <span class="bl-l" style="top:28px;left:28px">Moving United</span>
+      <span class="bl-l" style="top:28px;right:28px">Toronto · GTA</span>
+      <!-- our mover carrying a box with the real logo (Buzzy art, on the same navy) -->
+      <video src="/road/mover-loader.mp4" poster="/road/mover-loader.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <svg viewBox="0 0 720 40" role="presentation">
+        <path d="M0 20 C120 6 240 6 360 20 S600 34 720 20" fill="none" stroke="rgba(246,241,232,.14)" stroke-width="10" stroke-linecap="round"/>
+        <path class="bl-dash" d="M0 20 C120 6 240 6 360 20 S600 34 720 20" fill="none" stroke="rgba(246,241,232,.4)" stroke-width="1.5" stroke-dasharray="10 12"/>
+        <path id="bl-done" d="M0 20 C120 6 240 6 360 20 S600 34 720 20" fill="none" stroke="#7fd4c9" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <div class="bl-num"><b id="bl-n">000</b>%</div>
+      <div class="bl-sub" id="bl-s">Carrying in your first box</div>
+      <span class="bl-l" style="bottom:28px;left:28px">Your move</span>
+      <span class="bl-l" style="bottom:28px;right:28px">Our mission</span>
+      <script>
+        (function () {
+          var el = document.getElementById("boot-loader");
+          var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var seen = false;
+          try { seen = sessionStorage.getItem("mu-boot") === "1"; sessionStorage.setItem("mu-boot", "1"); } catch (e) {}
+          if (seen || reduce) { el.className = "skip"; el.remove && el.remove(); return; }
+          var done = document.getElementById("bl-done"), n = document.getElementById("bl-n"), sub = document.getElementById("bl-s");
+          var len = done.getTotalLength(), start = performance.now(), dur = 1800, waited = 0;
+          done.style.strokeDasharray = len + " " + len;
+          done.style.strokeDashoffset = len;
+          (function tick(now) {
+            var t = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - t, 2.4);
+            done.style.strokeDashoffset = len * (1 - e);
+            n.textContent = ("00" + Math.round(e * 100)).slice(-3);
+            if (t < 1) return requestAnimationFrame(tick);
+            sub.textContent = "On our way";
+            (function check() {
+              if (el.getAttribute("data-app") === "ready" || waited > 4000) {
+                el.classList.add("done");
+                setTimeout(function () { el.remove && el.remove(); }, 900);
+              } else { waited += 100; setTimeout(check, 100); }
+            })();
+          })(start);
+        })();
+      </script>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <noscript>

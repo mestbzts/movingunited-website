@@ -27,7 +27,8 @@ export const Testimonials: React.FC = () => {
   return (
     <div className="space-y-16">
       <section>
-        <h2 className="text-4xl font-bold mb-12 text-center">What Our Clients Say</h2>
+        <p className="label-mono mb-4 text-center">(01) — What Our Clients Say</p>
+        <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-12 text-center">What Our Clients <span className="accent">Say</span></h2>
         <div className="relative max-w-6xl mx-auto">
           <button
             type="button"

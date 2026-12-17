@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import BackToTopButton from "@/components/BackToTopButton";
+import PageHero from "@/components/site/PageHero";
 
 const Privacy = () => {
   useEffect(() => {
@@ -9,16 +10,11 @@ const Privacy = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <section className="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-12">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl font-bold mb-2">Privacy Policy</h1>
-          <div className="mt-4">
-            <Link to="/" className="text-primary underline">Home</Link>
-            <span className="mx-2">/</span>
-            <span>Privacy Policy</span>
-          </div>
-        </div>
-      </section>
+      <PageHero index="08" label="Privacy" title="Privacy" accent="policy">
+        <Link to="/" className="underline">Home</Link>
+        <span className="mx-2">/</span>
+        <span>Privacy Policy</span>
+      </PageHero>
 
       <article className="container mx-auto px-4 py-12 max-w-3xl prose prose-lg">
         <p>
