@@ -2,7 +2,7 @@ import { ReactNode, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import ScrollProgress from "./site/ScrollProgress";
+import ScrollRoad from "./site/ScrollRoad";
 
 interface LayoutProps {
   children: ReactNode;
@@ -45,10 +45,13 @@ const Layout = ({ children }: LayoutProps) => {
   }, []);
   return (
     <div className="min-h-screen flex flex-col">
-      <ScrollProgress />
       <Navbar />
-      <main className="flex-1">{children}</main>
-      <Footer />
+      <ScrollRoad />
+      {/* room for the road: a strip under the navbar on phones, the right edge on desktop */}
+      <div className="flex flex-1 flex-col pt-[34px] lg:mr-28 lg:pt-0">
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </div>
     </div>
   );
 };

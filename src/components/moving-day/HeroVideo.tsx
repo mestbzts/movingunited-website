@@ -129,7 +129,7 @@ const HeroVideo = () => {
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0 word-in" style={{ animationDelay: "0.45s" }}>
             Professional moving services for homes and businesses. Watch a moving day with our crew,
-            then scroll to live it in 3D.
+            then follow our truck down the page to your free quote.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start word-in" style={{ animationDelay: "0.6s" }}>
             <Button size="lg" onClick={scrollToQuote}>

@@ -11,7 +11,6 @@ import commercialImage from "@/assets/commercial-moving.jpg";
 import storageImage from "@/assets/storage-services.jpg";
 import BackToTopButton from "@/components/BackToTopButton";
 import { areas } from "@/areas";
-import MovingDayStory from "@/components/moving-day/MovingDayStory";
 import { QUOTE_ANCHOR } from "@/components/moving-day/story";
 import QuoteForm from "@/components/QuoteForm";
 import HeroVideo from "@/components/moving-day/HeroVideo";
@@ -77,13 +76,10 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Moving day story: scroll through a moving day, ending at the quote form */}
       {/* Hero: the moving day film on a floating 3D screen */}
       <HeroVideo />
 
-      <MovingDayStory />
-
-      {/* Quote form: the last stop of the story */}
+      {/* Quote form */}
       <section id={QUOTE_ANCHOR} data-no-reveal className="scroll-mt-20 py-24 bg-ink">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
