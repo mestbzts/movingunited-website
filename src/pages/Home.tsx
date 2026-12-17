@@ -13,6 +13,7 @@ import BackToTopButton from "@/components/BackToTopButton";
 import { areas } from "@/areas";
 import MovingDayStory, { QUOTE_ANCHOR } from "@/components/moving-day/MovingDayStory";
 import QuoteForm from "@/components/QuoteForm";
+import MovingDayVideo from "@/components/moving-day/MovingDayVideo";
 
 const Home = () => {
   const services = [
@@ -77,6 +78,9 @@ const Home = () => {
     <div className="min-h-screen">
       {/* Moving day story: scroll through a moving day, ending at the quote form */}
       <MovingDayStory />
+
+      {/* Short animated film of a moving day */}
+      <MovingDayVideo />
 
       {/* Quote form: the last stop of the story */}
       <section id={QUOTE_ANCHOR} className="scroll-mt-20 py-20 bg-gradient-to-b from-primary to-secondary">
