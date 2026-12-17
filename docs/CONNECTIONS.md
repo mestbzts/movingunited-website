@@ -4,11 +4,14 @@ Add secrets in Vercel: Project > Settings > Environment Variables (Production an
 then redeploy. Never commit them to this repository.
 
 ## Instagram
-1. Revoke the old token that was committed to this repository.
-2. The account must be a professional (business or creator) account.
-3. In the Meta developer dashboard, create a new long-lived access token.
-4. Add it as `IG_ACCESS_TOKEN`.
-5. The token lasts 60 days. Refresh it before then and update the variable.
+The "Follow Us on Instagram" carousel reads posts through `api/instagram.js`. With no token it shows
+a "follow us" card instead, so the page never breaks.
+1. The account must be a professional (Business or Creator) account.
+2. In the Meta developer dashboard (Instagram API with Instagram Login), generate a token for
+   the account. Tokens made there are long-lived (60 days).
+3. Add it as `IG_ACCESS_TOKEN`.
+4. Add `CRON_SECRET` (any long random text). A weekly Vercel cron calls `api/instagram-refresh.js`
+   to extend the token so it does not expire. If the refresh ever fails, generate a new token.
 
 ## Google reviews
 1. In Google Cloud, enable billing and "Places API (New)" and create an API key.

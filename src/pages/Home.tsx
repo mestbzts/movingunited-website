@@ -231,7 +231,7 @@ const Home = () => {
             <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-3">Follow Us on <span className="accent">Instagram</span></h2>
             <p className="text-lg text-muted-foreground">See our latest moves, images, and reels.</p>
           </div>
-          <div className="mb-8">
+          <div className="mb-10">
             <InstagramFeedCarousel />
           </div>
           <div className="text-center">
@@ -239,11 +239,11 @@ const Home = () => {
               href="https://www.instagram.com/movingunited.ca/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-primary hover:underline"
-              aria-label="Visit our Instagram profile"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-white transition hover:bg-secondary"
+              aria-label="Follow Moving United on Instagram"
             >
-              <Instagram className="h-6 w-6" />
-              <span>@movingunited.ca</span>
+              <Instagram className="h-5 w-5" />
+              <span>Follow @movingunited.ca</span>
             </a>
           </div>
         </div>
