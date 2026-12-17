@@ -10,6 +10,7 @@ import Windowss from "@/assets/windows-deliv.jpeg";
 import Furniturestore from "@/assets/furniture-store.jpeg";
 import phisio from "@/assets/phisio.jpg";
 import MTCC from "@/assets/mtcc-setup.jpeg";
+import PageHero from "@/components/site/PageHero";
 const Projects = () => {
 
   // Scroll to top on mount
@@ -86,15 +87,9 @@ const Projects = () => {
   return (
     <div className="min-h-screen relative">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary to-secondary text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">Our Projects</h1>
-          <p className="text-xl max-w-3xl mx-auto">
-            Take a look at some of our recent successful moves and see the quality
-            of service we deliver to every client.
-          </p>
-        </div>
-      </section>
+      <PageHero index="04" label="Projects" title="Our" accent="projects">
+        Take a look at some of our recent successful moves and see the quality of service we deliver to every client.
+      </PageHero>
 
       {/* Projects Grid */}
       <section className="py-20 container mx-auto px-4">

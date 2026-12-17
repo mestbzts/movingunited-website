@@ -1,6 +1,7 @@
 import BackToTopButton from "@/components/BackToTopButton";
 import { Card } from "@/components/ui/card";
 import { Users, Award, Clock, Heart } from "lucide-react";
+import PageHero from "@/components/site/PageHero";
 
 const About = () => {
   const values = [
@@ -29,20 +30,15 @@ const About = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary to-secondary text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">About Moving United</h1>
-          <p className="text-xl max-w-3xl mx-auto">
-            Your Move. Our Mission. We're dedicated to making your relocation experience 
-            seamless and stress-free with professional service you can trust.
-          </p>
-        </div>
-      </section>
+      <PageHero index="02" label="About" title="About Moving" accent="United">
+        Your Move. Our Mission. We're dedicated to making your relocation experience seamless and stress-free with professional service you can trust.
+      </PageHero>
 
       {/* Our Story */}
       <section className="py-20 container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold mb-6 text-center">Our Story</h2>
+          <p className="label-mono mb-4 text-center">(01) — Our Story</p>
+          <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-6 text-center">Our <span className="accent">Story</span></h2>
           <div className="space-y-6 text-lg text-muted-foreground">
             <p>
               Moving United began with a simple but powerful mission: Your Move. Our Mission. 
@@ -67,7 +63,8 @@ const About = () => {
       {/* Our Values */}
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-bold mb-12 text-center">Our Core Values</h2>
+          <p className="label-mono mb-4 text-center">(02) — Our Core Values</p>
+          <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-12 text-center">Our Core <span className="accent">Values</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
               <Card key={index} className="p-6 text-center hover:shadow-lg transition-shadow">

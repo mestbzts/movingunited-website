@@ -9,16 +9,17 @@ import { Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/moving-united-logo.png";
 import { QUOTE_ANCHOR } from "./story";
+import Words from "@/components/site/Words";
 
 const scrollToQuote = () =>
   document.getElementById(QUOTE_ANCHOR)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
 // Floating boxes: position (% of the stage), depth in px, size in px, spin.
 const boxes = [
-  { left: "-6%", top: "8%", z: 160, size: 74, spin: -14, delay: "0s" },
+  { left: "6%", top: "-12%", z: 160, size: 74, spin: -14, delay: "0s" },
   { left: "88%", top: "-4%", z: 220, size: 58, spin: 12, delay: "-2s" },
   { left: "92%", top: "70%", z: 120, size: 86, spin: -8, delay: "-4s" },
-  { left: "-2%", top: "78%", z: 260, size: 52, spin: 18, delay: "-1s" },
+  { left: "12%", top: "94%", z: 260, size: 52, spin: 18, delay: "-1s" },
 ];
 
 const HeroVideo = () => {
@@ -98,7 +99,8 @@ const HeroVideo = () => {
   return (
     <section
       ref={section}
-      className="relative overflow-hidden min-h-[calc(100svh-4rem)] flex items-center bg-gradient-to-br from-[#081f3b] via-primary to-secondary text-white"
+      data-no-reveal
+      className="relative overflow-hidden min-h-[calc(100svh-4rem)] flex items-center bg-background text-foreground"
     >
       {/* perspective floor grid for depth */}
       <div
@@ -106,7 +108,7 @@ const HeroVideo = () => {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 opacity-30"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px)",
+            "linear-gradient(rgba(22,24,29,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(22,24,29,0.12) 1px, transparent 1px)",
           backgroundSize: "60px 60px",
           transform: "perspective(500px) rotateX(60deg)",
           transformOrigin: "bottom",
@@ -116,22 +118,24 @@ const HeroVideo = () => {
       />
       <div className="relative z-10 container mx-auto px-4 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-6 items-center">
         <div className="text-center lg:text-left">
-          <p className="text-sm font-semibold uppercase tracking-widest text-white/75 mb-3">
-            Toronto, York Region and nearby
-          </p>
-          <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold leading-tight mb-5">
-            Moving United.
-            <span className="block text-[#7fd4c9]">Your Move, Our Mission</span>
+          <div className="flex items-center justify-center lg:justify-start gap-3 mb-6">
+            <span className="label-mono">(01) — Toronto, York Region and nearby</span>
+          </div>
+          <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold leading-[0.92] mb-6">
+            <Words text="Moving United." />
+            <span className="accent block">
+              <Words text="Your Move, Our Mission" delay={0.15} />
+            </span>
           </h1>
-          <p className="text-lg md:text-xl text-white/85 mb-8 max-w-xl mx-auto lg:mx-0">
+          <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0 word-in" style={{ animationDelay: "0.45s" }}>
             Professional moving services for homes and businesses. Watch a moving day with our crew,
             then scroll to live it in 3D.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-            <Button size="lg" onClick={scrollToQuote} className="bg-white text-primary hover:bg-white/90">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start word-in" style={{ animationDelay: "0.6s" }}>
+            <Button size="lg" onClick={scrollToQuote}>
               Get Free Quote
             </Button>
-            <Button size="lg" asChild variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 hover:text-white">
+            <Button size="lg" asChild variant="outline" className="bg-transparent">
               <Link to="/services">Our Services</Link>
             </Button>
           </div>
@@ -154,12 +158,12 @@ const HeroVideo = () => {
             {/* glow under the screen */}
             <div
               aria-hidden="true"
-              className="absolute -inset-6 rounded-[2rem] bg-[#7fd4c9]/30 blur-3xl"
+              className="absolute -inset-6 rounded-[2rem] bg-[#e8893c]/25 blur-3xl"
               style={{ transform: "translateZ(-80px)" }}
             />
             {/* the screen */}
             <div
-              className="relative rounded-2xl overflow-hidden ring-1 ring-white/30 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.6)] bg-black aspect-video"
+              className="relative rounded-2xl overflow-hidden ring-1 ring-ink/80 border-[6px] border-ink shadow-[0_40px_80px_-20px_rgba(22,24,29,0.55)] bg-black aspect-video"
               style={{ transform: "translateZ(40px)" }}
             >
               <video

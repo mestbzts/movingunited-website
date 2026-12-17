@@ -573,7 +573,7 @@ const BlogDetail = () => {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Header */}
-			<div className="bg-gradient-to-r from-primary to-secondary text-primary-foreground py-8">
+			<div className="bg-ink text-white py-10">
 				<div className="container mx-auto px-4">
 					<Button
 						variant="ghost"

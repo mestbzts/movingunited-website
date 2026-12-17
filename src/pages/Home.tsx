@@ -84,11 +84,12 @@ const Home = () => {
       <MovingDayStory />
 
       {/* Quote form: the last stop of the story */}
-      <section id={QUOTE_ANCHOR} className="scroll-mt-20 py-20 bg-gradient-to-b from-primary to-secondary">
+      <section id={QUOTE_ANCHOR} data-no-reveal className="scroll-mt-20 py-24 bg-ink">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
             <div className="lg:col-span-2 text-white">
-              <h2 className="text-4xl font-bold mb-4">Get your free moving quote</h2>
+              <p className="label-mono mb-4">(01) — Get your free moving quote</p>
+              <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Get your free moving <span className="accent">quote</span></h2>
               <p className="text-xl text-white/85 mb-6">
                 Tell us where you're moving from, where you're going and when. We'll get back to you
                 quickly with a clear, no-obligation estimate.
@@ -104,7 +105,7 @@ const Home = () => {
                 <Phone className="h-5 w-5" /> Prefer to talk? 437-505-8275
               </a>
             </div>
-            <Card className="lg:col-span-3 p-6 md:p-8">
+            <Card className="lg:col-span-3 p-6 md:p-10 hover:translate-y-0 hover:shadow-none">
               <QuoteForm />
             </Card>
           </div>
@@ -114,7 +115,8 @@ const Home = () => {
       {/* Services Section */}
       <section className="py-20 container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4">Our Services</h2>
+          <p className="label-mono mb-4">(02) — Our Services</p>
+          <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Our <span className="accent">Services</span></h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Comprehensive moving solutions tailored to your needs
           </p>
@@ -150,7 +152,8 @@ const Home = () => {
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">Our Moving Process</h2>
+            <p className="label-mono mb-4">(03) — Our Moving Process</p>
+            <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Our Moving <span className="accent">Process</span></h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Simple, efficient, and stress-free moving in 5 easy steps
             </p>
@@ -174,7 +177,8 @@ const Home = () => {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">Why Choose Moving United?</h2>
+            <p className="label-mono mb-4">(04) — Why Choose Moving United</p>
+            <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Why Choose Moving <span className="accent">United?</span></h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               We're committed to providing the best moving experience possible
             </p>
@@ -194,7 +198,8 @@ const Home = () => {
       {/* Service Areas */}
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-8">Areas We Serve</h2>
+          <p className="label-mono mb-4">(05) — Areas We Serve</p>
+          <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-8">Areas We <span className="accent">Serve</span></h2>
           <ul className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
             {areas.map((area) => (
               <li key={area.slug}>
@@ -209,8 +214,9 @@ const Home = () => {
 
       {/* CTA Section */}
       <section className="py-20 container mx-auto px-4">
-        <div className="bg-gradient-to-r from-primary to-secondary rounded-2xl p-12 text-center text-white">
-          <h2 className="text-4xl font-bold mb-4">Ready to Move?</h2>
+        <div className="bg-ink rounded-[2rem] p-10 md:p-16 text-center text-white">
+          <p className="label-mono mb-4">(06) — Ready to Move</p>
+          <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Ready to <span className="accent">Move?</span></h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
             Get a free, no-obligation quote today and experience the difference 
             professional moving services can make.
@@ -225,7 +231,8 @@ const Home = () => {
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="text-4xl font-bold mb-3">Follow Us on Instagram</h2>
+            <p className="label-mono mb-4">(07) — Follow Us on Instagram</p>
+            <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-3">Follow Us on <span className="accent">Instagram</span></h2>
             <p className="text-lg text-muted-foreground">See our latest moves, images, and reels.</p>
           </div>
           <div className="mb-8">

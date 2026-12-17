@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import BackToTopButton from "@/components/BackToTopButton";
 import NotFound from "./NotFound";
 import { getArea } from "@/areas";
+import PageHero from "@/components/site/PageHero";
 
 const AreaDetail = () => {
   const { slug } = useParams();
@@ -18,20 +19,24 @@ const AreaDetail = () => {
 
   return (
     <div className="min-h-screen">
-      <section className="bg-gradient-to-r from-primary to-secondary text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Movers in {area.name}</h1>
-          <p className="text-xl max-w-3xl mx-auto">{area.summary}</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
-            <Button size="lg" asChild className="bg-white text-primary hover:bg-white/90">
+      <PageHero
+        index="07"
+        label="Service areas"
+        title="Movers in"
+        accent={area.name}
+        actions={
+          <>
+            <Button size="lg" asChild>
               <Link to="/contact">Get Free Quote</Link>
             </Button>
-            <Button size="lg" asChild className="bg-primary text-white hover:bg-primary/90">
+            <Button size="lg" variant="outline" asChild>
               <a href="tel:+14375058275">Call (437) 505-8275</a>
             </Button>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      >
+        {area.summary}
+      </PageHero>
 
       <section className="py-16 container mx-auto px-4 max-w-4xl">
         <p className="text-lg text-muted-foreground">{area.intro}</p>
@@ -58,13 +63,17 @@ const AreaDetail = () => {
           </>
         )}
 
-        <h2 className="text-3xl font-bold mt-12 mb-4">How we can help</h2>
+        <p className="label-mono mb-4">(01) — How we can help</p>
+
+        <h2 className="text-3xl md:text-5xl font-extrabold leading-[0.95] mt-12 mb-4">How we can <span className="accent">help</span></h2>
         <p className="text-muted-foreground">
           Residential moving, commercial moving, office relocation, staging, furniture assembly and disposal services.
         </p>
         <Link to="/services" className="inline-block mt-4 text-primary underline">View all services</Link>
 
-        <h2 className="text-3xl font-bold mt-12 mb-4">Nearby areas</h2>
+        <p className="label-mono mb-4">(02) — Nearby areas</p>
+
+        <h2 className="text-3xl md:text-5xl font-extrabold leading-[0.95] mt-12 mb-4">Nearby <span className="accent">areas</span></h2>
         <ul className="flex flex-wrap gap-4">
           {area.nearby.map((nearbySlug) => {
             const nearby = getArea(nearbySlug);

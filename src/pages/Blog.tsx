@@ -10,6 +10,7 @@ import Staging from "@/assets/staging.jpg";
 import Move from "@/assets/move.jpg";
 import Fragile from "@/assets/fragile.jpg";
 import Office from "@/assets/office.jpg";
+import PageHero from "@/components/site/PageHero";
 
 const blogs = [
 	{
@@ -69,15 +70,9 @@ const Blog = () => {
 	return (
 		<div className="min-h-screen">
 			{/* Hero Section */}
-			<section className="bg-gradient-to-r from-primary to-secondary text-white py-20">
-				<div className="container mx-auto px-4 text-center">
-					<h1 className="text-5xl font-bold mb-6">Moving Blog</h1>
-					<p className="text-xl max-w-3xl mx-auto">
-						Expert advice, tips, and guides to make your move easier and more
-						efficient
-					</p>
-				</div>
-			</section>
+			<PageHero index="05" label="Blog" title="The moving" accent="blog">
+        Expert advice, tips, and guides to make your move easier and more efficient.
+      </PageHero>
 
 			{/* Category Bar */}
 			<div className="flex justify-center gap-4 px-4 py-6 bg-gray-100 sticky top-0 z-10">

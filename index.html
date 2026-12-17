@@ -76,6 +76,51 @@
   </head>
 
   <body>
+    <!-- Opening loader (first visit per session). Hidden without JavaScript. -->
+    <noscript><style>#boot-loader{display:none!important}</style></noscript>
+    <div id="boot-loader" aria-hidden="true">
+      <style>
+        #boot-loader{position:fixed;inset:0;z-index:9999;background:#16181d;color:#f6f1e8;display:flex;align-items:center;justify-content:center;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .8s;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+        #boot-loader.done{transform:translateY(-100%)}
+        #boot-loader.skip{display:none}
+        #boot-loader .bl-num{position:relative;font-weight:800;font-size:min(34vw,320px);line-height:1;letter-spacing:-.04em}
+        #boot-loader .bl-out{color:transparent;-webkit-text-stroke:1.5px rgba(127,212,201,.7)}
+        #boot-loader .bl-fill{position:absolute;inset:0;color:#7fd4c9;clip-path:inset(calc(100% - var(--f,0%)) 0 0 0)}
+        #boot-loader .bl-pct{position:absolute;top:8%;right:-.35em;font-size:.18em;color:#e8893c;-webkit-text-stroke:0}
+        #boot-loader .bl-l{position:absolute;font:11px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,241,232,.55)}
+      </style>
+      <span class="bl-l" style="top:28px;left:28px">Moving United</span>
+      <span class="bl-l" style="top:28px;right:28px">Toronto · GTA</span>
+      <div class="bl-num"><span class="bl-out" id="bl-n">000</span><span class="bl-fill" id="bl-f">000</span><span class="bl-pct">%</span></div>
+      <span class="bl-l" style="bottom:28px;left:28px">Packing your moving day</span>
+      <span class="bl-l" style="bottom:28px;right:28px">Your move · Our mission</span>
+      <script>
+        (function () {
+          var el = document.getElementById("boot-loader");
+          var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var seen = false;
+          try { seen = sessionStorage.getItem("mu-boot") === "1"; sessionStorage.setItem("mu-boot", "1"); } catch (e) {}
+          if (seen || reduce) { el.className = "skip"; el.remove && el.remove(); return; }
+          var n = document.getElementById("bl-n"), f = document.getElementById("bl-f"), start = performance.now(), dur = 1300;
+          function pad(v) { return ("00" + v).slice(-3); }
+          function finish() {
+            var waited = 0;
+            (function check() {
+              if (el.getAttribute("data-app") === "ready" || waited > 4000) {
+                el.classList.add("done");
+                setTimeout(function () { el.remove && el.remove(); }, 900);
+              } else { waited += 100; setTimeout(check, 100); }
+            })();
+          }
+          (function tick(now) {
+            var t = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - t, 3), v = Math.round(e * 100);
+            n.textContent = f.textContent = pad(v);
+            el.style.setProperty("--f", v + "%");
+            if (t < 1) requestAnimationFrame(tick); else finish();
+          })(start);
+        })();
+      </script>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <noscript>

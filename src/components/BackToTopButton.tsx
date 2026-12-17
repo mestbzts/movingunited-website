@@ -1,12 +1,13 @@
-import React from "react";
+import { ArrowUp } from "lucide-react";
 
 const BackToTopButton = () => (
   <button
+    type="button"
     onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-    className="fixed bottom-8 right-8 z-50 bg-primary text-white px-4 py-2 rounded-full shadow-lg hover:bg-secondary transition"
-    aria-label="Back to Top"
+    aria-label="Back to top"
+    className="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white shadow-lg ring-1 ring-white/10 transition hover:bg-secondary"
   >
-    ↑ Back to Top
+    <ArrowUp className="h-4 w-4" />
   </button>
 );
 

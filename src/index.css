@@ -8,13 +8,14 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 209 78% 18%;
+    /* warm paper and ink, inspired by editorial print */
+    --background: 40 38% 95%;
+    --foreground: 215 30% 12%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 209 78% 18%;
+    --card: 40 50% 98%;
+    --card-foreground: 215 30% 12%;
 
-    --popover: 0 0% 100%;
+    --popover: 40 50% 98%;
     --popover-foreground: 209 78% 18%;
 
     --primary: 209 78% 18%;
@@ -23,8 +24,8 @@ All colors MUST be HSL.
     --secondary: 177 52% 25%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 20% 96%;
-    --muted-foreground: 209 30% 40%;
+    --muted: 38 32% 90%;
+    --muted-foreground: 215 14% 38%;
 
     --accent: 177 52% 25%;
     --accent-foreground: 0 0% 100%;
@@ -32,11 +33,11 @@ All colors MUST be HSL.
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 90%;
-    --input: 210 20% 90%;
+    --border: 36 22% 82%;
+    --input: 36 22% 80%;
     --ring: 209 78% 18%;
 
-    --radius: 0.5rem;
+    --radius: 1rem;
 
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, hsl(209, 78%, 18%), hsl(209, 78%, 28%));
@@ -99,13 +100,84 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
     transition: var(--transition-smooth);
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold;
+    letter-spacing: -0.03em;
   }
+
+  ::selection {
+    background: hsl(177 52% 25%);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* the italic serif accent word used in headlines */
+  .accent {
+    @apply font-serif italic font-normal text-secondary;
+    letter-spacing: -0.01em;
+  }
+  .dark .accent {
+    color: #7fd4c9;
+  }
+  /* small numbered mono labels, e.g. "(02) — Services" */
+  .label-mono {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground;
+  }
+  /* on ink (dark) panels */
+  .bg-ink .accent {
+    color: #7fd4c9;
+  }
+  .bg-ink .label-mono {
+    color: rgb(255 255 255 / 0.5);
+  }
+  /* outlined display text */
+  .text-outline {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+}
+
+/* roomier page margins on larger screens (editorial layout) */
+@media (min-width: 768px) {
+  .container { padding-left: 2.5rem !important; padding-right: 2.5rem !important; }
+}
+@media (min-width: 1280px) {
+  .container { padding-left: 4rem !important; padding-right: 4rem !important; }
+}
+
+/* Sections ease in as they scroll into view (only once JS is running). */
+.js-reveal main section:not([data-no-reveal]):not(.is-in) {
+  opacity: 0;
+  transform: translateY(48px);
+}
+.js-reveal main section:not([data-no-reveal]) {
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* word-by-word entrance for page headlines */
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.6em) rotate(2deg); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.word-in {
+  display: inline-block;
+  animation: word-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-in { animation: none; }
+  .js-reveal main section:not([data-no-reveal]):not(.is-in) { opacity: 1; transform: none; }
+  .marquee-track { animation: none !important; }
 }
 
 /* Moving day hero: gentle float for the 3D video screen and boxes */
