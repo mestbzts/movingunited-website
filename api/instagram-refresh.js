@@ -9,6 +9,11 @@ export default async function handler(req, res) {
   }
   const token = process.env.IG_ACCESS_TOKEN;
   if (!token) return res.status(200).json({ ok: false, reason: "IG_ACCESS_TOKEN not set" });
+  // Facebook Login tokens ("EAA...") can't be refreshed this way; only Instagram Login tokens can.
+  if (token.startsWith("EAA")) {
+    console.warn("IG_ACCESS_TOKEN is a Facebook token; it is not auto-refreshed.");
+    return res.status(200).json({ ok: false, reason: "Facebook token, not refreshable here" });
+  }
 
   const params = new URLSearchParams({ grant_type: "ig_refresh_token", access_token: token });
   try {
