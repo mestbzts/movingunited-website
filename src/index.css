@@ -189,3 +189,35 @@ All colors MUST be HSL.
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-14px) rotate(4deg); }
 }
+
+/* Menu and back-to-top button, from the polished hero design (unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) */
+.mu-nav, .mu-top { --mu-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Navigation */
+.mu-nav { font-family: "Manrope Variable", Manrope, system-ui, sans-serif; }
+.mu-links { display: none; align-items: center; gap: 28px; }
+.mu-links a { font-size: 15px; line-height: 20px; font-weight: 500; color: hsl(var(--muted-foreground)); padding: 8px 0; transition: color 150ms var(--mu-ease); }
+.mu-links a:hover, .mu-links a[aria-current] { color: hsl(var(--foreground)); }
+.mu-links a[aria-current] { box-shadow: inset 0 -2px 0 hsl(var(--secondary)); }
+.mu-nav .mu-btn { height: 40px; padding: 0 16px; }
+.mu-nav .mu-btn-quiet { display: none; }
+@media (max-width: 479px) { .mu-nav .mu-btn-primary { display: none; } }
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1200px) { .mu-nav .mu-btn-quiet { display: inline-flex; } }
+@media (min-width: 1024px) { .mu-links { display: flex; } }
+/* The truck map takes 128px on the right, so the nav shares the hero's container */
+@media (min-width: 1200px) { .mu-nav { padding-right: 128px; } }
+
+/* Buttons */
+.mu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; transition: background-color 150ms var(--mu-ease), border-color 150ms var(--mu-ease), transform 150ms var(--mu-ease); }
+.mu-btn:active { transform: scale(0.98); }
+.mu-btn-primary { background: #0a2f52; color: #fff; }
+.mu-btn-primary:hover { background: #124270; }
+.mu-btn-quiet { color: hsl(var(--foreground)); border: 1px solid hsl(var(--foreground) / 0.16); }
+.mu-btn-quiet:hover { background: hsl(var(--foreground) / 0.05); }
+.dark .mu-btn-primary { background: #f7f4ed; color: #0a2f52; }
+.dark .mu-btn-primary:hover { background: #e9e3d6; }
+.mu-nav a:focus-visible, .mu-nav button:focus-visible { outline: 2px solid hsl(var(--secondary)); outline-offset: 3px; border-radius: 10px; }
+
+/* Back to top appears only after a screen of scrolling */
+.mu-top { transition: opacity 180ms var(--mu-ease), visibility 180ms, background-color 150ms var(--mu-ease); }
+.mu-top:not(.is-on) { opacity: 0; visibility: hidden; }
