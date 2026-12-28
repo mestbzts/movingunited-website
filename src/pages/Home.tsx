@@ -76,7 +76,7 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero: the moving day film on a floating 3D screen */}
+      {/* Hero: headline beside the moving day film */}
       <HeroVideo />
 
       {/* Quote form */}
