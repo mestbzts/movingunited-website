@@ -13,6 +13,7 @@ import BackToTopButton from "@/components/BackToTopButton";
 import { areas } from "@/areas";
 import { QUOTE_ANCHOR } from "@/components/moving-day/story";
 import QuoteForm from "@/components/QuoteForm";
+import Partners from "@/components/Partners";
 import HeroVideo from "@/components/moving-day/HeroVideo";
 
 const Home = () => {
@@ -76,7 +77,7 @@ const Home = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero: the moving day film on a floating 3D screen */}
+      {/* Hero: headline beside the moving day film */}
       <HeroVideo />
 
       {/* Quote form */}
@@ -84,7 +85,6 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
             <div className="lg:col-span-2 text-white">
-              <p className="label-mono mb-4">(01) — Get your free moving quote</p>
               <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Get your free moving <span className="accent">quote</span></h2>
               <p className="text-xl text-white/85 mb-6">
                 Tell us where you're moving from, where you're going and when. We'll get back to you
@@ -111,7 +111,6 @@ const Home = () => {
       {/* Services Section */}
       <section className="py-20 container mx-auto px-4">
         <div className="text-center mb-12">
-          <p className="label-mono mb-4">(02) — Our Services</p>
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Our <span className="accent">Services</span></h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Comprehensive moving solutions tailored to your needs
@@ -148,7 +147,6 @@ const Home = () => {
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <p className="label-mono mb-4">(03) — Our Moving Process</p>
             <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Our Moving <span className="accent">Process</span></h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Simple, efficient, and stress-free moving in 5 easy steps
@@ -173,7 +171,6 @@ const Home = () => {
       <section className="py-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <p className="label-mono mb-4">(04) — Why Choose Moving United</p>
             <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Why Choose Moving <span className="accent">United?</span></h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               We're committed to providing the best moving experience possible
@@ -191,10 +188,11 @@ const Home = () => {
         </div>
       </section>
 
+      <Partners />
+
       {/* Service Areas */}
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4 text-center">
-          <p className="label-mono mb-4">(05) — Areas We Serve</p>
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-8">Areas We <span className="accent">Serve</span></h2>
           <ul className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
             {areas.map((area) => (
@@ -211,7 +209,6 @@ const Home = () => {
       {/* CTA Section */}
       <section className="py-20 container mx-auto px-4">
         <div className="bg-ink rounded-[2rem] p-10 md:p-16 text-center text-white">
-          <p className="label-mono mb-4">(06) — Ready to Move</p>
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Ready to <span className="accent">Move?</span></h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
             Get a free, no-obligation quote today and experience the difference 
@@ -227,7 +224,6 @@ const Home = () => {
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
           <div className="text-center mb-10">
-            <p className="label-mono mb-4">(07) — Follow Us on Instagram</p>
             <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-3">Follow Us on <span className="accent">Instagram</span></h2>
             <p className="text-lg text-muted-foreground">See our latest moves, images, and reels.</p>
           </div>

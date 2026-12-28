@@ -38,11 +38,6 @@ const useSectionReveal = (path: string) => {
 const Layout = ({ children }: LayoutProps) => {
   const { pathname } = useLocation();
   useSectionReveal(pathname);
-  useEffect(() => {
-    // let the opening loader know the app is running; it slides away
-    // once its counter reaches 100
-    document.getElementById("boot-loader")?.setAttribute("data-app", "ready");
-  }, []);
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />

@@ -66,7 +66,7 @@ const Services = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <PageHero index="03" label="Services" title="Our" accent="services">
+      <PageHero title="Our" accent="services">
         Comprehensive moving solutions designed to meet all your relocation needs.
       </PageHero>
 
@@ -108,7 +108,6 @@ const Services = () => {
       {/* Additional Services */}
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
-          <p className="label-mono mb-4 text-center">(01) — Additional Services</p>
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-12 text-center">Additional <span className="accent">Services</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {additionalServices.map((service, index) => (
@@ -125,7 +124,6 @@ const Services = () => {
       {/* CTA Section */}
       <section className="py-20 container mx-auto px-4">
         <div className="bg-ink rounded-[2rem] p-10 md:p-16 text-center text-white">
-          <p className="label-mono mb-4">(02) — Ready to Get Started</p>
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-4">Ready to Get <span className="accent">Started?</span></h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
             Contact us today for a free consultation and quote. Let's make your move smooth and stress-free.

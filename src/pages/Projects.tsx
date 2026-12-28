@@ -87,7 +87,7 @@ const Projects = () => {
   return (
     <div className="min-h-screen relative">
       {/* Hero Section */}
-      <PageHero index="04" label="Projects" title="Our" accent="projects">
+      <PageHero title="Our" accent="projects">
         Take a look at some of our recent successful moves and see the quality of service we deliver to every client.
       </PageHero>
 

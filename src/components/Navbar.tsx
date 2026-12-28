@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Moon, Sun, Facebook, Instagram, Phone, ArrowUpRight } from "lucide-react";
+import { Menu, X, Moon, Sun, Facebook, Instagram, Phone } from "lucide-react";
 import { useTheme } from "next-themes";
-import logo from "@/assets/moving-united-logo.png";
+import Logo from "@/components/site/Logo";
 import TorontoClock from "@/components/site/TorontoClock";
+import { QUOTE_ANCHOR } from "@/components/moving-day/story";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -31,31 +32,18 @@ const Navbar = () => {
   }, [isOpen]);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-foreground/10 bg-background/80 backdrop-blur-md">
+    <nav className="mu-nav sticky top-0 z-50 w-full border-b border-foreground/10 bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2 shrink-0">
-            <img src={logo} alt="Moving United" className="h-11" />
+            <Logo className="h-12 w-auto" />
           </Link>
 
-          <TorontoClock className="hidden xl:inline-flex" />
-
-          {/* Desktop navigation in small mono caps */}
-          <div className="hidden lg:flex items-center gap-7">
+          {/* Desktop navigation */}
+          <div className="mu-links">
             {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`group relative font-mono text-[11px] uppercase tracking-[0.2em] transition-colors hover:text-foreground ${
-                  isActive(link.path) ? "text-foreground" : "text-foreground/60"
-                }`}
-              >
+              <Link key={link.path} to={link.path} aria-current={isActive(link.path) ? "page" : undefined}>
                 {link.name}
-                <span
-                  className={`absolute -bottom-1.5 left-0 h-px bg-secondary transition-all duration-300 ${
-                    isActive(link.path) ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
-                />
               </Link>
             ))}
           </div>
@@ -67,21 +55,20 @@ const Navbar = () => {
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="hidden lg:flex rounded-full"
             >
-              <Sun className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+              <Sun strokeWidth={1.5} className="h-4 w-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+              <Moon strokeWidth={1.5} className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
               <span className="sr-only">Toggle theme</span>
             </Button>
-            <Button asChild variant="outline" className="hidden md:inline-flex bg-transparent">
-              <a href="tel:4375058275">
-                <Phone className="h-4 w-4" />
-                (437) 505-8275
-              </a>
-            </Button>
-            <Button asChild className="hidden sm:inline-flex">
-              <Link to="/contact">
-                Get a Quote <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </Button>
+            <a href="tel:4375058275" className="mu-btn mu-btn-quiet">
+              <Phone className="h-4 w-4" strokeWidth={1.5} />
+              (437) 505-8275
+            </a>
+            {/* the home page has the quote form on it; other pages link to Contact */}
+            {isActive("/") ? (
+              <a href={`#${QUOTE_ANCHOR}`} className="mu-btn mu-btn-primary">Get a free quote</a>
+            ) : (
+              <Link to="/contact" className="mu-btn mu-btn-primary">Get a free quote</Link>
+            )}
             <Button
               variant="ghost"
               size="icon"
@@ -90,7 +77,7 @@ const Navbar = () => {
               aria-label={isOpen ? "Close menu" : "Open menu"}
               onClick={() => setIsOpen(!isOpen)}
             >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isOpen ? <X className="h-6 w-6" strokeWidth={1.5} /> : <Menu className="h-6 w-6" strokeWidth={1.5} />}
             </Button>
           </div>
         </div>
@@ -107,11 +94,10 @@ const Navbar = () => {
                 <li key={link.path} className="word-in w-full" style={{ animationDelay: `${i * 0.05}s` }}>
                   <Link
                     to={link.path}
-                    className={`flex items-baseline gap-4 text-5xl font-extrabold tracking-tight ${
+                    className={`block text-5xl font-extrabold tracking-tight ${
                       isActive(link.path) ? "text-[#7fd4c9]" : "text-white"
                     }`}
                   >
-                    <span className="font-mono text-xs text-white/40">0{i + 1}</span>
                     {link.name}
                   </Link>
                 </li>

@@ -124,7 +124,7 @@ All colors MUST be HSL.
   .dark .accent {
     color: #7fd4c9;
   }
-  /* small numbered mono labels, e.g. "(02) — Services" */
+  /* small mono labels, e.g. the footer column titles */
   .label-mono {
     @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground;
   }
@@ -134,11 +134,6 @@ All colors MUST be HSL.
   }
   .bg-ink .label-mono {
     color: rgb(255 255 255 / 0.5);
-  }
-  /* outlined display text */
-  .text-outline {
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 1.5px currentColor;
   }
 }
 
@@ -180,12 +175,64 @@ All colors MUST be HSL.
   .marquee-track { animation: none !important; }
 }
 
-/* Moving day hero: gentle float for the 3D video screen and boxes */
-@keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+/* Menu, hero and back-to-top button, from the polished hero design (unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) */
+.mu-nav, .mu-hero, .mu-top { --mu-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+.mu-hero { --mu-road: #0b2a4f; --mu-dash: #f1e6cf; }
+
+/* Navigation */
+.mu-nav { font-family: "Manrope Variable", Manrope, system-ui, sans-serif; }
+.mu-links { display: none; align-items: center; gap: 28px; }
+.mu-links a { font-size: 15px; line-height: 20px; font-weight: 500; color: hsl(var(--muted-foreground)); padding: 8px 0; transition: color 150ms var(--mu-ease); }
+.mu-links a:hover, .mu-links a[aria-current] { color: hsl(var(--foreground)); }
+.mu-links a[aria-current] { box-shadow: inset 0 -2px 0 hsl(var(--secondary)); }
+.mu-nav .mu-btn { height: 40px; padding: 0 16px; }
+.mu-nav .mu-btn-quiet { display: none; }
+@media (max-width: 479px) { .mu-nav .mu-btn-primary { display: none; } }
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1200px) { .mu-nav .mu-btn-quiet { display: inline-flex; } }
+@media (min-width: 1024px) { .mu-links { display: flex; } }
+/* The truck map takes 128px on the right, so the nav shares the hero's container */
+@media (min-width: 1200px) { .mu-nav { padding-right: 128px; } }
+
+/* Buttons */
+.mu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; transition: background-color 150ms var(--mu-ease), border-color 150ms var(--mu-ease), transform 150ms var(--mu-ease); }
+.mu-btn:active { transform: scale(0.98); }
+.mu-btn-primary { background: #0a2f52; color: #fff; }
+.mu-btn-primary:hover { background: #124270; }
+.mu-btn-quiet { color: hsl(var(--foreground)); border: 1px solid hsl(var(--foreground) / 0.16); }
+.mu-btn-quiet:hover { background: hsl(var(--foreground) / 0.05); }
+.dark .mu-btn-primary { background: #f7f4ed; color: #0a2f52; }
+.dark .mu-btn-primary:hover { background: #e9e3d6; }
+.mu-nav a:focus-visible, .mu-nav button:focus-visible, .mu-hero a:focus-visible, .mu-hero button:focus-visible { outline: 2px solid hsl(var(--secondary)); outline-offset: 3px; border-radius: 10px; }
+
+/* Hero */
+.mu-hero { position: relative; overflow: hidden; display: flex; align-items: center; background: hsl(var(--background)); color: hsl(var(--foreground)); font-family: "Manrope Variable", Manrope, system-ui, sans-serif; }
+.mu-grid { width: 100%; max-width: 1280px; margin: 0 auto; padding: 40px 16px 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
+.mu-hero h1 { font-family: inherit; font-size: 40px; line-height: 1.06; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; margin: 0 0 20px; }
+.mu-lede { font-size: 18px; line-height: 28px; color: hsl(var(--muted-foreground)); max-width: 32rem; margin: 0 0 32px; text-wrap: pretty; }
+.mu-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.mu-film { margin: 0; }
+.mu-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #d9c6a3; box-shadow: 0 0 0 1px rgba(21, 29, 40, 0.08), 0 16px 40px -16px rgba(21, 29, 40, 0.28); }
+.mu-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mu-sound { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; background: rgba(21, 29, 40, 0.72); color: #fff; transition: background-color 150ms var(--mu-ease); }
+.mu-sound:hover { background: rgba(21, 29, 40, 0.9); }
+.mu-film figcaption { margin-top: 12px; font-size: 14px; line-height: 20px; color: hsl(var(--muted-foreground)); }
+.mu-road { display: none; }
+.dark .mu-hero { --mu-road: #1d4a7a; }
+
+@media (min-width: 640px) { .mu-hero h1 { font-size: 48px; } .mu-grid { padding: 48px 16px 80px; } }
+@media (min-width: 1024px) {
+  .mu-hero { min-height: calc(100svh - 4rem); }
+  .mu-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 40px; padding: 48px 24px 128px 40px; }
+  .mu-road { display: block; position: absolute; left: 0; bottom: 0; width: 100%; height: 104px; pointer-events: none; }
 }
-@keyframes hero-bob {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(4deg); }
+@media (min-width: 1280px) { .mu-grid { padding-inline: 48px; } .mu-hero h1 { font-size: 56px; letter-spacing: -0.03em; } .mu-lede { font-size: 20px; line-height: 30px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mu-copy, .mu-film { animation: mu-rise 420ms var(--mu-ease) backwards; }
+  .mu-film { animation-delay: 60ms; }
+  @keyframes mu-rise { from { opacity: 0; transform: translateY(10px); } }
 }
+
+/* Back to top appears only after a screen of scrolling */
+.mu-top { transition: opacity 180ms var(--mu-ease), visibility 180ms, background-color 150ms var(--mu-ease); }
+.mu-top:not(.is-on) { opacity: 0; visibility: hidden; }
