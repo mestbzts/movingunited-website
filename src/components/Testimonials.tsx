@@ -1,25 +1,10 @@
 import React, { useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { Star } from "lucide-react";
+import { CLIENT_REVIEWS } from "@/clientReviews";
+import { GOOGLE_MAPS_URL, HOMESTARS_PROFILE_URL } from "@/reviewLinks";
 
-type Testimonial = {
-  id: string;
-  name: string;
-  comment: string;
-  rating: number;
-  createdAt: number;
-};
-
-const defaultSeed: Testimonial[] = [
-  {
-    id: "seed-4",
-    name: "Martin Greystone",
-    comment:
-      "The lads did a great job and secured all my items. A very stressful moving day turned out to be very chill thanks to them. Nothing was damaged, and everything was put in its place. Thank you so much.",
-    rating: 5,
-    createdAt: Date.now() - 1000 * 60 * 60 * 24 * 30,
-  },
-];
+const sourceUrls = { Google: GOOGLE_MAPS_URL, HomeStars: `${HOMESTARS_PROFILE_URL}/reviews` };
 
 export const Testimonials: React.FC = () => {
   const carouselRef = useRef<HTMLDivElement | null>(null);
@@ -42,19 +27,32 @@ export const Testimonials: React.FC = () => {
             className="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar px-10"
             style={{ scrollSnapType: "x mandatory" }}
           >
-            {defaultSeed.map((t) => (
-              <div key={t.id} className="min-w-[320px] max-w-[320px] scroll-snap-align-start">
-                <Card className="p-6 h-full">
-                  <div className="flex items-center gap-1 mb-3">
+            {CLIENT_REVIEWS.map((review) => (
+              <div key={`${review.source}-${review.name}`} className="w-[min(320px,100%)] shrink-0 snap-start scroll-ml-10">
+                <Card className="p-6 h-full flex flex-col">
+                  <div className="flex items-center gap-1 mb-3" role="img" aria-label={`${review.rating} out of 5 stars`}>
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className={`h-4 w-4 ${i < t.rating ? "text-primary fill-primary" : "text-muted-foreground"}`}
-                      />)
-                    )}
+                        className={`h-4 w-4 ${i < review.rating ? "text-primary fill-primary" : "text-muted-foreground"}`}
+                      />
+                    ))}
                   </div>
-                  <p className="text-muted-foreground mb-4">“{t.comment}”</p>
-                  <div className="font-semibold">- {t.name}</div>
+                  <p className="text-muted-foreground mb-4">“{review.comment}”</p>
+                  <div className="mt-auto">
+                    <div className="font-semibold">{review.name}</div>
+                    <div className="text-sm text-muted-foreground">
+                      {review.date} ·{" "}
+                      <a
+                        href={sourceUrls[review.source]}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary underline"
+                      >
+                        {review.source} review
+                      </a>
+                    </div>
+                  </div>
                 </Card>
               </div>
             ))}
