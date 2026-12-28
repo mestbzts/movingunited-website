@@ -1,7 +1,7 @@
 import { partners } from "@/partners";
 
 // The tiles stay white in dark mode so partner logos keep their own colours.
-const tile = "flex h-28 w-40 items-center justify-center rounded-2xl p-5 sm:h-32 sm:w-56 sm:p-6";
+const tile = "flex h-28 w-40 items-center justify-center rounded-2xl p-3 sm:h-32 sm:w-64 sm:p-6";
 
 const Partners = () => {
   if (!partners.length && !__SHOW_PARTNER_SLOTS__) return null;

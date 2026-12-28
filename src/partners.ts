@@ -1,4 +1,5 @@
 import canapyLogo from "@/assets/partners/canapy.png";
+import safeSpaceLogo from "@/assets/partners/safe-space.png";
 
 // Partners shown on the home page. The section stays hidden on the live site
 // until there is at least one entry here. To add one, put the logo file in
@@ -8,4 +9,5 @@ export type Partner = { name: string; logo: string; url: string };
 
 export const partners: Partner[] = [
   { name: "Canapy Furniture", logo: canapyLogo, url: "https://www.canapyfurniture.com/" },
+  { name: "Safe Space Rehabilitation Centre", logo: safeSpaceLogo, url: "https://safespace.ca/" },
 ];
