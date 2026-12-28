@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, Facebook, Instagram, ArrowUpRight } from "lucide-react";
 import GoogleTag from "@/components/GoogleTag";
 import { areas } from "@/areas";
+import logoDark from "@/assets/logo-dark.webp";
 import Marquee from "@/components/site/Marquee";
 import TorontoClock from "@/components/site/TorontoClock";
 
@@ -31,7 +32,6 @@ const Footer = () => (
         {/* call to action */}
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between border-b border-white/10 pb-14">
           <div>
-            <p className="label-mono text-white/50 mb-4">(∞) — Your move is next</p>
             <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] max-w-3xl">
               Ready when <span className="font-serif italic font-normal text-[#7fd4c9]">you are.</span>
             </h2>
@@ -55,7 +55,7 @@ const Footer = () => (
 
         <div className="grid grid-cols-2 gap-10 py-14 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
-            <p className="label-mono text-white/50 mb-4">(01) — Moving United</p>
+            <img src={logoDark} alt="Moving United" width={800} height={229} loading="lazy" className="mb-6 h-auto w-52" />
             <p className="text-white/70 text-sm leading-relaxed max-w-xs">
               Professional moving services you can trust. Making your move smooth and stress-free.
             </p>
@@ -70,7 +70,7 @@ const Footer = () => (
           </div>
 
           <div>
-            <p className="label-mono text-white/50 mb-4">(02) — Pages</p>
+            <p className="label-mono text-white/50 mb-4">Pages</p>
             <ul className="space-y-2.5 text-sm">
               {[
                 ["About Us", "/about"],
@@ -91,7 +91,6 @@ const Footer = () => (
 
           <div>
             <p className="label-mono text-white/50 mb-4">
-              (03) —{" "}
               <Link to="/services" onClick={toTop} className="hover:text-white">
                 Services
               </Link>
@@ -109,7 +108,6 @@ const Footer = () => (
 
           <div>
             <p className="label-mono text-white/50 mb-4">
-              (04) —{" "}
               <Link to="/contact" onClick={toTop} className="hover:text-white">
                 Contact
               </Link>
@@ -137,7 +135,6 @@ const Footer = () => (
 
         <div className="border-t border-white/10 py-10">
           <p className="label-mono text-white/50 mb-4">
-            (05) —{" "}
             <Link to="/service-areas" onClick={toTop} className="hover:text-white">
               Areas we serve
             </Link>
@@ -158,12 +155,6 @@ const Footer = () => (
         </div>
       </div>
 
-      {/* giant outlined wordmark */}
-      <div aria-hidden="true" className="select-none overflow-hidden">
-        <p className="text-outline whitespace-nowrap text-center font-extrabold leading-[0.8] tracking-tighter text-white/25 text-[15vw] translate-y-[12%]">
-          MOVING UNITED
-        </p>
-      </div>
       <div className="container mx-auto px-4 py-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-white/50">
         <p>&copy; {new Date().getFullYear()} Moving United. All rights reserved.</p>
         <p className="font-mono uppercase tracking-[0.2em]">Your move. Our mission.</p>

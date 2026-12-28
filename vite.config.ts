@@ -8,6 +8,10 @@ import { componentTagger } from "lovable-tagger";
 export default defineConfig(({ mode, isSsrBuild }) => ({
   // Bundle dependencies into the build-time renderer.
   ssr: isSsrBuild ? { noExternal: true } : undefined,
+  // Empty partner slots show while developing and on Vercel previews, never on the live site.
+  define: {
+    __SHOW_PARTNER_SLOTS__: JSON.stringify(mode === "development" || process.env.VERCEL_ENV === "preview"),
+  },
   server: {
     historyApiFallback: true,
     host: "::",

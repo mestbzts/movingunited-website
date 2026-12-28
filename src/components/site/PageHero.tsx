@@ -1,34 +1,22 @@
-// Editorial page header used across the site: numbered mono label, a large
-// headline with an italic serif accent, and a big outlined index number.
+// Editorial page header used across the site: a large headline with an italic
+// serif accent.
 import type { ReactNode } from "react";
 import Words from "./Words";
 import TorontoClock from "./TorontoClock";
 
 type Props = {
-  index: string;
-  label: string;
   title: string;
   accent?: string;
   children?: ReactNode;
   actions?: ReactNode;
 };
 
-const PageHero = ({ index, label, title, accent, children, actions }: Props) => (
+const PageHero = ({ title, accent, children, actions }: Props) => (
   <section data-no-reveal className="relative overflow-hidden border-b">
-    {/* big outlined number in the background */}
-    <div
-      aria-hidden="true"
-      className="text-outline pointer-events-none absolute -right-6 -top-10 select-none font-extrabold leading-none text-secondary/25 text-[42vw] md:text-[26vw]"
-    >
-      {index}
-    </div>
     <div className="container relative mx-auto px-4 pt-14 pb-16 md:pt-24 md:pb-24">
-      <div className="flex items-center gap-4 mb-10">
-        <span className="label-mono">
-          ({index}) — {label}
-        </span>
+      <div className="mb-10 hidden items-center gap-4 sm:flex">
         <span className="h-px flex-1 bg-border" />
-        <TorontoClock className="hidden sm:inline-flex" />
+        <TorontoClock />
       </div>
       <h1 className="max-w-5xl text-5xl font-extrabold leading-[0.95] sm:text-6xl md:text-8xl">
         <Words text={title} />

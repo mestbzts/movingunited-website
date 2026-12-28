@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Moon, Sun, Facebook, Instagram, Phone } from "lucide-react";
 import { useTheme } from "next-themes";
-import logo from "@/assets/moving-united-logo.png";
+import Logo from "@/components/site/Logo";
 import TorontoClock from "@/components/site/TorontoClock";
 import { QUOTE_ANCHOR } from "@/components/moving-day/story";
 
@@ -36,7 +36,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2 shrink-0">
-            <img src={logo} alt="Moving United" className="h-11" />
+            <Logo className="h-12 w-auto" />
           </Link>
 
           {/* Desktop navigation */}
@@ -94,11 +94,10 @@ const Navbar = () => {
                 <li key={link.path} className="word-in w-full" style={{ animationDelay: `${i * 0.05}s` }}>
                   <Link
                     to={link.path}
-                    className={`flex items-baseline gap-4 text-5xl font-extrabold tracking-tight ${
+                    className={`block text-5xl font-extrabold tracking-tight ${
                       isActive(link.path) ? "text-[#7fd4c9]" : "text-white"
                     }`}
                   >
-                    <span className="font-mono text-xs text-white/40">0{i + 1}</span>
                     {link.name}
                   </Link>
                 </li>

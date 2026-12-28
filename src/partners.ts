@@ -1,0 +1,7 @@
+// Partners shown on the home page. The section stays hidden on the live site
+// until there is at least one entry here. To add one, put the logo file in
+// src/assets/partners/, import it above the list, and add a line:
+//   { name: "Company name", logo: companyLogo, url: "https://www.example.com/" },
+export type Partner = { name: string; logo: string; url: string };
+
+export const partners: Partner[] = [];
