@@ -1,4 +1,5 @@
 import canapyLogo from "@/assets/partners/canapy.png";
+import istikbalLogo from "@/assets/partners/istikbal-toronto.png";
 import safeSpaceLogo from "@/assets/partners/safe-space.png";
 
 // Partners shown on the home page. The section stays hidden on the live site
@@ -10,4 +11,5 @@ export type Partner = { name: string; logo: string; url: string };
 export const partners: Partner[] = [
   { name: "Canapy Furniture", logo: canapyLogo, url: "https://www.canapyfurniture.com/" },
   { name: "Safe Space Rehabilitation Centre", logo: safeSpaceLogo, url: "https://safespace.ca/" },
+  { name: "Istikbal Toronto", logo: istikbalLogo, url: "https://istikbaltoronto.ca/" },
 ];
