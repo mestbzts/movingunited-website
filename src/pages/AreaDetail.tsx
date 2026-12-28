@@ -20,8 +20,6 @@ const AreaDetail = () => {
   return (
     <div className="min-h-screen">
       <PageHero
-        index="07"
-        label="Service areas"
         title="Movers in"
         accent={area.name}
         actions={
@@ -63,15 +61,11 @@ const AreaDetail = () => {
           </>
         )}
 
-        <p className="label-mono mb-4">(01) — How we can help</p>
-
         <h2 className="text-3xl md:text-5xl font-extrabold leading-[0.95] mt-12 mb-4">How we can <span className="accent">help</span></h2>
         <p className="text-muted-foreground">
           Residential moving, commercial moving, office relocation, staging, furniture assembly and disposal services.
         </p>
         <Link to="/services" className="inline-block mt-4 text-primary underline">View all services</Link>
-
-        <p className="label-mono mb-4">(02) — Nearby areas</p>
 
         <h2 className="text-3xl md:text-5xl font-extrabold leading-[0.95] mt-12 mb-4">Nearby <span className="accent">areas</span></h2>
         <ul className="flex flex-wrap gap-4">

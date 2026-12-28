@@ -8,7 +8,7 @@ import PageHero from "@/components/site/PageHero";
 
 const ServiceAreas = () => (
   <div className="min-h-screen">
-    <PageHero index="07" label="Service areas" title="Areas we" accent="serve">
+    <PageHero title="Areas we" accent="serve">
         Moving United serves homes and businesses in Toronto, York Region and surrounding communities.
       </PageHero>
 

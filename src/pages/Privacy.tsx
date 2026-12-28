@@ -10,7 +10,7 @@ const Privacy = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageHero index="08" label="Privacy" title="Privacy" accent="policy">
+      <PageHero title="Privacy" accent="policy">
         <Link to="/" className="underline">Home</Link>
         <span className="mx-2">/</span>
         <span>Privacy Policy</span>

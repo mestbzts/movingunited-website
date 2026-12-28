@@ -26,7 +26,7 @@ const Contact = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <PageHero index="06" label="Contact" title={"Let's talk about"} accent="your move">
+      <PageHero title={"Let's talk about"} accent="your move">
         Get a free quote or reach out with any questions. We're here to help make your move seamless.
       </PageHero>
 
@@ -36,7 +36,6 @@ const Contact = () => {
           {/* Contact Form */}
           <div className="lg:col-span-2">
             <Card className="p-8 md:p-10 hover:translate-y-0 hover:shadow-none">
-              <p className="label-mono mb-4">(01) — Get Your Free Quote</p>
               <h2 className="text-3xl md:text-5xl font-extrabold leading-[0.95] mb-6">Get Your Free <span className="accent">Quote</span></h2>
               <QuoteForm />
             </Card>

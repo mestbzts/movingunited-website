@@ -124,7 +124,7 @@ All colors MUST be HSL.
   .dark .accent {
     color: #7fd4c9;
   }
-  /* small numbered mono labels, e.g. "(02) — Services" */
+  /* small mono labels, e.g. the footer column titles */
   .label-mono {
     @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground;
   }
@@ -134,11 +134,6 @@ All colors MUST be HSL.
   }
   .bg-ink .label-mono {
     color: rgb(255 255 255 / 0.5);
-  }
-  /* outlined display text */
-  .text-outline {
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 1.5px currentColor;
   }
 }
 

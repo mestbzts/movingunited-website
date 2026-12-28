@@ -30,14 +30,13 @@ const About = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <PageHero index="02" label="About" title="About Moving" accent="United">
+      <PageHero title="About Moving" accent="United">
         Your Move. Our Mission. We're dedicated to making your relocation experience seamless and stress-free with professional service you can trust.
       </PageHero>
 
       {/* Our Story */}
       <section className="py-20 container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <p className="label-mono mb-4 text-center">(01) — Our Story</p>
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-6 text-center">Our <span className="accent">Story</span></h2>
           <div className="space-y-6 text-lg text-muted-foreground">
             <p>
@@ -63,7 +62,6 @@ const About = () => {
       {/* Our Values */}
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
-          <p className="label-mono mb-4 text-center">(02) — Our Core Values</p>
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-12 text-center">Our Core <span className="accent">Values</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (

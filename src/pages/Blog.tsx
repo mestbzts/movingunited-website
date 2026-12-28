@@ -70,7 +70,7 @@ const Blog = () => {
 	return (
 		<div className="min-h-screen">
 			{/* Hero Section */}
-			<PageHero index="05" label="Blog" title="The moving" accent="blog">
+			<PageHero title="The moving" accent="blog">
         Expert advice, tips, and guides to make your move easier and more efficient.
       </PageHero>
 
