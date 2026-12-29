@@ -26,7 +26,7 @@ const Footer = () => (
     <footer className="mt-24 bg-ink text-white overflow-hidden">
       {/* big scrolling services strip */}
       <div className="border-b border-white/10 py-8">
-        <Marquee words={[...services, "Packing", "Storage"]} className="text-5xl md:text-7xl" />
+        <Marquee words={[...services, "Packing", "Handyman work"]} className="text-5xl md:text-7xl" />
       </div>
 
       <div className="container mx-auto px-4 pt-16">

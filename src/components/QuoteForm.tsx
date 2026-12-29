@@ -169,6 +169,7 @@ const QuoteForm = ({ submitLabel = "Get Free Quote" }: { submitLabel?: string })
           <option value="Office Relocation">Office Relocation</option>
           <option value="Staging">Staging</option>
           <option value="Furniture Assembly">Furniture Assembly</option>
+          <option value="Handyman Work">Handyman Work</option>
           <option value="Disposal Services">Disposal Services</option>
           <option value="Other">Other</option>
         </select>
