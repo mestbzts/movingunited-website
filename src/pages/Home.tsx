@@ -6,9 +6,9 @@ import InstagramFeedCarousel from "@/components/InstagramFeedCarousel";
 import Testimonials from "@/components/Testimonials";
 import GoogleReviews from "@/components/GoogleReviews";
 import ReviewLinks from "@/components/ReviewLinks";
-import residentialImage from "@/assets/residential-moving.jpg";
-import commercialImage from "@/assets/commercial-moving.jpg";
-import storageImage from "@/assets/storage-services.jpg";
+import residentialImage from "@/assets/residential-moving.webp";
+import commercialImage from "@/assets/commercial-moving.webp";
+import storageImage from "@/assets/storage-services.webp";
 import BackToTopButton from "@/components/BackToTopButton";
 import { areas } from "@/areas";
 import { QUOTE_ANCHOR } from "@/components/moving-day/story";
@@ -21,18 +21,21 @@ const Home = () => {
     {
       title: "Residential Moving",
       description: "Smooth and stress-free home relocations with experienced professionals.",
+      slug: "residential-moving",
       icon: Package,
       image: residentialImage,
     },
     {
       title: "Commercial Moving",
       description: "Efficient office and business moving services with minimal downtime.",
+      slug: "office-movers",
       icon: Building2,
       image: commercialImage,
     },
     {
       title: "Office Relocation",
       description: "Seamless office transitions with minimal business disruption.",
+      slug: "office-movers",
       icon: Warehouse,
       image: storageImage,
     },
@@ -124,6 +127,7 @@ const Home = () => {
                 <img 
                   src={service.image} 
                   alt={service.title}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                 />
               </div>
@@ -132,8 +136,8 @@ const Home = () => {
                 <h3 className="text-2xl font-bold mb-2">{service.title}</h3>
                 <p className="text-muted-foreground mb-4">{service.description}</p>
                 <Button variant="ghost" asChild className="group/btn">
-                  <Link to="/services">
-                    Learn More 
+                  <Link to={`/services/${service.slug}`}>
+                    About {service.title.toLowerCase()}
                     <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
                   </Link>
                 </Button>

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { SITE_URL, getPageMeta } from "@/seo";
+import { SITE_URL, getPageMeta, getPageSchema } from "@/seo";
 
 const setAttr = (selector: string, attr: string, value: string) => {
   document.head.querySelector(selector)?.setAttribute(attr, value);
@@ -23,6 +23,9 @@ const Seo = () => {
     setAttr('meta[property="og:url"]', "content", url);
     setAttr('meta[name="twitter:title"]', "content", meta.title);
     setAttr('meta[name="twitter:description"]', "content", meta.description);
+
+    const schema = document.getElementById("page-schema");
+    if (schema) schema.textContent = getPageSchema(pathname) || "{}";
   }, [pathname]);
 
   return null;

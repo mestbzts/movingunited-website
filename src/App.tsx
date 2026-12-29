@@ -19,6 +19,7 @@ import Privacy from "./pages/Privacy";
 import ContactThankYou from "@/pages/ContactThankYou";
 import Seo from "@/components/Seo";
 import ServiceAreas from "./pages/ServiceAreas";
+import ServiceDetail from "./pages/ServiceDetail";
 import AreaDetail from "./pages/AreaDetail";
 import type { ReactNode } from "react";
 
@@ -39,6 +40,7 @@ export const AppContent = ({ router }: { router: (children: ReactNode) => ReactN
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/services/:slug" element={<ServiceDetail />} />
               <Route path="/service-areas" element={<ServiceAreas />} />
               <Route path="/service-areas/:slug" element={<AreaDetail />} />
               <Route path="/projects" element={<Projects />} />

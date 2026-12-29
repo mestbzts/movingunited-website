@@ -3,7 +3,7 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { AppContent } from "./App";
 
-export { SITE_URL, pages, notFoundMeta } from "./seo";
+export { SITE_URL, pages, notFoundMeta, getPageSchema } from "./seo";
 
 export const render = (url: string) =>
   renderToString(

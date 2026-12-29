@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import BackToTopButton from "@/components/BackToTopButton";
 import NotFound from "./NotFound";
 import { getArea } from "@/areas";
+import { services } from "@/services";
 import PageHero from "@/components/site/PageHero";
 
 const AreaDetail = () => {
@@ -62,9 +63,14 @@ const AreaDetail = () => {
         )}
 
         <h2 className="text-3xl md:text-5xl font-extrabold leading-[0.95] mt-12 mb-4">How we can <span className="accent">help</span></h2>
-        <p className="text-muted-foreground">
-          Residential moving, commercial moving, office relocation, staging, furniture assembly and disposal services.
-        </p>
+        <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+          {services.map((service) => (
+            <li key={service.slug}>
+              <Link to={`/services/${service.slug}`} className="text-primary underline">{service.name}</Link>
+              : {service.summary}
+            </li>
+          ))}
+        </ul>
         <Link to="/services" className="inline-block mt-4 text-primary underline">View all services</Link>
 
         <h2 className="text-3xl md:text-5xl font-extrabold leading-[0.95] mt-12 mb-4">Nearby <span className="accent">areas</span></h2>

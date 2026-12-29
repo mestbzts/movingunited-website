@@ -1,5 +1,7 @@
 // Page titles and descriptions used by the browser and by the pre-render step.
-import { areas } from "./areas";
+import { areas, getArea } from "./areas";
+import { getService, services } from "./services";
+import { getPost, posts } from "./posts";
 
 export const SITE_URL = "https://www.movingunited.ca";
 
@@ -29,6 +31,11 @@ export const pages: PageMeta[] = [
     description:
       "Residential moving, commercial moving, office relocation, staging, furniture assembly and disposal services in Toronto and the GTA.",
   },
+  ...services.map((service) => ({
+    path: `/services/${service.slug}`,
+    title: service.metaTitle,
+    description: service.metaDescription,
+  })),
   {
     path: "/service-areas",
     title: "Areas We Serve in the GTA | Moving United",
@@ -52,31 +59,11 @@ export const pages: PageMeta[] = [
     description:
       "Practical advice on planning, packing, staging and office relocation from Moving United.",
   },
-  {
-    path: "/blog/0",
-    title: "How to Prepare for a Big Move | Moving United",
-    description: "Essential steps to plan, declutter and pack for a stress-free move.",
-  },
-  {
-    path: "/blog/1",
-    title: "Staging Your Home for Sale | Moving United",
-    description: "Tips to make your home irresistible to buyers.",
-  },
-  {
-    path: "/blog/2",
-    title: "Commercial Relocation Checklist | Moving United",
-    description: "A checklist for a smooth office relocation.",
-  },
-  {
-    path: "/blog/3",
-    title: "Packing Guide for Fragile Items | Moving United",
-    description: "How to safely pack your fragile belongings.",
-  },
-  {
-    path: "/blog/4",
-    title: "Moving Timeline & Checklist | Moving United",
-    description: "A step-by-step timeline for planning a stress-free move.",
-  },
+  ...posts.map((post) => ({
+    path: `/blog/${post.slug}`,
+    title: `${post.title} | Moving United`,
+    description: post.description,
+  })),
   {
     path: "/contact",
     title: "Get a Free Moving Quote | Moving United",
@@ -106,4 +93,48 @@ export const notFoundMeta: PageMeta = {
 export const getPageMeta = (pathname: string): PageMeta => {
   const clean = pathname.replace(/\/+$/, "").toLowerCase() || "/";
   return pages.find((p) => p.path === clean) ?? notFoundMeta;
+};
+
+const BUSINESS_ID = `${SITE_URL}/#business`; // defined in index.html
+
+const breadcrumbs = (...trail: [string, string][]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [["Home", "/"], ...trail].map(([name, path], i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name,
+    item: SITE_URL + path,
+  })),
+});
+
+// Structured data for one page, as JSON-LD. Empty string when the page needs none.
+export const getPageSchema = (pathname: string): string => {
+  const { path, description, noindex } = getPageMeta(pathname);
+  const [, section, slug] = path.split("/");
+  if (noindex || !slug) return "";
+  const url = SITE_URL + path;
+  let graph: object[] = [];
+
+  const service = section === "services" && getService(slug);
+  const area = section === "service-areas" && getArea(slug);
+  const post = section === "blog" && getPost(slug);
+
+  if (service) {
+    graph = [
+      { "@type": "Service", name: service.name, description, url, provider: { "@id": BUSINESS_ID }, areaServed: areas.map((a) => a.name) },
+      breadcrumbs(["Services", "/services"], [service.name, path]),
+    ];
+  } else if (area) {
+    graph = [
+      { "@type": "Service", name: `Movers in ${area.name}`, serviceType: "Moving", description, url, provider: { "@id": BUSINESS_ID }, areaServed: area.name },
+      breadcrumbs(["Service areas", "/service-areas"], [area.name, path]),
+    ];
+  } else if (post) {
+    graph = [
+      { "@type": "BlogPosting", headline: post.title, description, url, datePublished: post.published, publisher: { "@id": BUSINESS_ID } },
+      breadcrumbs(["Blog", "/blog"], [post.title, path]),
+    ];
+  }
+  // "<" is escaped so text can never close the script tag
+  return graph.length ? JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c") : "";
 };

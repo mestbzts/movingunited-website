@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
-const { render, pages, notFoundMeta, SITE_URL } = await import(
+const { render, pages, notFoundMeta, getPageSchema, SITE_URL } = await import(
   pathToFileURL(path.join(root, "dist-ssr", "entry-server.js")).href
 );
 
@@ -34,6 +34,7 @@ const head = (meta) => {
     <meta property="og:url" content="${url}" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />
+    <script type="application/ld+json" id="page-schema">${getPageSchema(meta.path) || "{}"}</script>
     <!--seo-end-->`;
 };
 

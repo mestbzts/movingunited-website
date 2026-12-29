@@ -5,11 +5,12 @@ import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import BackToTopButton from "@/components/BackToTopButton";
-import BigMoveImg from "@/assets/bigmove.jpg";
-import Staging from "@/assets/staging.jpg";
-import Move from "@/assets/move.jpg";
-import Fragile from "@/assets/fragile.jpg";
-import Office from "@/assets/office.jpg";
+import BigMoveImg from "@/assets/bigmove.webp";
+import Staging from "@/assets/staging.webp";
+import Move from "@/assets/move.webp";
+import Fragile from "@/assets/fragile.webp";
+import Office from "@/assets/office.webp";
+import { postPath } from "@/posts";
 import PageHero from "@/components/site/PageHero";
 
 const blogs = [
@@ -103,13 +104,13 @@ const Blog = () => {
 							tabIndex={0}
 							onClick={() => {
 								window.scrollTo(0, 0);
-								navigate(`/blog/${blog.id}`);
+								navigate(postPath(blog.id));
 							}}
 							onKeyDown={(e) => {
 								if (e.key === "Enter" || e.key === " ") {
 									e.preventDefault();
 									window.scrollTo(0, 0);
-									navigate(`/blog/${blog.id}`);
+									navigate(postPath(blog.id));
 								}
 							}}
 						>
@@ -117,6 +118,7 @@ const Blog = () => {
 								<img
 									src={blog.images[0]}
 									alt={blog.title}
+									loading="lazy"
 									className="w-full h-56 object-cover object-center rounded-t-lg"
 								/>
 							)}
@@ -129,7 +131,7 @@ const Blog = () => {
 									{blog.summary}
 								</p>
 								<Link
-									to={`/blog/${blog.id}`}
+									to={postPath(blog.id)}
 									onClick={(e) => {
 										e.stopPropagation();
 										window.scrollTo(0, 0);

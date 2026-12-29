@@ -1,13 +1,15 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { useEffect } from "react";
-import BigMoveImg from "@/assets/bigmove.jpg";
-import Staging from "@/assets/staging.jpg";
-import Move from "@/assets/move.jpg";
-import relocation from "@/assets/office-relocation.jpg";
-import Fragile from "@/assets/fragile.jpg";
+import { getPost } from "@/posts";
+import { getService } from "@/services";
+import BigMoveImg from "@/assets/bigmove.webp";
+import Staging from "@/assets/staging.webp";
+import Move from "@/assets/move.webp";
+import relocation from "@/assets/office-relocation.webp";
+import Fragile from "@/assets/fragile.webp";
 
 const blogs = [
 	{
@@ -138,7 +140,7 @@ At MovingUnited, we go beyond moving boxes. Our Toronto-based team helps homeown
 Here’s how working with a professional moving and assembly company can make your staging process easier, faster, and more effective.
 
 
-**1. Decluttering and Preparatione**
+**1. Decluttering and Preparation**
 The first rule of staging is less is more. Buyers want to see open, clean spaces — not overcrowded rooms.
 Our moving professionals can help you declutter and organize by:
 
@@ -205,7 +207,8 @@ Cables, clutter, and personal items are hidden
 
 Lighting and spacing look perfect for the camera
 
-Once the shoot is done, we can help reset or adjust rooms as needed.**5. Preparing for Photos and Open Houses**
+Once the shoot is done, we can help reset or adjust rooms as needed.
+**5. Preparing for Photos and Open Houses**
 
 **💡 Why Work with a Moving Company for Staging?**
 
@@ -548,9 +551,9 @@ const BlogDetail = () => {
 	const { id } = useParams();
 	const navigate = useNavigate();
 
-	// normalize id: accept either "0" or "Blog0"
-	const normalizedId = id ? (id.startsWith("Blog") ? id.replace(/^Blog/, "") : id) : "";
-	const blog = blogs.find((b) => String(b.id) === normalizedId);
+	const post = getPost(id);
+	const blog = blogs.find((b) => b.id === post?.id);
+	const service = getService(post?.service);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -609,7 +612,7 @@ const BlogDetail = () => {
 
 				{/* Blog Content */}
 				<div className="prose prose-lg max-w-none">
-					{blog.content.split("\n\n").map((paragraph, index) => {
+					{blog.content.replace(/^\*\*(.+)\*\*$/gm, "\n\n**$1**\n\n").split(/\n{2,}/).map((paragraph, index) => {
 						// Check if paragraph is a heading (starts with **)
 						if (paragraph.startsWith("**") && paragraph.endsWith("**")) {
 							const text = paragraph.replace(/\*\*/g, "");
@@ -657,9 +660,16 @@ const BlogDetail = () => {
 					<p className="text-muted-foreground mb-6">
 						Our professional team is ready to make your move stress-free
 					</p>
-					<Button size="lg" onClick={() => navigate("/contact")}>
-						Get a Free Quote
+					<Button size="lg" asChild>
+						<Link to="/contact">Get a Free Quote</Link>
 					</Button>
+					{service && (
+						<p className="mt-4">
+							<Link to={`/services/${service.slug}`} className="text-primary underline">
+								More about {service.name.toLowerCase()}
+							</Link>
+						</p>
+					)}
 				</div>
 
 				{/* Back Button */}
