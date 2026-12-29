@@ -63,7 +63,7 @@ export const services: Service[] = [
     ],
     includes: [
       { title: "After-hours and weekend moves", text: "We can work outside your opening hours to reduce disruption." },
-      { title: "Office furniture and equipment", text: "Desks, chairs, storage and IT equipment moved, assembled and placed." },
+      { title: "Office furniture and equipment", text: "Desks, chairs, cabinets and IT equipment moved, assembled and placed." },
       { title: "Labelling and floor plans", text: "Items are labelled by destination, so each piece lands where your floor plan says it should." },
       { title: "Commercial delivery and setup", text: "Furniture and fixtures delivered, assembled and positioned for venues, stores and institutions." },
     ],
@@ -177,6 +177,35 @@ export const services: Service[] = [
     faqs: [
       { q: "Can you take things away on moving day?", a: "Yes. List the items in your quote request so we can plan space on the truck." },
       { q: "What should I decide before you arrive?", a: "Sort items into keep, donate and discard, and label them. It prevents mix-ups and saves time on the day." },
+    ],
+  },
+  {
+    slug: "handyman",
+    name: "Handyman work",
+    heading: "Moving-day handyman in",
+    headingAccent: "Toronto",
+    metaTitle: "Handyman Help for Your Toronto Move | Moving United",
+    metaDescription:
+      "Light handyman work in Toronto and the GTA for moving and staging: mirrors and decor hung, furniture tightened, small items installed. Free quotes.",
+    summary: "The small jobs that turn a room full of boxes into a home: mirrors hung, furniture tightened and small items installed.",
+    intro: [
+      "Once the furniture is in, there is usually a short list left over. The mirror needs to go up, a table wobbles, and nobody can find the screwdriver. We can take care of light handyman work while we are there for your move.",
+      "It is also useful before you sell. Loose furniture and bare walls stand out in listing photos and at showings.",
+    ],
+    includes: [
+      { title: "Mirrors and light decor", text: "Mirrors, pictures and light decor hung where you want them." },
+      { title: "Furniture fixes", text: "Loose furniture tightened or reassembled so it is steady and safe to use." },
+      { title: "Small installations", text: "Help with small items that need to be fitted in your new home or office." },
+    ],
+    prepare: [
+      "A list of the jobs, with photos if you can",
+      "The size and weight of anything that needs to be hung",
+      "The wall type, if you know it, such as drywall, brick or concrete",
+      "Whether the work is part of a move or staging, and your date",
+    ],
+    faqs: [
+      { q: "Can you do handyman work on moving day?", a: "Yes. Send us the list with your quote request so we can allow the time and bring the right tools." },
+      { q: "What kind of jobs do you take on?", a: "Light work such as hanging mirrors and decor, tightening or reassembling furniture and installing small items. If you are not sure about a job, send us a photo and ask." },
     ],
   },
 ];

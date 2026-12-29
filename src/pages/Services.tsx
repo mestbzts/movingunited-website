@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { Package, Building2, Warehouse, Box, Truck, Shield } from "lucide-react";
+import { Package, Building2, Warehouse, Box, Truck, Shield, Hammer } from "lucide-react";
 import residentialImage from "@/assets/residential-moving.webp";
 import commercialImage from "@/assets/commercial-moving.webp";
 import storageImage from "@/assets/storage-services.webp";
@@ -67,6 +67,12 @@ const Services = () => {
       title: "Disposal Services",
       description: "Responsible disposal and donation services for items you no longer need during your move.",
     },
+    {
+      slug: "handyman",
+      icon: Hammer,
+      title: "Handyman Work",
+      description: "Mirrors and light decor hung, loose furniture tightened and small items installed.",
+    },
   ];
 
   return (
@@ -121,7 +127,7 @@ const Services = () => {
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-12 text-center">Additional <span className="accent">Services</span></h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
             {additionalServices.map((service, index) => (
               <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
                 <service.icon className="h-12 w-12 text-primary mb-4" />
