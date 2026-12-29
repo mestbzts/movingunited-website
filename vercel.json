@@ -8,5 +8,32 @@
       "path": "/api/instagram-refresh",
       "schedule": "0 9 * * 1"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/0",
+      "destination": "/blog/how-to-prepare-for-a-big-move",
+      "permanent": true
+    },
+    {
+      "source": "/blog/1",
+      "destination": "/blog/staging-your-home-for-sale",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2",
+      "destination": "/blog/commercial-relocation-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/blog/3",
+      "destination": "/blog/packing-guide-for-fragile-items",
+      "permanent": true
+    },
+    {
+      "source": "/blog/4",
+      "destination": "/blog/moving-timeline-and-checklist",
+      "permanent": true
+    }
   ]
 }

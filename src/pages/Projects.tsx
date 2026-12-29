@@ -2,14 +2,14 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Calendar } from "lucide-react";
 import { useEffect } from "react";
-import TiffEventImg from "@/assets/Tiff-event.jpg";
-import luxuryHome from "@/assets/ilkin.jpeg";
+import TiffEventImg from "@/assets/Tiff-event.webp";
+import luxuryHome from "@/assets/ilkin.webp";
 import BackToTopButton from "@/components/BackToTopButton";
-import ChairsImg from "@/assets/Chairs-deliv.jpeg";
-import Windowss from "@/assets/windows-deliv.jpeg";
-import Furniturestore from "@/assets/furniture-store.jpeg";
-import phisio from "@/assets/phisio.jpg";
-import MTCC from "@/assets/mtcc-setup.jpeg";
+import ChairsImg from "@/assets/Chairs-deliv.webp";
+import Windowss from "@/assets/windows-deliv.webp";
+import Furniturestore from "@/assets/furniture-store.webp";
+import phisio from "@/assets/phisio.webp";
+import MTCC from "@/assets/mtcc-setup.webp";
 import PageHero from "@/components/site/PageHero";
 const Projects = () => {
 
@@ -110,7 +110,8 @@ const Projects = () => {
                 <div className="w-full" style={{ height: "240px" }}>
                   <img
                     src={project.images[0]}
-                    alt={project.title}
+                    alt={`${project.title}, ${project.location}`}
+                    loading={index ? "lazy" : undefined}
                     className="w-full h-full object-cover object-center rounded"
                     style={{ aspectRatio: "3/4" }}
                   />
@@ -126,7 +127,7 @@ const Projects = () => {
                     {project.date}
                   </div>
                 </div>
-                <h3 className="text-lg font-bold mb-1">{project.title}</h3>
+                <h2 className="text-lg font-bold mb-1">{project.title}</h2>
                 <div className="flex items-center text-xs text-muted-foreground mb-2">
                   <MapPin className="h-3 w-3 mr-1" />
                   {project.location}

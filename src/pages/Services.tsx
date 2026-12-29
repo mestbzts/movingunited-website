@@ -2,9 +2,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Package, Building2, Warehouse, Box, Truck, Shield } from "lucide-react";
-import residentialImage from "@/assets/residential-moving.jpg";
-import commercialImage from "@/assets/commercial-moving.jpg";
-import storageImage from "@/assets/storage-services.jpg";
+import residentialImage from "@/assets/residential-moving.webp";
+import commercialImage from "@/assets/commercial-moving.webp";
+import storageImage from "@/assets/storage-services.webp";
 import BackToTopButton from "@/components/BackToTopButton";
 import PageHero from "@/components/site/PageHero";
 
@@ -13,6 +13,7 @@ const Services = () => {
     {
       title: "Residential Moving",
       description: "Whether you're moving across town or across the country, our residential moving services ensure your belongings arrive safely and on time. We handle everything from packing to unpacking.",
+      slug: "residential-moving",
       image: residentialImage,
       features: [
         "Full-service packing and unpacking",
@@ -24,6 +25,7 @@ const Services = () => {
     {
       title: "Commercial Moving",
       description: "Minimize downtime with our efficient commercial moving services. We understand the importance of getting your business up and running quickly in your new location.",
+      slug: "office-movers",
       image: commercialImage,
       features: [
         "After-hours and weekend moves",
@@ -35,6 +37,7 @@ const Services = () => {
     {
       title: "Office Relocation",
       description: "Specialized office moving services designed to keep your business operations running smoothly during the transition to your new workspace.",
+      slug: "office-movers",
       image: storageImage,
       features: [
         "Strategic planning and coordination",
@@ -47,16 +50,19 @@ const Services = () => {
 
   const additionalServices = [
     {
+      slug: "staging",
       icon: Box,
       title: "Staging",
       description: "Professional staging services to help your property look its best for showings and open houses.",
     },
     {
+      slug: "furniture-assembly",
       icon: Truck,
       title: "Furniture Assembly",
       description: "Expert furniture assembly and disassembly services to ensure safe transport and proper setup.",
     },
     {
+      slug: "furniture-disposal",
       icon: Shield,
       title: "Disposal Services",
       description: "Responsible disposal and donation services for items you no longer need during your move.",
@@ -82,6 +88,7 @@ const Services = () => {
                 <img 
                   src={service.image} 
                   alt={service.title}
+                  loading={index ? "lazy" : undefined}
                   className="rounded-xl shadow-lg w-full h-[400px] object-cover"
                 />
               </div>
@@ -96,9 +103,14 @@ const Services = () => {
                     </li>
                   ))}
                 </ul>
-                <Button asChild>
-                  <Link to="/contact">Request a Quote</Link>
-                </Button>
+                <div className="flex flex-wrap items-center gap-6">
+                  <Button asChild>
+                    <Link to="/contact">Request a Quote</Link>
+                  </Button>
+                  <Link to={`/services/${service.slug}`} className="text-primary underline">
+                    More about {service.title.toLowerCase()}
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
@@ -114,7 +126,10 @@ const Services = () => {
               <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
                 <service.icon className="h-12 w-12 text-primary mb-4" />
                 <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground">{service.description}</p>
+                <p className="text-muted-foreground mb-4">{service.description}</p>
+                <Link to={`/services/${service.slug}`} className="text-primary underline">
+                  More about {service.title.toLowerCase()}
+                </Link>
               </Card>
             ))}
           </div>

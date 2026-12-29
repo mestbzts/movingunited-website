@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, Facebook, Instagram, ArrowUpRight } from "lucide-react";
 import GoogleTag from "@/components/GoogleTag";
 import { areas } from "@/areas";
+import { services as servicePages } from "@/services";
 import logoDark from "@/assets/logo-dark.webp";
 import Marquee from "@/components/site/Marquee";
 import TorontoClock from "@/components/site/TorontoClock";
@@ -96,10 +97,10 @@ const Footer = () => (
               </Link>
             </p>
             <ul className="space-y-2.5 text-sm">
-              {services.map((s) => (
-                <li key={s}>
-                  <Link to="/services" onClick={toTop} className={linkClass}>
-                    {s.charAt(0).toUpperCase() + s.slice(1)}
+              {servicePages.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/services/${s.slug}`} onClick={toTop} className={linkClass}>
+                    {s.name}
                   </Link>
                 </li>
               ))}

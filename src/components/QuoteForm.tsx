@@ -124,45 +124,45 @@ const QuoteForm = ({ submitLabel = "Get Free Quote" }: { submitLabel?: string })
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-sm font-medium mb-2">First Name</label>
-          <Input name="firstName" placeholder="EX:John" required />
+          <label htmlFor="quote-firstName" className="block text-sm font-medium mb-2">First Name</label>
+          <Input id="quote-firstName" name="firstName" placeholder="EX:John" required />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">Last Name</label>
-          <Input name="lastName" placeholder="EX:Stone" required />
+          <label htmlFor="quote-lastName" className="block text-sm font-medium mb-2">Last Name</label>
+          <Input id="quote-lastName" name="lastName" placeholder="EX:Stone" required />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-sm font-medium mb-2">Email</label>
-          <Input name="email" type="email" placeholder="john@example.com" required />
+          <label htmlFor="quote-email" className="block text-sm font-medium mb-2">Email</label>
+          <Input id="quote-email" name="email" type="email" placeholder="john@example.com" required />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">Phone</label>
-          <Input name="phone" type="tel" placeholder="(xxx) xxx-xxxx" required />
+          <label htmlFor="quote-phone" className="block text-sm font-medium mb-2">Phone</label>
+          <Input id="quote-phone" name="phone" type="tel" placeholder="(xxx) xxx-xxxx" required />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-sm font-medium mb-2">Current Address</label>
-          <Input name="currentAddress" placeholder="123 church St" required />
+          <label htmlFor="quote-currentAddress" className="block text-sm font-medium mb-2">Current Address</label>
+          <Input id="quote-currentAddress" name="currentAddress" placeholder="123 church St" required />
         </div>
         <div>
-          <label className="block text-sm font-medium mb-2">New Address</label>
-          <Input name="newAddress" placeholder="456 lawrence Ave" required />
+          <label htmlFor="quote-newAddress" className="block text-sm font-medium mb-2">New Address</label>
+          <Input id="quote-newAddress" name="newAddress" placeholder="456 lawrence Ave" required />
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-2">Move Date</label>
-        <Input name="moveDate" type="date" required />
+        <label htmlFor="quote-moveDate" className="block text-sm font-medium mb-2">Move Date</label>
+        <Input id="quote-moveDate" name="moveDate" type="date" required />
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-2">Service Type</label>
-        <select name="serviceType" className="w-full px-4 py-2 rounded-md border bg-background" required>
+        <label htmlFor="quote-serviceType" className="block text-sm font-medium mb-2">Service Type</label>
+        <select id="quote-serviceType" name="serviceType" className="w-full px-4 py-2 rounded-md border bg-background" required>
           <option value="">Select a service</option>
           <option value="Residential Moving">Residential Moving</option>
           <option value="Commercial Moving">Commercial Moving</option>
@@ -175,8 +175,8 @@ const QuoteForm = ({ submitLabel = "Get Free Quote" }: { submitLabel?: string })
       </div>
 
       <div>
-        <label className="block text-sm font-medium mb-2">Additional Details</label>
-        <Textarea
+        <label htmlFor="quote-additionalDetails" className="block text-sm font-medium mb-2">Additional Details</label>
+        <Textarea id="quote-additionalDetails"
           name="additionalDetails"
           placeholder="Tell us about your move (size of home/office, list of items, elevator availability, etc.)"
           rows={5}

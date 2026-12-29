@@ -153,7 +153,8 @@ const DesktopRoad = () => {
       style={{ width: RAIL_W, background: NAVY }}
     >
       <div ref={world} className="absolute left-0 top-0 will-change-transform" style={{ width: MAP_W, height: MAP_H }}>
-        <img src="/road/road-map.webp" alt="" width={MAP_W} height={MAP_H} className="block h-full w-full" decoding="async" />
+        {/* lazy: phones hide this rail, so they never download the map */}
+        <img src="/road/road-map.webp" loading="lazy" alt="" width={MAP_W} height={MAP_H} className="block h-full w-full" decoding="async" />
         {/* the truck, anchored at its wheels on the road's centre line */}
         <div ref={truck} className="absolute left-0 top-0">
           <div className="absolute h-2.5 w-10 -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-black/30 blur-[3px]" />
