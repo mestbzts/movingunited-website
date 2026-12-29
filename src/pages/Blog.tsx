@@ -10,52 +10,11 @@ import Staging from "@/assets/staging.webp";
 import Move from "@/assets/move.webp";
 import Fragile from "@/assets/fragile.webp";
 import Office from "@/assets/office.webp";
-import { postPath } from "@/posts";
+import { postPath, posts } from "@/posts";
 import PageHero from "@/components/site/PageHero";
 
-const blogs = [
-	{
-		id: 0,
-		title: "How to Prepare for a Big Move",
-		category: "Moving Tips",
-		summary: "Essential steps to make your move stress-free.",
-		content: "Full blog content for preparing for a big move...",
-		images: [BigMoveImg],
-	},
-	{
-		id: 1,
-		title: "How to Stage Your Home",
-		category: "Staging",
-		summary: "Tips to make your home irresistible to buyers.",
-		content: "Full blog content for staging your home...",
-		images: [Staging],
-	},
-	{
-		id: 2,
-		title: "Commercial Relocation Checklist",
-		category: "Commercial",
-		summary: "A checklist for a smooth office relocation.",
-		content: "Full blog content for commercial relocation...",
-		images: [Office],
-	},
-	{
-		id: 3,
-		title: "Packing Guide for Fragile Items",
-		category: "Packing Guide",
-		summary: "How to safely pack your fragile belongings.",
-		content: "Full blog content for packing fragile items...",
-		images: [Fragile],
-	},
-	{
-		id: 4,
-		title: "Planning Your Move: Timeline & Checklist",
-		category: "Planning",
-		summary: "A step-by-step timeline for a stress-free move.",
-		content: "Full blog content for planning your move...",
-		images: [Move],
-	},
-	// ...add more blogs as needed
-];
+const images = [BigMoveImg, Staging, Office, Fragile, Move]; // by post id
+const blogs = posts.map((p) => ({ ...p, summary: p.description, images: [images[p.id]] }));
 
 const categories = ["All", ...Array.from(new Set(blogs.map((b) => b.category)))];
 

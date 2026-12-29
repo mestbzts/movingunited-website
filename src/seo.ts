@@ -61,7 +61,7 @@ export const pages: PageMeta[] = [
   },
   ...posts.map((post) => ({
     path: `/blog/${post.slug}`,
-    title: `${post.title} | Moving United`,
+    title: `${post.metaTitle} | Moving United`,
     description: post.description,
   })),
   {
@@ -131,7 +131,7 @@ export const getPageSchema = (pathname: string): string => {
     ];
   } else if (post) {
     graph = [
-      { "@type": "BlogPosting", headline: post.title, description, url, datePublished: post.published, publisher: { "@id": BUSINESS_ID } },
+      { "@type": "BlogPosting", headline: post.title, description, url, datePublished: post.published, dateModified: post.updated, author: { "@id": BUSINESS_ID }, publisher: { "@id": BUSINESS_ID } },
       breadcrumbs(["Blog", "/blog"], [post.title, path]),
     ];
   }
