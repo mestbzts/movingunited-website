@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { HOURS } from "@/hours";
 import QuoteForm from "@/components/QuoteForm";
 import BackToTopButton from "@/components/BackToTopButton";
 import PageHero from "@/components/site/PageHero";
@@ -19,7 +20,7 @@ const Contact = () => {
     {
       icon: Clock,
       title: "Business Hours",
-      details: ["Mon-Fri: 8am - 8pm", "Sat: 8am - 7pm"],
+      details: HOURS,
     },
   ];
 
@@ -37,7 +38,7 @@ const Contact = () => {
           <div className="lg:col-span-2">
             <Card className="p-8 md:p-10 hover:translate-y-0 hover:shadow-none">
               <h2 className="text-3xl md:text-5xl font-extrabold leading-[0.95] mb-6">Get Your Free <span className="accent">Quote</span></h2>
-              <QuoteForm />
+              <QuoteForm plain />
             </Card>
           </div>
 

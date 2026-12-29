@@ -29,7 +29,7 @@ const ElfsightReviews = () => {
 
   return (
     <div ref={anchor} className="min-h-px">
-      <div className="elfsight-app-47e19cbe-b50b-40c4-a69f-0c41bc99a677 mb-8" data-elfsight-app-lazy />
+      <div className="elfsight-app-47e19cbe-b50b-40c4-a69f-0c41bc99a677" data-elfsight-app-lazy />
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import { ReactNode, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigationType } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollRoad from "./site/ScrollRoad";
@@ -37,7 +37,13 @@ const useSectionReveal = (path: string) => {
 
 const Layout = ({ children }: LayoutProps) => {
   const { pathname } = useLocation();
+  const navigationType = useNavigationType();
   useSectionReveal(pathname);
+  // Links open the new page at its top; Back and Forward keep the browser's position.
+  useEffect(() => {
+    if (navigationType !== "POP") window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
