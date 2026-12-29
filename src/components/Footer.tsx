@@ -1,164 +1,84 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, Facebook, Instagram, ArrowUpRight } from "lucide-react";
+import { Facebook, Instagram } from "lucide-react";
 import GoogleTag from "@/components/GoogleTag";
 import { areas } from "@/areas";
-import { services as servicePages } from "@/services";
+import { services } from "@/services";
+import { HOURS } from "@/hours";
 import logoDark from "@/assets/logo-dark.webp";
-import Marquee from "@/components/site/Marquee";
-import TorontoClock from "@/components/site/TorontoClock";
-
-const services = [
-  "Residential moving",
-  "Commercial moving",
-  "Office relocation",
-  "Staging",
-  "Furniture assembly",
-  "Disposal services",
-];
 
 const toTop = () => window.scrollTo(0, 0);
 
-const linkClass = "text-white/70 hover:text-white transition-colors";
+const pages = [
+  ["About us", "/about"],
+  ["Services", "/services"],
+  ["Projects", "/projects"],
+  ["Blog", "/blog"],
+  ["Contact", "/contact"],
+  ["Privacy policy", "/privacy"],
+];
 
 const Footer = () => (
   <>
     <GoogleTag />
-    <footer className="mt-24 bg-ink text-white overflow-hidden">
-      {/* big scrolling services strip */}
-      <div className="border-b border-white/10 py-8">
-        <Marquee words={[...services, "Packing", "Handyman work"]} className="text-5xl md:text-7xl" />
-      </div>
-
-      <div className="container mx-auto px-4 pt-16">
-        {/* call to action */}
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between border-b border-white/10 pb-14">
-          <div>
-            <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] max-w-3xl">
-              Ready when <span className="font-serif italic font-normal text-[#7fd4c9]">you are.</span>
-            </h2>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link
-              to="/contact"
-              onClick={toTop}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-8 font-semibold text-ink transition hover:bg-[#7fd4c9]"
-            >
-              Get a free quote <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <a
-              href="tel:+14375058275"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 px-8 font-semibold transition hover:bg-white/10"
-            >
-              <Phone className="h-4 w-4" /> 437-505-8275
-            </a>
+    <footer className="mu-foot">
+      <div className="mu-wrap">
+        <div className="mu-ready">
+          <h2>Ready when you are</h2>
+          <div className="mu-row">
+            <Link className="mu-btn mu-btn-light" to="/contact" onClick={toTop}>Get a free quote</Link>
+            <a className="mu-btn mu-btn-line" href="tel:+14375058275">(437) 505-8275</a>
           </div>
         </div>
-
-        <div className="grid grid-cols-2 gap-10 py-14 md:grid-cols-4">
-          <div className="col-span-2 md:col-span-1">
-            <img src={logoDark} alt="Moving United" width={800} height={229} loading="lazy" className="mb-6 h-auto w-52" />
-            <p className="text-white/70 text-sm leading-relaxed max-w-xs">
-              Professional moving services you can trust. Making your move smooth and stress-free.
-            </p>
-            <div className="flex items-center gap-4 mt-6">
-              <a href="https://www.facebook.com/profile.php?id=61580116989375" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={linkClass}>
-                <Facebook className="h-5 w-5" />
+        <div className="mu-cols">
+          <div>
+            <img src={logoDark} alt="Moving United" width={800} height={229} loading="lazy" />
+            <p>Home and office moves across Toronto and York Region, by licensed, insured movers</p>
+            <div className="mu-social">
+              <a href="https://www.facebook.com/profile.php?id=61580116989375" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <Facebook size={20} strokeWidth={1.5} aria-hidden />
               </a>
-              <a href="https://www.instagram.com/movingunited.ca/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={linkClass}>
-                <Instagram className="h-5 w-5" />
+              <a href="https://www.instagram.com/movingunited.ca/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <Instagram size={20} strokeWidth={1.5} aria-hidden />
               </a>
             </div>
           </div>
-
           <div>
-            <p className="label-mono text-white/50 mb-4">Pages</p>
-            <ul className="space-y-2.5 text-sm">
-              {[
-                ["About Us", "/about"],
-                ["Services", "/services"],
-                ["Projects", "/projects"],
-                ["Blog", "/blog"],
-                ["Contact", "/contact"],
-                ["Privacy Policy", "/privacy"],
-              ].map(([name, to]) => (
-                <li key={to}>
-                  <Link to={to} onClick={toTop} className={linkClass}>
-                    {name}
-                  </Link>
-                </li>
+            <h3>Pages</h3>
+            <ul>
+              {pages.map(([name, to]) => (
+                <li key={to}><Link to={to} onClick={toTop}>{name}</Link></li>
               ))}
             </ul>
           </div>
-
           <div>
-            <p className="label-mono text-white/50 mb-4">
-              <Link to="/services" onClick={toTop} className="hover:text-white">
-                Services
-              </Link>
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              {servicePages.map((s) => (
-                <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`} onClick={toTop} className={linkClass}>
-                    {s.name}
-                  </Link>
-                </li>
+            <h3><Link to="/services" onClick={toTop}>Services</Link></h3>
+            <ul>
+              {services.map((s) => (
+                <li key={s.slug}><Link to={`/services/${s.slug}`} onClick={toTop}>{s.name}</Link></li>
               ))}
             </ul>
           </div>
-
           <div>
-            <p className="label-mono text-white/50 mb-4">
-              <Link to="/contact" onClick={toTop} className="hover:text-white">
-                Contact
-              </Link>
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              <li className="flex items-center gap-2 text-white/70">
-                <Phone className="h-4 w-4" />
-                <a href="tel:+14375058275" className="hover:text-white">437-505-8275</a>
-              </li>
-              <li className="flex items-center gap-2 text-white/70">
-                <Mail className="h-4 w-4" />
-                <a href="mailto:info@movingunited.ca" className="hover:text-white">info@movingunited.ca</a>
-              </li>
-              <li className="text-white/70">
-                Mon-Fri: 8am - 8pm
-                <br />
-                Sat: 8am - 7pm
-              </li>
-              <li>
-                <TorontoClock className="text-white/50" />
-              </li>
+            <h3><Link to="/contact" onClick={toTop}>Contact</Link></h3>
+            <ul>
+              <li><a href="tel:+14375058275">(437) 505-8275</a></li>
+              <li><a href="mailto:info@movingunited.ca">info@movingunited.ca</a></li>
+              <li className="mu-hours">{HOURS[0]}<br />{HOURS[1]}</li>
             </ul>
           </div>
         </div>
-
-        <div className="border-t border-white/10 py-10">
-          <p className="label-mono text-white/50 mb-4">
-            <Link to="/service-areas" onClick={toTop} className="hover:text-white">
-              Areas we serve
-            </Link>
-          </p>
-          <ul className="flex flex-wrap gap-2">
+        <div className="mu-towns">
+          <h3><Link to="/service-areas" onClick={toTop}>Areas we serve</Link></h3>
+          <ul>
             {areas.map((area) => (
-              <li key={area.slug}>
-                <Link
-                  to={`/service-areas/${area.slug}`}
-                  onClick={toTop}
-                  className="inline-block rounded-full border border-white/15 px-4 py-1.5 text-sm text-white/70 transition hover:border-white/50 hover:text-white"
-                >
-                  {area.name}
-                </Link>
-              </li>
+              <li key={area.slug}><Link to={`/service-areas/${area.slug}`} onClick={toTop}>{area.name}</Link></li>
             ))}
           </ul>
         </div>
-      </div>
-
-      <div className="container mx-auto px-4 py-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-xs text-white/50">
-        <p>&copy; {new Date().getFullYear()} Moving United. All rights reserved.</p>
-        <p className="font-mono uppercase tracking-[0.2em]">Your move. Our mission.</p>
+        <div className="mu-legal">
+          <p>&copy; {new Date().getFullYear()} Moving United. All rights reserved.</p>
+          <p>Your move, our mission</p>
+        </div>
       </div>
     </footer>
   </>
