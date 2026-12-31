@@ -247,7 +247,7 @@ All colors MUST be HSL.
 .mu-btn-line:hover { background: rgba(255, 255, 255, 0.1); }
 
 /* Quote */
-.mu-quote { scroll-margin-top: 104px; }
+.mu-quote { scroll-margin-top: 64px; }
 .mu-quote .mu-wrap { display: grid; gap: 40px; }
 .mu-checks { display: grid; gap: 12px; margin: 24px 0 0 !important; font-size: 16px; line-height: 24px; }
 .mu-checks li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; }
@@ -367,7 +367,6 @@ All colors MUST be HSL.
 }
 @media (min-width: 1024px) {
   .mu-wrap { padding: 0 24px 0 40px; }
-  .mu-quote { scroll-margin-top: 64px; }
   .mu-quote .mu-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
   .mu-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; }
   .mu-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
