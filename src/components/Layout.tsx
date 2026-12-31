@@ -49,8 +49,7 @@ const Layout = ({ children }: LayoutProps) => {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <ScrollRoad />
-      {/* room for the road's strip under the navbar on phones */}
-      <div className="flex flex-1 flex-col pt-[40px] lg:pt-0">
+      <div className="flex flex-1 flex-col">
         <main className="flex-1">{children}</main>
         {pathname === "/" && <Arrival />}
         <Footer />
