@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import BackToTopButton from "@/components/BackToTopButton";
 import PageHero from "@/components/site/PageHero";
 
 const Privacy = () => {
@@ -119,7 +118,6 @@ const Privacy = () => {
         </div>
       </article>
 
-      <BackToTopButton />
     </div>
   );
 };

@@ -3,6 +3,7 @@ import { useLocation, useNavigationType } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import ScrollRoad from "./site/ScrollRoad";
+import Arrival from "./site/Arrival";
 
 interface LayoutProps {
   children: ReactNode;
@@ -48,9 +49,10 @@ const Layout = ({ children }: LayoutProps) => {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <ScrollRoad />
-      {/* room for the road: a strip under the navbar on phones, the right edge on desktop */}
-      <div className="flex flex-1 flex-col pt-[40px] lg:mr-32 lg:pt-0">
+      {/* room for the road's strip under the navbar on phones */}
+      <div className="flex flex-1 flex-col pt-[40px] lg:pt-0">
         <main className="flex-1">{children}</main>
+        {pathname === "/" && <Arrival />}
         <Footer />
       </div>
     </div>

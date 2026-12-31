@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import BackToTopButton from "@/components/BackToTopButton";
 import { CheckCircle } from "lucide-react";
 
 const ContactThankYou = () => {
@@ -21,7 +20,6 @@ const ContactThankYou = () => {
         </div>
       </div>
 
-      <BackToTopButton />
     </div>
   );
 };

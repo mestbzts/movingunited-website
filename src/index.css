@@ -169,8 +169,8 @@ All colors MUST be HSL.
   .js-reveal main section:not([data-no-reveal]):not(.is-in) { opacity: 1; transform: none; }
 }
 
-/* Menu, hero and back-to-top button, from the polished hero design (unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) */
-.mu-nav, .mu-hero, .mu-top { --mu-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+/* Menu and hero, from the polished hero design (unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) */
+.mu-nav, .mu-hero { --mu-ease: cubic-bezier(0.22, 1, 0.36, 1); }
 .mu-hero { --mu-road: #0b2a4f; --mu-dash: #f1e6cf; }
 
 /* Navigation */
@@ -184,8 +184,6 @@ All colors MUST be HSL.
 @media (max-width: 479px) { .mu-nav .mu-btn-primary { display: none; } }
 @media (min-width: 640px) and (max-width: 1023px), (min-width: 1200px) { .mu-nav .mu-btn-quiet { display: inline-flex; } }
 @media (min-width: 1024px) { .mu-links { display: flex; } }
-/* The truck map takes 128px on the right, so the nav shares the hero's container */
-@media (min-width: 1200px) { .mu-nav { padding-right: 128px; } }
 
 /* Buttons */
 .mu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 10px; font-size: 15px; line-height: 20px; font-weight: 600; white-space: nowrap; transition: background-color 150ms var(--mu-ease), border-color 150ms var(--mu-ease), transform 150ms var(--mu-ease); }
@@ -226,10 +224,6 @@ All colors MUST be HSL.
   .mu-film { animation-delay: 60ms; }
   @keyframes mu-rise { from { opacity: 0; transform: translateY(10px); } }
 }
-
-/* Back to top appears only after a screen of scrolling */
-.mu-top { transition: opacity 180ms var(--mu-ease), visibility 180ms, background-color 150ms var(--mu-ease); }
-.mu-top:not(.is-on) { opacity: 0; visibility: hidden; }
 
 /* Home page sections below the hero, quote form and footer, from the polished homepage design (unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) */
 .mu-sec, .mu-foot { --mu-ease: cubic-bezier(0.22, 1, 0.36, 1); --mu-navy: #0b2a4f; --mu-hair: hsl(var(--foreground) / 0.12); font-family: "Manrope Variable", Manrope, system-ui, sans-serif; }
@@ -382,3 +376,71 @@ All colors MUST be HSL.
   .mu-revs { grid-auto-columns: calc((100% - 32px) / 3); }
 }
 @media (min-width: 1280px) { .mu-wrap { padding: 0 48px; } .mu-areas { columns: 3; } }
+
+/* The road down the page, the logo it builds and the arrival scene (components/site/ScrollRoad.tsx, Journey.tsx, LogoBuilder.tsx, Arrival.tsx) */
+:root { --so-road: #0b2a4f; --so-road-navy: #1d4a7a; --so-plan: hsl(var(--foreground) / 0.22); --so-house: #0b2a54; --so-tower: #20645f; --so-box: #f5a623; --so-pop: cubic-bezier(0.34, 1.56, 0.64, 1); }
+.dark { --so-road: #1d4a7a; --so-house: #fff; --so-tower: #35a196; }
+.so-page { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; pointer-events: none; z-index: 10; }
+/* each stretch widens from nothing as the truck gets near, so the road seems to lay itself */
+.so-seg { stroke-width: 0; transition: stroke-width 420ms var(--so-pop); }
+.so-dash { opacity: 0; transition: opacity 260ms 180ms; }
+.is-laid .so-seg { stroke-width: var(--so-wide); }
+.so-dash.is-laid { opacity: 1; }
+.so-turn { transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
+.so-truck { filter: drop-shadow(0 3px 3px rgba(8, 20, 40, 0.4)); }
+.so-piece { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; transition: opacity 120ms; }
+.so-piece svg, .so-fly svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.so-piece.is-taken { opacity: 0; }
+.so-fly { position: fixed; z-index: 45; pointer-events: none; }
+.so-ring { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .so-ring { animation: so-ring 1.8s ease-out infinite; }
+  .so-bob { animation: so-bob 1.8s ease-in-out infinite; }
+  @keyframes so-ring { from { transform: scale(0.6); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+  @keyframes so-bob { 50% { transform: translateY(-4px); } }
+}
+@media (min-width: 1024px) {
+  .js-road .mu-road { display: none; }
+  main .container { padding-inline: 6.5rem !important; }
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .mu-wrap, .mu-grid { padding-inline: 68px; }
+}
+
+/* Back to top: the logo, put together as the truck delivers its pieces */
+.so-logo { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 76px; height: 76px; padding: 14px; border-radius: 14px; background: hsl(var(--card)); border: 1px solid hsl(var(--foreground) / 0.12); transition: border-color 150ms, opacity 180ms, visibility 180ms; }
+.so-logo:not(.is-on) { opacity: 0; visibility: hidden; }
+.so-logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.so-logo:hover { border-color: hsl(var(--foreground) / 0.32); }
+.so-logo:focus-visible { outline: 2px solid hsl(var(--secondary)); outline-offset: 3px; }
+.so-part { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); transition: transform 420ms var(--so-pop); }
+.so-part.is-in { transform: none; }
+@media (max-width: 767px) { .so-logo { width: 60px; height: 60px; padding: 11px; } }
+
+/* Arrival: the truck drives past and leaves the finished logo behind it */
+.so-arrive { height: 210vh; background: #0b2a4f; color: #fff; font-family: "Manrope Variable", Manrope, system-ui, sans-serif; }
+.so-arrive ~ .mu-foot .mu-ready { display: none; }
+.so-arrive ~ .mu-foot .mu-cols { border-top: 0; }
+.so-scene { position: sticky; top: 64px; height: calc(100svh - 64px); min-height: 460px; overflow: hidden; }
+.so-scene .mu-wrap { position: relative; z-index: 2; padding-top: clamp(56px, 15vh, 150px); }
+.so-scene h2 { font-family: inherit; font-size: clamp(40px, 5.6vw, 84px); line-height: 1; font-weight: 600; letter-spacing: -0.035em; max-width: 7em; margin: 0 0 32px; text-wrap: balance; }
+.so-scene a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 10px; }
+.so-ground { position: absolute; left: 0; bottom: 0; width: 100%; height: 150px; }
+.so-street { position: absolute; left: -4%; bottom: 62px; width: 108%; height: clamp(200px, 40vh, 380px); fill: #113760; will-change: transform; }
+.so-street rect { fill: #0b2a4f; transition: fill 500ms; }
+.so-street .is-lit rect { fill: #e9b757; }
+.so-mark { position: absolute; left: 50%; bottom: 112px; width: clamp(150px, 27vw, 400px); }
+.so-mark svg { display: block; width: 100%; overflow: visible; }
+.so-mark .so-part { transform: scale(1, 0); transition-duration: 620ms; }
+.so-mark .so-part.is-in { transform: none; }
+.so-door { fill: #0b2a4f; opacity: 0; transition: fill 500ms 450ms, opacity 200ms; }
+.so-door.is-in { opacity: 1; }
+.so-door.is-lit { fill: #ffd27a; }
+.so-van { position: absolute; left: 0; bottom: 88px; width: min(18vw, 270px); will-change: transform; filter: drop-shadow(0 10px 10px rgba(4, 12, 26, 0.45)); }
+.so-van img { display: block; width: 100%; }
+@media (max-width: 767px) { .so-arrive { height: 170vh; } .so-street { left: -60%; width: 240%; height: 200px; } .so-mark { left: 34%; width: 40vw; } .so-van { width: 28vw; min-width: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .so-arrive { height: auto; }
+  .so-scene { position: relative; top: 0; }
+  .so-seg, .so-dash, .so-turn, .so-part, .so-door, .so-street rect { transition: none !important; }
+}

@@ -1,4 +1,3 @@
-import BackToTopButton from "@/components/BackToTopButton";
 import { Card } from "@/components/ui/card";
 import { Users, Award, Clock, Heart } from "lucide-react";
 import PageHero from "@/components/site/PageHero";
@@ -74,7 +73,6 @@ const About = () => {
           </div>
         </div>
       </section>
-      <BackToTopButton />
     </div>
   );
 };

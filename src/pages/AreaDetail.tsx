@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import BackToTopButton from "@/components/BackToTopButton";
 import NotFound from "./NotFound";
 import { getArea } from "@/areas";
 import { services } from "@/services";
@@ -87,7 +86,6 @@ const AreaDetail = () => {
           })}
         </ul>
       </section>
-      <BackToTopButton />
     </div>
   );
 };
