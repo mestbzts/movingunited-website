@@ -17,7 +17,7 @@ const BackToTopButton = () => {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
-      className={`mu-top ${visible ? "is-on " : ""}fixed bottom-5 right-5 lg:right-[calc(var(--rail-top,var(--rail,8rem))+1rem)] z-40 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white shadow-lg ring-1 ring-white/10 transition hover:bg-secondary`}
+      className={`mu-top ${visible ? "is-on " : ""}fixed bottom-5 right-5 lg:right-[var(--top-right,9rem)] z-40 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white shadow-lg ring-1 ring-white/10 transition hover:bg-secondary`}
     >
       <ArrowUp className="h-4 w-4" />
     </button>
