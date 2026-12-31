@@ -49,7 +49,7 @@ const Layout = ({ children }: LayoutProps) => {
       <Navbar />
       <ScrollRoad />
       {/* room for the road: a strip under the navbar on phones, the right edge on desktop */}
-      <div className="flex flex-1 flex-col pt-[40px] lg:mr-32 lg:pt-0">
+      <div className="flex flex-1 flex-col pt-[40px] lg:mr-[var(--rail,8rem)] lg:pt-0">
         <main className="flex-1">{children}</main>
         <Footer />
       </div>

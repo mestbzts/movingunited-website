@@ -382,3 +382,27 @@ All colors MUST be HSL.
   .mu-revs { grid-auto-columns: calc((100% - 32px) / 3); }
 }
 @media (min-width: 1280px) { .mu-wrap { padding: 0 48px; } .mu-areas { columns: 3; } }
+
+/* Scroll indicator options (components/site/ScrollOptions.tsx) */
+:root { --so-road: #0b2a4f; --so-shaft: hsl(var(--muted)); }
+.dark { --so-road: #1d4a7a; }
+:root[data-scroll="road"] { --rail: 112px; }
+:root[data-scroll="lift"] { --rail: 128px; }
+:root[data-scroll="stops"] { --rail: 80px; }
+.so-rail, .so-stops { display: none; position: fixed; right: 0; z-index: 40; }
+.so-rail { top: 64px; bottom: 0; overflow: hidden; pointer-events: none; background: hsl(var(--background)); border-left: 1px solid hsl(var(--foreground) / 0.12); }
+.so-turn { transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
+.so-truck { filter: drop-shadow(0 0 1px #f1e6cf) drop-shadow(0 0 1px #f1e6cf); }
+.so-stops { right: 16px; top: calc(50% + 32px); transform: translateY(-50%); width: 48px; padding: 30px 0; border-radius: 16px; background: hsl(var(--card)); box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.1), 0 12px 32px -14px rgba(21, 29, 40, 0.35); font-family: "Manrope Variable", Manrope, system-ui, sans-serif; }
+.so-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 2px; background: hsl(var(--foreground) / 0.14); transform-origin: top; }
+.so-done { background: hsl(var(--secondary)); }
+.so-stop { position: absolute; left: 0; width: 48px; height: 38px; margin-top: -19px; }
+.so-stop::before { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: hsl(var(--card)); border: 3px solid hsl(var(--muted-foreground) / 0.6); }
+.so-stop[data-past]::before { border-color: hsl(var(--secondary)); }
+.so-stop:focus-visible { outline: 2px solid hsl(var(--secondary)); outline-offset: -4px; border-radius: 12px; }
+.so-stop span { position: absolute; right: 56px; top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 6px 12px; border-radius: 8px; background: #0b2a4f; color: #fff; font-size: 14px; line-height: 20px; font-weight: 500; opacity: 0; visibility: hidden; transition: opacity 150ms; }
+.so-stop:hover span, .so-stop:focus-visible span { opacity: 1; visibility: visible; }
+@media (min-width: 1024px) { .so-rail, .so-stops { display: block; } }
+@media (min-width: 1360px) { :root[data-scroll="stops"] { --rail: 0px; --rail-top: 72px; } }
+@media (max-height: 520px) { .so-stops { display: none; } }
+@media (prefers-reduced-motion: reduce) { .so-turn, .so-stop span { transition: none; } }
