@@ -4,7 +4,6 @@ import { MapPin, Calendar } from "lucide-react";
 import { useEffect } from "react";
 import TiffEventImg from "@/assets/Tiff-event.webp";
 import luxuryHome from "@/assets/ilkin.webp";
-import BackToTopButton from "@/components/BackToTopButton";
 import ChairsImg from "@/assets/Chairs-deliv.webp";
 import Windowss from "@/assets/windows-deliv.webp";
 import Furniturestore from "@/assets/furniture-store.webp";
@@ -150,7 +149,6 @@ const Projects = () => {
         </div>
       </section>
 
-      <BackToTopButton />
     </div>
   );
 };

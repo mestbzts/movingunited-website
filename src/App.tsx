@@ -13,7 +13,6 @@ import Blog from "./pages/Blog";
 import BlogDetail from "./pages/BlogDetail";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
-import BackToTopButton from "@/components/BackToTopButton";
 import FacebookPixel from '@/components/FacebookPixel';
 import Privacy from "./pages/Privacy";
 import ContactThankYou from "@/pages/ContactThankYou";

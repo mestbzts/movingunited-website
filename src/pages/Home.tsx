@@ -6,7 +6,6 @@ import GoogleReviews from "@/components/GoogleReviews";
 import residentialImage from "@/assets/residential-moving.webp";
 import commercialImage from "@/assets/commercial-moving.webp";
 import officeImage from "@/assets/storage-services.webp";
-import BackToTopButton from "@/components/BackToTopButton";
 import { areas } from "@/areas";
 import { QUOTE_ANCHOR } from "@/components/moving-day/story";
 import QuoteForm from "@/components/QuoteForm";
@@ -156,7 +155,6 @@ const Home = () => (
     <Testimonials />
     {/* renders nothing until /api/google-reviews returns reviews */}
     <GoogleReviews />
-    <BackToTopButton />
   </div>
 );
 

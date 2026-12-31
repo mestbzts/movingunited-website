@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { MapPin } from "lucide-react";
-import BackToTopButton from "@/components/BackToTopButton";
 import { areas } from "@/areas";
 import PageHero from "@/components/site/PageHero";
 
@@ -30,7 +29,6 @@ const ServiceAreas = () => (
         </Button>
       </div>
     </section>
-    <BackToTopButton />
   </div>
 );
 

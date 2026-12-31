@@ -1,27 +1,13 @@
-// The site-wide scroll ride: the Moving United truck drives a winding road.
-// Scroll down and it drives down the road; scroll back up and it turns
-// around and drives back.
-//
-// Desktop: a window on the right edge looking down on an illustrated road
-// map (Buzzy art, downtown at the top, the new home at the bottom). The
-// camera follows the truck, and the truck sprite is picked from 8 views
-// by the direction it is driving.
-// Phones: a short wavy road under the navbar with the same truck.
-//
-// One rAF loop moves everything with transforms, and only runs while the
-// truck is still catching up with the scroll position.
+// The site-wide scroll ride: the Moving United truck lays a road down the page
+// (desktop, Journey.tsx) or drives a short strip under the navbar (phones,
+// below), and the logo is put together piece by piece on the way.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { ROAD_POINTS } from "./roadPath";
-import ScrollOption from "./ScrollOptions";
-import { readOption } from "./scrollOption";
+import Journey from "./Journey";
+import LogoBuilder from "./LogoBuilder";
 
 const NAVY = "#0a2850";
 const PAPER = "#f6f1e8";
-
-const RAIL_W = 128; // must match lg:mr-32 in Layout
-const MAP_W = 400; // the road map is drawn at this width (1024x4096 source)
-const MAP_H = MAP_W * 4;
 
 // 8 views of the truck, indexed clockwise from "heading right" in 45° steps
 const VIEWS = ["right", "down-right", "down", "down-left", "left", "up-left", "up", "up-right"];
@@ -61,8 +47,7 @@ const useTruckMotion = (
   route: Route,
   look: number,
   render: (f: Frame) => void,
-  deps: unknown[],
-  span: [number, number] = [0, 1] // the part of the road the page maps onto
+  deps: unknown[]
 ) => {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,7 +62,7 @@ const useTruckMotion = (
       p = reduce ? target : p + diff * 0.12;
       if (Math.abs(target - p) < 0.0004) p = target;
       if (Math.abs(diff) > 0.0005) dir = diff > 0 ? 1 : -1;
-      const s = (span[0] + (span[1] - span[0]) * p) * route.total;
+      const s = p * route.total;
       const a = route.at(s - look);
       const b = route.at(s + look);
       // the way the truck faces: along the road, or back up it when reversing
@@ -111,69 +96,6 @@ const setSprite = (img: HTMLImageElement | null, deg: number) => {
   if (!img) return;
   const src = spriteFor(deg);
   if (img.getAttribute("src") !== src) img.setAttribute("src", src);
-};
-
-/* ------------------------------------------------------------------ */
-/*  Desktop: a window onto the road map that follows the truck         */
-/* ------------------------------------------------------------------ */
-const DesktopRoad = () => {
-  const [railH, setRailH] = useState(800);
-  useEffect(() => {
-    const measure = () => setRailH(window.innerHeight - 64);
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
-
-  const route = useMemo(() => makeRoute(ROAD_POINTS.map(([x, y]) => ({ x: x * MAP_W, y: y * MAP_H }))), []);
-  const world = useRef<HTMLDivElement>(null);
-  const truck = useRef<HTMLDivElement>(null);
-  const img = useRef<HTMLImageElement>(null);
-
-  useTruckMotion(
-    route,
-    10,
-    ({ p, pt, heading, moving }) => {
-      // the truck drifts from the upper part of the window to the lower part,
-      // and the map slides under it, keeping the truck in view
-      const camX = clamp(RAIL_W / 2 - pt.x, RAIL_W - MAP_W, 0);
-      const camY = clamp(railH * (0.3 + 0.4 * p) - pt.y, railH - MAP_H, 0);
-      if (world.current) world.current.style.transform = `translate3d(${camX}px, ${camY}px, 0)`;
-      const bob = moving ? Math.sin(performance.now() / 60) * 0.8 : 0;
-      if (truck.current) truck.current.style.transform = `translate3d(${pt.x}px, ${pt.y + bob}px, 0)`;
-      setSprite(img.current, heading);
-    },
-    [railH],
-    // start just past downtown's edge, stop at the new home's driveway
-    [0.035, 0.955]
-  );
-
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed bottom-0 right-0 top-16 z-40 hidden overflow-hidden border-l border-foreground/10 lg:block"
-      style={{ width: RAIL_W, background: NAVY }}
-    >
-      <div ref={world} className="absolute left-0 top-0 will-change-transform" style={{ width: MAP_W, height: MAP_H }}>
-        {/* lazy: phones hide this rail, so they never download the map */}
-        <img src="/road/road-map.webp" loading="lazy" alt="" width={MAP_W} height={MAP_H} className="block h-full w-full" decoding="async" />
-        {/* the truck, anchored at its wheels on the road's centre line */}
-        <div ref={truck} className="absolute left-0 top-0">
-          <div className="absolute h-2.5 w-10 -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-black/30 blur-[3px]" />
-          <img
-            ref={img}
-            src={spriteFor(90)}
-            alt=""
-            className="absolute bottom-[-5px] left-0 h-[46px] w-auto max-w-none -translate-x-1/2 drop-shadow-[0_2px_2px_rgba(0,0,0,.25)]"
-          />
-        </div>
-      </div>
-      {/* soft vignette so the window reads as a window */}
-      <div className="absolute inset-x-0 top-0 h-8" style={{ background: "linear-gradient(rgba(10,40,80,.55), transparent)" }} />
-      <div className="absolute inset-x-0 bottom-0 h-8" style={{ background: "linear-gradient(transparent, rgba(10,40,80,.55))" }} />
-      <div className="absolute inset-y-0 left-0 w-3" style={{ background: "linear-gradient(90deg, rgba(10,40,80,.35), transparent)" }} />
-    </div>
-  );
 };
 
 /* ------------------------------------------------------------------ */
@@ -243,12 +165,11 @@ const ScrollRoad = () => {
     });
   }, []);
   if (!mounted) return null;
-  const option = readOption();
-  if (option) return <ScrollOption key={pathname} option={option} strip={<MobileRoad key={`m${pathname}`} />} />;
   return (
     <>
-      <DesktopRoad key={`d${pathname}`} />
+      <Journey key={`d${pathname}`} />
       <MobileRoad key={`m${pathname}`} />
+      <LogoBuilder key={`l${pathname}`} />
     </>
   );
 };

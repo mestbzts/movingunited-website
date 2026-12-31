@@ -5,7 +5,6 @@ import { Package, Building2, Warehouse, Box, Truck, Shield, Hammer } from "lucid
 import residentialImage from "@/assets/residential-moving.webp";
 import commercialImage from "@/assets/commercial-moving.webp";
 import storageImage from "@/assets/storage-services.webp";
-import BackToTopButton from "@/components/BackToTopButton";
 import PageHero from "@/components/site/PageHero";
 
 const Services = () => {
@@ -154,7 +153,6 @@ const Services = () => {
           </Button>
         </div>
       </section>
-      <BackToTopButton />
     </div>
   );
 };

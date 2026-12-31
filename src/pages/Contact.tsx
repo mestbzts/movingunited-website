@@ -2,7 +2,6 @@ import { Card } from "@/components/ui/card";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { HOURS } from "@/hours";
 import QuoteForm from "@/components/QuoteForm";
-import BackToTopButton from "@/components/BackToTopButton";
 import PageHero from "@/components/site/PageHero";
 
 const Contact = () => {
@@ -84,7 +83,6 @@ const Contact = () => {
           </div>
         </div>
       </section>
-      <BackToTopButton />
     </div>
   );
 };

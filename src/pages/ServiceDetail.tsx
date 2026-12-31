@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import BackToTopButton from "@/components/BackToTopButton";
 import PageHero from "@/components/site/PageHero";
 import NotFound from "./NotFound";
 import { areas } from "@/areas";
@@ -103,7 +102,6 @@ const ServiceDetail = () => {
           ))}
         </ul>
       </section>
-      <BackToTopButton />
     </div>
   );
 };
