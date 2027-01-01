@@ -57,6 +57,17 @@ export const posts = [
     updated: "2026-12-29",
     service: "residential-moving",
   },
+  {
+    id: 5,
+    slug: "moving-cost-toronto",
+    title: "What Affects the Cost of Movers in Toronto?",
+    metaTitle: "Cost of Movers in Toronto: What Affects It",
+    category: "Planning",
+    description: "What affects the cost of movers in Toronto and the GTA: access, crew size, packing and dates. Plus what to ask when you compare moving quotes.",
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    service: "residential-moving",
+  },
 ];
 
 export const formatDate = (iso: string) =>

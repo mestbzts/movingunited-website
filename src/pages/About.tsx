@@ -83,7 +83,7 @@ const About = () => {
               Convention Centre, staging for a TIFF VIP lounge and 150 chairs delivered and assembled for a university
               library.
             </li>
-            <li>Our movers are licensed and insured.</li>
+            <li>Our movers are licensed and insured. We carry $2 million in liability insurance and $15,000 in coverage for your belongings in transit.</li>
             <li>Quotes are free, with no obligation to book.</li>
             <li>We are open {HOURS.join("; ")}.</li>
             <li>
