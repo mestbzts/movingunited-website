@@ -11,7 +11,7 @@ const Partners = () => {
           {partners.map((partner) => (
             <li key={partner.url}>
               <a href={partner.url} target="_blank" rel="noopener">
-                <img src={partner.logo} alt={partner.name} loading="lazy" />
+                <img src={partner.logo} alt={partner.name} width={partner.width} height={partner.height} loading="lazy" />
               </a>
             </li>
           ))}

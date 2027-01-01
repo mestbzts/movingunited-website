@@ -7,6 +7,10 @@ export type Area = {
   tips: { title: string; text: string }[];
   nearby: string[];
   recentWork?: string[];
+  metaTitle?: string;
+  metaDescription?: string;
+  sections?: { title: string; text: string[]; service: string }[]; // service: slug to link to
+  review?: string; // name of a client from this area, as written in clientReviews.ts
 };
 
 export const areas: Area[] = [
@@ -59,6 +63,25 @@ export const areas: Area[] = [
       { title: "Label by destination room", text: "Clear labels on boxes and equipment make unloading quicker, especially in larger homes and offices." },
     ],
     nearby: ["toronto", "woodbridge", "orangeville"],
+    metaTitle: "Mississauga Movers: Home & Office Moves | Moving United",
+    metaDescription: "House, condo and office movers in Mississauga. After-hours office moves, furniture assembly and disposal. Free, no-obligation quote: (437) 505-8275.",
+    sections: [
+      {
+        title: "Office and commercial moves in Mississauga",
+        text: [
+          "If your business is moving between units in a business park or into an office tower, the plan starts with your working hours. We can move after hours or on a weekend, so the packing up and setting up happen while your team is away.",
+          "Desks, chairs, cabinets and IT equipment are labelled by destination, moved and put back together to your floor plan. Ask both property managers about loading docks, freight elevators and any insurance paperwork, and send us the rules with your quote request.",
+        ],
+        service: "office-movers",
+      },
+      {
+        title: "House and condo moves in Mississauga",
+        text: [
+          "A City Centre condo move runs on elevator bookings, while a house in Streetsville or Meadowvale usually means stairs, a garage and a basement. Tell us which you are leaving and which you are moving into, because the crew and timing depend on both.",
+        ],
+        service: "residential-moving",
+      },
+    ],
   },
   {
     slug: "vaughan",
@@ -71,6 +94,25 @@ export const areas: Area[] = [
       { title: "Separate business equipment", text: "For commercial moves, list IT equipment, files and heavy items in advance." },
     ],
     nearby: ["woodbridge", "kleinburg", "richmond-hill", "north-york"],
+    metaTitle: "Vaughan Movers: Home & Office Moves | Moving United",
+    metaDescription: "House, condo and office movers in Vaughan. After-hours office moves, furniture assembly and disposal. Free, no-obligation quote: (437) 505-8275.",
+    sections: [
+      {
+        title: "Office and commercial moves in Vaughan",
+        text: [
+          "Commercial moves in areas such as Concord can mix office furniture with stock, shelving or equipment. List them separately when you ask for a quote so we can plan what loads first and what needs to be running first at the other end.",
+          "We move offices, clinics and stores, and deliver and set up furniture. After-hours and weekend moves are available if closing during the day is not an option.",
+        ],
+        service: "office-movers",
+      },
+      {
+        title: "House and condo moves in Vaughan",
+        text: [
+          "Moving into a tower near the Vaughan Metropolitan Centre is mostly about the elevator booking. Moving from a house in Maple or Thornhill is mostly about volume. We can pack everything, pack only the fragile pieces, or move boxes you have packed yourself.",
+        ],
+        service: "residential-moving",
+      },
+    ],
   },
   {
     slug: "woodbridge",
@@ -107,6 +149,15 @@ export const areas: Area[] = [
       { title: "Keep essentials with you", text: "Set aside documents, medication and chargers so they do not go on the truck." },
     ],
     nearby: ["markham", "vaughan", "aurora", "stouffville"],
+    sections: [
+      {
+        title: "Office moves in Richmond Hill",
+        text: [
+          "We can move your office outside working hours, with furniture and IT equipment labelled, moved and set up to your floor plan. Share the loading and elevator rules for both buildings when you ask for a quote.",
+        ],
+        service: "office-movers",
+      },
+    ],
   },
   {
     slug: "markham",
@@ -119,6 +170,25 @@ export const areas: Area[] = [
       { title: "Map your new office", text: "A simple floor plan showing desks and equipment helps everything land in the right place." },
     ],
     nearby: ["richmond-hill", "stouffville", "scarborough", "north-york"],
+    metaTitle: "Markham Movers: Home & Office Moves | Moving United",
+    metaDescription: "House, condo and office movers in Markham. After-hours office moves, furniture assembly and disposal. Free, no-obligation quote: (437) 505-8275.",
+    sections: [
+      {
+        title: "Office and commercial moves in Markham",
+        text: [
+          "For a Markham office move, we work from your floor plan. Each desk, cabinet and computer is labelled for the spot it is going to, then moved, reassembled and placed there.",
+          "Back up your data before moving day and tell us about servers, printers or anything heavy. If you need to keep trading, ask about an evening or weekend move.",
+        ],
+        service: "office-movers",
+      },
+      {
+        title: "House moves in Markham",
+        text: [
+          "A heritage home in Unionville and a newer house in Cornell need different plans. Older doorways may mean taking furniture apart inside, and rear-lane garages can change where we load. We take beds, tables and wardrobes apart for the move and rebuild them in the right room.",
+        ],
+        service: "residential-moving",
+      },
+    ],
   },
   {
     slug: "stouffville",
@@ -131,6 +201,7 @@ export const areas: Area[] = [
       { title: "Give us both addresses", text: "Travel between the two homes affects timing, so include them in your quote request." },
     ],
     nearby: ["markham", "uxbridge", "aurora", "richmond-hill"],
+    review: "Garth Fairman, Stouffville",
   },
   {
     slug: "aurora",
@@ -143,6 +214,25 @@ export const areas: Area[] = [
       { title: "Plan reassembly", text: "List beds and other furniture you want set up the same day." },
     ],
     nearby: ["newmarket", "richmond-hill", "stouffville"],
+    metaTitle: "Aurora Movers: Home & Office Moves | Moving United",
+    metaDescription: "House, condo and office movers in Aurora. After-hours office moves, furniture assembly and disposal. Free, no-obligation quote: (437) 505-8275.",
+    sections: [
+      {
+        title: "House and apartment moves in Aurora",
+        text: [
+          "You choose how much we do: full packing, help with fragile items only, or moving boxes you have packed yourself. We take beds, tables and wardrobes apart before the move and rebuild them at the new address.",
+          "If you are moving between Aurora and Toronto, give us both addresses and your elevator times so the travel is built into the schedule.",
+        ],
+        service: "residential-moving",
+      },
+      {
+        title: "Small business moves in Aurora",
+        text: [
+          "We move offices, clinics and stores, and can work in the evening or on a weekend. Tell us your opening hours, what equipment you have and which room needs to be ready first.",
+        ],
+        service: "office-movers",
+      },
+    ],
   },
   {
     slug: "newmarket",

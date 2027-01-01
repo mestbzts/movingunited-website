@@ -4,7 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import NotFound from "./NotFound";
 import { getArea } from "@/areas";
-import { services } from "@/services";
+import { getService, services } from "@/services";
+import { CLIENT_REVIEWS } from "@/clientReviews";
+import { GOOGLE_MAPS_URL, HOMESTARS_PROFILE_URL } from "@/reviewLinks";
 import PageHero from "@/components/site/PageHero";
 
 const AreaDetail = () => {
@@ -16,6 +18,8 @@ const AreaDetail = () => {
   }, [slug]);
 
   if (!area) return <NotFound />;
+
+  const review = CLIENT_REVIEWS.find((r) => r.name === area.review);
 
   return (
     <div className="min-h-screen">
@@ -48,6 +52,43 @@ const AreaDetail = () => {
             </Card>
           ))}
         </div>
+
+        {area.sections?.map((section) => {
+          const service = getService(section.service);
+          return (
+            <div key={section.title}>
+              <h2 className="text-3xl font-bold mt-12 mb-4">{section.title}</h2>
+              <div className="space-y-4 text-muted-foreground">
+                {section.text.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+              </div>
+              {service && (
+                <Link to={`/services/${service.slug}`} className="inline-block mt-4 text-primary underline">
+                  More about {service.name.toLowerCase()}
+                </Link>
+              )}
+            </div>
+          );
+        })}
+
+        {review && (
+          <>
+            <h2 className="text-3xl font-bold mt-12 mb-4">From a client in {area.name}</h2>
+            <blockquote className="text-lg text-muted-foreground">“{review.comment}”</blockquote>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {review.name}, {review.date},{" "}
+              <a
+                href={review.source === "Google" ? GOOGLE_MAPS_URL : `${HOMESTARS_PROFILE_URL}/reviews`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline"
+              >
+                {review.source} review
+              </a>
+            </p>
+          </>
+        )}
 
         {area.recentWork && (
           <>

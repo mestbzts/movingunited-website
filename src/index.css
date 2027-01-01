@@ -219,12 +219,6 @@ All colors MUST be HSL.
 }
 @media (min-width: 1280px) { .mu-grid { padding-inline: 48px; } .mu-hero h1 { font-size: 56px; letter-spacing: -0.03em; } .mu-lede { font-size: 20px; line-height: 30px; } }
 
-@media (prefers-reduced-motion: no-preference) {
-  .mu-copy, .mu-film { animation: mu-rise 420ms var(--mu-ease) backwards; }
-  .mu-film { animation-delay: 60ms; }
-  @keyframes mu-rise { from { opacity: 0; transform: translateY(10px); } }
-}
-
 /* Home page sections below the hero, quote form and footer, from the polished homepage design (unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) */
 .mu-sec, .mu-foot { --mu-ease: cubic-bezier(0.22, 1, 0.36, 1); --mu-navy: #0b2a4f; --mu-hair: hsl(var(--foreground) / 0.12); font-family: "Manrope Variable", Manrope, system-ui, sans-serif; }
 .mu-sec { padding: 64px 0; color: hsl(var(--foreground)); }

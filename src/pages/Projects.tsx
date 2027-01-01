@@ -2,6 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Calendar } from "lucide-react";
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import TiffEventImg from "@/assets/Tiff-event.webp";
 import luxuryHome from "@/assets/ilkin.webp";
 import ChairsImg from "@/assets/Chairs-deliv.webp";
@@ -98,7 +99,7 @@ const Projects = () => {
               key={index}
               className="overflow-hidden hover:shadow-lg transition-shadow flex flex-col"
               style={{
-                aspectRatio: "3/4",
+                width: "100%",
                 minHeight: "520px", // slightly taller for more text
                 maxWidth: "400px",
                 margin: "0 auto"
@@ -147,6 +148,12 @@ const Projects = () => {
             </Card>
           ))}
         </div>
+        <p className="mt-12 text-center text-lg text-muted-foreground">
+          Planning something similar? Read about our{" "}
+          <Link to="/services/office-movers" className="text-primary underline">office and commercial moving</Link>,{" "}
+          <Link to="/services/staging" className="text-primary underline">staging</Link> and{" "}
+          <Link to="/services/residential-moving" className="text-primary underline">residential moving</Link>.
+        </p>
       </section>
 
     </div>
