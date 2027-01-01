@@ -16,19 +16,30 @@ const HeroVideo = () => {
   useEffect(() => {
     const el = video.current;
     if (!el) return;
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    const src = small ? "/video/moving-day-small.mp4" : "/video/moving-day.mp4";
     // With reduced motion the film waits for the visitor, with normal controls.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setReducedMotion(true);
-      el.pause();
+      el.preload = "none";
+      el.src = src;
       return;
     }
-    // Only play while the film is on screen.
+    // Only play while the film is on screen, and only fetch it once the page has loaded.
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) el.play().catch(() => undefined);
       else el.pause();
     });
-    observer.observe(el);
-    return () => observer.disconnect();
+    const start = () => {
+      el.src = src;
+      observer.observe(el);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      observer.disconnect();
+    };
   }, []);
 
   const toggleSound = () => {
@@ -60,9 +71,7 @@ const HeroVideo = () => {
           <div className="mu-frame">
             <video
               ref={video}
-              src="/video/moving-day.mp4"
-              poster="/video/moving-day-poster.jpg"
-              autoPlay={!reducedMotion}
+              poster="/video/moving-day-poster.webp"
               controls={reducedMotion}
               muted
               loop

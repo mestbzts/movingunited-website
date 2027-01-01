@@ -6,6 +6,9 @@ import GoogleReviews from "@/components/GoogleReviews";
 import residentialImage from "@/assets/residential-moving.webp";
 import commercialImage from "@/assets/commercial-moving.webp";
 import officeImage from "@/assets/storage-services.webp";
+import residentialSmall from "@/assets/residential-moving-800.webp";
+import commercialSmall from "@/assets/commercial-moving-800.webp";
+import officeSmall from "@/assets/storage-services-800.webp";
 import { areas } from "@/areas";
 import { QUOTE_ANCHOR } from "@/components/moving-day/story";
 import QuoteForm from "@/components/QuoteForm";
@@ -13,9 +16,9 @@ import Partners from "@/components/Partners";
 import HeroVideo from "@/components/moving-day/HeroVideo";
 
 const services = [
-  { title: "Residential moving", text: "Home moves handled by experienced movers", slug: "residential-moving", image: residentialImage },
-  { title: "Commercial moving", text: "Business moves planned to keep downtime low", slug: "office-movers", image: commercialImage },
-  { title: "Office relocation", text: "Office moves with minimal disruption to your work", slug: "office-movers", image: officeImage },
+  { title: "Residential moving", text: "Home moves handled by experienced movers", slug: "residential-moving", image: residentialImage, small: residentialSmall },
+  { title: "Commercial moving", text: "Business moves planned to keep downtime low", slug: "office-movers", image: commercialImage, small: commercialSmall },
+  { title: "Office relocation", text: "Office moves with minimal disruption to your work", slug: "office-movers", image: officeImage, small: officeSmall },
 ];
 
 const steps = [
@@ -79,7 +82,15 @@ const Home = () => (
         <ul className="mu-services">
           {services.map((service) => (
             <li key={service.title} className="mu-service">
-              <img src={service.image} alt="" loading="lazy" />
+              <img
+                src={service.image}
+                srcSet={`${service.small} 800w, ${service.image} 1100w`}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                width={1100}
+                height={619}
+                alt=""
+                loading="lazy"
+              />
               <h3>{service.title}</h3>
               <p>{service.text}</p>
               <Link className="mu-link" to={`/services/${service.slug}`}>About {service.title.toLowerCase()}</Link>

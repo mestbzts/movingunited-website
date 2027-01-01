@@ -2,6 +2,7 @@
 import { areas, getArea } from "./areas";
 import { getService, services } from "./services";
 import { getPost, posts } from "./posts";
+import { postImages } from "./postImages";
 
 export const SITE_URL = "https://www.movingunited.ca";
 
@@ -10,6 +11,7 @@ export type PageMeta = {
   title: string;
   description: string;
   noindex?: boolean;
+  updated?: string; // date of the last real content change, for the sitemap
 };
 
 export const pages: PageMeta[] = [
@@ -44,8 +46,8 @@ export const pages: PageMeta[] = [
   },
   ...areas.map((area) => ({
     path: `/service-areas/${area.slug}`,
-    title: `Movers in ${area.name} | Moving United`,
-    description: `${area.summary} Request a free quote from Moving United.`,
+    title: area.metaTitle ?? `Movers in ${area.name} | Moving United`,
+    description: area.metaDescription ?? `${area.summary} Request a free quote from Moving United.`,
   })),
   {
     path: "/projects",
@@ -63,6 +65,7 @@ export const pages: PageMeta[] = [
     path: `/blog/${post.slug}`,
     title: `${post.metaTitle} | Moving United`,
     description: post.description,
+    updated: post.updated,
   })),
   {
     path: "/contact",
@@ -131,7 +134,7 @@ export const getPageSchema = (pathname: string): string => {
     ];
   } else if (post) {
     graph = [
-      { "@type": "BlogPosting", headline: post.title, description, url, datePublished: post.published, dateModified: post.updated, author: { "@id": BUSINESS_ID }, publisher: { "@id": BUSINESS_ID } },
+      { "@type": "BlogPosting", headline: post.title, description, url, image: SITE_URL + postImages[post.id], datePublished: post.published, dateModified: post.updated, author: { "@id": BUSINESS_ID }, publisher: { "@id": BUSINESS_ID } },
       breadcrumbs(["Blog", "/blog"], [post.title, path]),
     ];
   }

@@ -1,6 +1,12 @@
 import { Card } from "@/components/ui/card";
 import { Users, Award, Clock, Heart } from "lucide-react";
+import { Link } from "react-router-dom";
 import PageHero from "@/components/site/PageHero";
+import { areas } from "@/areas";
+import { HOURS } from "@/hours";
+import { GOOGLE_MAPS_URL, HOMESTARS_PROFILE_URL } from "@/reviewLinks";
+
+const link = "text-primary underline";
 
 const About = () => {
   const values = [
@@ -12,7 +18,7 @@ const About = () => {
     {
       icon: Award,
       title: "Professional Excellence",
-      description: "Our team is trained, certified, and committed to the highest standards.",
+      description: "Our team is trained and committed to the highest standards.",
     },
     {
       icon: Clock,
@@ -55,6 +61,37 @@ const About = () => {
               moving, office relocation, staging, furniture assembly, and disposal services.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Facts */}
+      <section className="pb-20 container mx-auto px-4">
+        <div className="max-w-4xl mx-auto text-lg text-muted-foreground">
+          <h2 className="text-3xl font-bold mb-6 text-foreground">Moving United at a glance</h2>
+          <ul className="list-disc pl-6 space-y-3">
+            <li>
+              Moving United is a moving company for homes and businesses in Toronto and the GTA. We serve{" "}
+              <Link to="/service-areas" className={link}>{areas.length} areas</Link>, from Mississauga to Uxbridge.
+            </li>
+            <li>
+              We do <Link to="/services/residential-moving" className={link}>house and condo moves</Link>,{" "}
+              <Link to="/services/office-movers" className={link}>office and commercial moves</Link>, furniture assembly,
+              staging, furniture disposal and handyman work.
+            </li>
+            <li>
+              Our <Link to="/projects" className={link}>recent projects</Link> include furniture setup at the Metro Toronto
+              Convention Centre, staging for a TIFF VIP lounge and 150 chairs delivered and assembled for a university
+              library.
+            </li>
+            <li>Our movers are licensed and insured.</li>
+            <li>Quotes are free, with no obligation to book.</li>
+            <li>We are open {HOURS.join("; ")}.</li>
+            <li>
+              Read our client reviews on{" "}
+              <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className={link}>Google</a> and{" "}
+              <a href={HOMESTARS_PROFILE_URL} target="_blank" rel="noopener noreferrer" className={link}>HomeStars</a>.
+            </li>
+          </ul>
         </div>
       </section>
 

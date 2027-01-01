@@ -4,13 +4,9 @@ import { ArrowLeft, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ArticleBody from "@/components/ArticleBody";
-import { formatDate, getPost } from "@/posts";
+import { formatDate, getPost, posts } from "@/posts";
 import { getService } from "@/services";
-import BigMoveImg from "@/assets/bigmove.webp";
-import Staging from "@/assets/staging.webp";
-import Move from "@/assets/move.webp";
-import relocation from "@/assets/office-relocation.webp";
-import Fragile from "@/assets/fragile.webp";
+import { postImages } from "@/postImages";
 import article0 from "@/articles/0.md?raw";
 import article1 from "@/articles/1.md?raw";
 import article2 from "@/articles/2.md?raw";
@@ -19,7 +15,6 @@ import article4 from "@/articles/4.md?raw";
 
 // by post id
 const articles = [article0, article1, article2, article3, article4];
-const images = [BigMoveImg, Staging, relocation, Fragile, Move];
 
 const BlogDetail = () => {
 	const { id } = useParams();
@@ -71,7 +66,7 @@ const BlogDetail = () => {
 
 			<article className="container mx-auto px-4 py-12 max-w-4xl">
 				<img
-					src={images[post.id]}
+					src={postImages[post.id]}
 					alt={post.title}
 					className="w-full h-[400px] object-cover rounded-lg mb-8 shadow-lg"
 				/>
@@ -94,6 +89,15 @@ const BlogDetail = () => {
 						</p>
 					)}
 				</div>
+
+				<h2 className="text-2xl font-bold mt-12 mb-4">More moving guides</h2>
+				<ul className="list-disc pl-6 space-y-2">
+					{posts.filter((p) => p.id !== post.id).map((p) => (
+						<li key={p.id}>
+							<Link to={`/blog/${p.slug}`} className="text-primary underline">{p.title}</Link>
+						</li>
+					))}
+				</ul>
 
 				<div className="mt-8 text-center">
 					<Button variant="outline" asChild>

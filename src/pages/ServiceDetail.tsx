@@ -6,6 +6,7 @@ import PageHero from "@/components/site/PageHero";
 import NotFound from "./NotFound";
 import { areas } from "@/areas";
 import { getService, services } from "@/services";
+import { posts } from "@/posts";
 
 const h2 = "text-3xl font-bold mt-12 mb-6";
 
@@ -18,6 +19,8 @@ const ServiceDetail = () => {
   }, [slug]);
 
   if (!service) return <NotFound />;
+
+  const guides = posts.filter((post) => post.service === service.slug);
 
   return (
     <div className="min-h-screen">
@@ -83,6 +86,19 @@ const ServiceDetail = () => {
             </div>
           ))}
         </div>
+
+        {guides.length > 0 && (
+          <>
+            <h2 className={h2}>Helpful guides</h2>
+            <ul className="list-disc pl-6 space-y-2">
+              {guides.map((post) => (
+                <li key={post.id}>
+                  <Link to={`/blog/${post.slug}`} className="text-primary underline">{post.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <h2 className={h2}>Where we work</h2>
         <ul className="flex flex-wrap gap-x-4 gap-y-2">
