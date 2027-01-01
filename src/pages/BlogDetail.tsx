@@ -12,9 +12,10 @@ import article1 from "@/articles/1.md?raw";
 import article2 from "@/articles/2.md?raw";
 import article3 from "@/articles/3.md?raw";
 import article4 from "@/articles/4.md?raw";
+import article5 from "@/articles/5.md?raw";
 
 // by post id
-const articles = [article0, article1, article2, article3, article4];
+const articles = [article0, article1, article2, article3, article4, article5];
 
 const BlogDetail = () => {
 	const { id } = useParams();

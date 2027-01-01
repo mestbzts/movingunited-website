@@ -44,8 +44,9 @@ export const services: Service[] = [
     faqs: [
       { q: "Do you move condos and apartments?", a: "Yes. Ask your property manager for the elevator booking rules and any insurance paperwork the building needs, and send us those details with your quote request." },
       { q: "Can you take furniture apart and put it back together?", a: "Yes. Disassembly and reassembly are part of what we do on moving day. Let us know which pieces need it so we can allow the time." },
+      { q: "Are you insured?", a: "Yes. We carry $2 million in liability insurance and $15,000 in coverage for your belongings in transit. If your building needs a certificate, ask us when you request your quote." },
       { q: "When should I book?", a: "Summer and month-end are the busiest times to move in Toronto. We suggest booking at least four weeks ahead if you have a fixed date." },
-      { q: "Is the quote free?", a: "Yes. Quotes are free and there is no obligation to book." },
+      { q: "Is the quote free?", a: "Yes. Quotes are free and there is no obligation to book. Our guide to moving costs, linked below, explains what affects the price." },
     ],
   },
   {
@@ -81,6 +82,7 @@ export const services: Service[] = [
     faqs: [
       { q: "Can you move our office on a weekend or in the evening?", a: "Yes. After-hours and weekend moves are available. Tell us your opening hours when you request a quote." },
       { q: "Do you move computers and IT equipment?", a: "Yes, we relocate IT equipment. Back up your data and list the equipment in advance so it can be labelled and packed properly." },
+      { q: "Are you insured?", a: "Yes. We carry $2 million in liability insurance and $15,000 in coverage for goods in transit. If your building needs a certificate, ask us when you request your quote." },
       { q: "Do you only move offices?", a: "No. We also move clinics and stores, and deliver and set up furniture for venues and institutions." },
     ],
   },

@@ -9,10 +9,11 @@ import Staging from "@/assets/staging.webp";
 import Move from "@/assets/move.webp";
 import Fragile from "@/assets/fragile.webp";
 import Office from "@/assets/office.webp";
+import Cost from "@/assets/residential-moving.webp";
 import { postPath, posts } from "@/posts";
 import PageHero from "@/components/site/PageHero";
 
-const images = [BigMoveImg, Staging, Office, Fragile, Move]; // by post id
+const images = [BigMoveImg, Staging, Office, Fragile, Move, Cost]; // by post id
 const blogs = posts.map((p) => ({ ...p, summary: p.description, images: [images[p.id]] }));
 
 const categories = ["All", ...Array.from(new Set(blogs.map((b) => b.category)))];
@@ -34,7 +35,7 @@ const Blog = () => {
       </PageHero>
 
 			{/* Category Bar */}
-			<div className="flex justify-center gap-4 px-4 py-6 bg-gray-100 sticky top-0 z-10">
+			<div className="flex flex-wrap justify-center gap-2 sm:gap-4 px-4 py-4 sm:py-6 bg-gray-100 sm:sticky top-0 z-10">
 				{categories.map((cat) => (
 					<button
 						key={cat}
