@@ -164,6 +164,8 @@ export const areas: Area[] = [
       { title: "Consider staging", text: "If you are selling first, ask about staging help before your listing goes live." },
     ],
     nearby: ["woodbridge", "vaughan", "orangeville"],
+    metaTitle: "Kleinburg Movers: House Moves & Packing | Moving United",
+    metaDescription: "House and piano movers in Kleinburg, Ontario. Packing, furniture assembly and staging too. Free, no-obligation quote: (437) 505-8275.",
   },
   {
     slug: "richmond-hill",
@@ -299,6 +301,8 @@ export const areas: Area[] = [
       { title: "Allow travel time", text: "For moves to or from the city, an earlier start leaves more room for unloading." },
     ],
     nearby: ["stouffville", "newmarket", "markham"],
+    metaTitle: "Uxbridge Movers: Town & Rural Moves | Moving United",
+    metaDescription: "House, business and piano movers in Uxbridge, Ontario, in town and on rural properties. Free, no-obligation quote: (437) 505-8275.",
   },
   {
     slug: "orangeville",
