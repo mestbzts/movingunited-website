@@ -19,7 +19,7 @@ export const pages: PageMeta[] = [
     path: "/",
     title: "Movers in Toronto & the GTA | Moving United",
     description:
-      "Movers for homes and businesses in Toronto, York Region, Mississauga and nearby. Staging, furniture assembly and disposal. Get a free quote.",
+      "Home, office and piano movers in Toronto, York Region and the GTA. Packing, furniture assembly and disposal. Insured. Get a free quote.",
   },
   {
     path: "/about",
@@ -29,9 +29,9 @@ export const pages: PageMeta[] = [
   },
   {
     path: "/services",
-    title: "Moving, Staging & Assembly Services | Moving United",
+    title: "Moving Services in Toronto & the GTA | Moving United",
     description:
-      "Residential moving, commercial moving, office relocation, staging, furniture assembly, disposal and handyman work in Toronto and the GTA.",
+      "Home, office and piano moving in Toronto and the GTA, plus staging, furniture assembly, furniture removal and handyman work. Free quotes.",
   },
   ...services.map((service) => ({
     path: `/services/${service.slug}`,

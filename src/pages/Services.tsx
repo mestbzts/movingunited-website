@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { Package, Building2, Warehouse, Box, Truck, Shield, Hammer } from "lucide-react";
+import { Package, Building2, Warehouse, Box, Truck, Shield, Hammer, Piano } from "lucide-react";
 import residentialImage from "@/assets/residential-moving.webp";
 import commercialImage from "@/assets/commercial-moving.webp";
 import storageImage from "@/assets/storage-services.webp";
@@ -48,6 +48,12 @@ const Services = () => {
   ];
 
   const additionalServices = [
+    {
+      slug: "piano-movers",
+      icon: Piano,
+      title: "Piano Moving",
+      description: "Upright, spinet, console and digital pianos moved on their own or as part of your move.",
+    },
     {
       slug: "staging",
       icon: Box,
@@ -126,7 +132,7 @@ const Services = () => {
       <section className="py-20 bg-muted">
         <div className="container mx-auto px-4">
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-12 text-center">Additional <span className="accent">Services</span></h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-8">
             {additionalServices.map((service, index) => (
               <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
                 <service.icon className="h-12 w-12 text-primary mb-4" />

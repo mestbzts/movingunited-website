@@ -58,7 +58,7 @@ const HeroVideo = () => {
       </svg>
       <div className="mu-grid">
         <div className="mu-copy">
-          <h1>Moving homes and offices across Toronto and York Region</h1>
+          <h1>Home and office movers in Toronto and York Region</h1>
           <p className="mu-lede">
             Packing, moving and reassembly by licensed, insured movers, with a free, no‑obligation estimate
           </p>

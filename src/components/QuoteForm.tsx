@@ -155,6 +155,7 @@ const QuoteForm = ({ plain = false }: { plain?: boolean }) => {
           <option value="Residential Moving">Residential Moving</option>
           <option value="Commercial Moving">Commercial Moving</option>
           <option value="Office Relocation">Office Relocation</option>
+          <option value="Piano Moving">Piano Moving</option>
           <option value="Staging">Staging</option>
           <option value="Furniture Assembly">Furniture Assembly</option>
           <option value="Handyman Work">Handyman Work</option>

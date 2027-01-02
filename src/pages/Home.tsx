@@ -76,7 +76,8 @@ const Home = () => (
         <div className="mu-head">
           <h2>Our services</h2>
           <p className="mu-sub">
-            Homes, businesses and offices, plus staging, furniture assembly, handyman work and disposal
+            Homes, businesses and offices, plus <Link to="/services/piano-movers" className="underline">piano moving</Link>,
+            staging, furniture assembly, handyman work and disposal
           </p>
         </div>
         <ul className="mu-services">

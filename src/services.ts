@@ -44,6 +44,7 @@ export const services: Service[] = [
     faqs: [
       { q: "Do you move condos and apartments?", a: "Yes. Ask your property manager for the elevator booking rules and any insurance paperwork the building needs, and send us those details with your quote request." },
       { q: "Can you take furniture apart and put it back together?", a: "Yes. Disassembly and reassembly are part of what we do on moving day. Let us know which pieces need it so we can allow the time." },
+      { q: "Do you move pianos?", a: "Yes. We move upright, spinet, console and digital pianos, on their own or as part of your move. Tell us about any stairs when you ask for a quote." },
       { q: "Are you insured?", a: "Yes. We carry $2 million in liability insurance and $15,000 in coverage for your belongings in transit. If your building needs a certificate, ask us when you request your quote." },
       { q: "When should I book?", a: "Summer and month-end are the busiest times to move in Toronto. We suggest booking at least four weeks ahead if you have a fixed date." },
       { q: "Is the quote free?", a: "Yes. Quotes are free and there is no obligation to book. Our guide to moving costs, linked below, explains what affects the price." },
@@ -56,7 +57,7 @@ export const services: Service[] = [
     headingAccent: "Toronto",
     metaTitle: "Office & Commercial Movers in Toronto | Moving United",
     metaDescription:
-      "Office and commercial movers in Toronto and the GTA. After-hours and weekend moves, furniture, equipment and setup. Request a free quote.",
+      "Office movers in Toronto and the GTA for office relocations and commercial moves. After-hours and weekend moves, equipment and setup. Free quotes.",
     summary: "Office relocations, clinic moves, venue setups and commercial deliveries, planned around your working hours.",
     intro: [
       "For a business, the real cost of a move is the time you are closed. We plan the order of work with you first, then move after hours or on a weekend where that keeps your team working.",
@@ -84,6 +85,42 @@ export const services: Service[] = [
       { q: "Do you move computers and IT equipment?", a: "Yes, we relocate IT equipment. Back up your data and list the equipment in advance so it can be labelled and packed properly." },
       { q: "Are you insured?", a: "Yes. We carry $2 million in liability insurance and $15,000 in coverage for goods in transit. If your building needs a certificate, ask us when you request your quote." },
       { q: "Do you only move offices?", a: "No. We also move clinics and stores, and deliver and set up furniture for venues and institutions." },
+    ],
+  },
+  {
+    slug: "piano-movers",
+    name: "Piano moving",
+    heading: "Piano movers in",
+    headingAccent: "Toronto and the GTA",
+    metaTitle: "Piano Movers in Toronto & the GTA | Moving United",
+    metaDescription:
+      "Upright, spinet, console and digital piano movers in Toronto, York Region and the GTA. Insured crew. Free quote: (437) 505-8275.",
+    summary: "Upright, spinet, console and digital pianos moved across Toronto, York Region and the GTA.",
+    intro: [
+      "We can move your piano on its own or as part of a full home move. Every piano move starts with the same questions: how heavy it is, and how it gets from the room to the truck.",
+      "Send us photos and measurements before moving day and we will tell you whether it can be done safely. If it can't, we will say so before you book.",
+    ],
+    includes: [
+      { title: "Upright pianos", text: "The tallest and usually the heaviest of the four. Tell us the height and the make if you know them." },
+      { title: "Console pianos", text: "A mid-height piano found in many homes." },
+      { title: "Spinet pianos", text: "The shortest acoustic upright style, but still heavy for its size." },
+      { title: "Digital pianos", text: "Lighter than an acoustic piano, and the stand can often be taken apart for the move." },
+    ],
+    prepare: [
+      "The type of piano, and the make and model if you know them",
+      "Its height, width and depth",
+      "Photos of the piano, the stairs and the doorways at both addresses",
+      "The number of steps, any turns and the narrowest width",
+      "Elevator size and booking rules for a condo or apartment",
+      "Both addresses and your preferred date",
+    ],
+    faqs: [
+      { q: "Can you move a piano on stairs?", a: "Often, yes. It depends on how heavy the piano is and how narrow the staircase is. Tight turns, low ceilings and small landings matter too, so send us photos and measurements with your quote request." },
+      { q: "How much does it cost to move a piano?", a: "It depends on the type of piano, the stairs, the distance and the access at both addresses. Quotes are free, with no obligation to book." },
+      { q: "Can you move only a piano?", a: "Yes. You do not need to book a full move." },
+      { q: "Do you move grand pianos?", a: "No. We move upright, spinet, console and digital pianos, but not grand or baby grand pianos." },
+      { q: "Are you insured?", a: "Yes. We carry $2 million in liability insurance and $15,000 in coverage for belongings in transit. Ask how that applies to your piano when you request a quote." },
+      { q: "How do I get my piano ready?", a: "Clear the path to the door, take music, lamps and ornaments off the top, and close the lid over the keys. Moving can affect tuning, so many owners let an acoustic piano settle for a few weeks before having it tuned. We do not tune pianos." },
     ],
   },
   {
@@ -155,11 +192,11 @@ export const services: Service[] = [
   {
     slug: "furniture-disposal",
     name: "Furniture disposal",
-    heading: "Furniture disposal in",
+    heading: "Furniture removal and disposal in",
     headingAccent: "Toronto",
-    metaTitle: "Furniture Disposal & Donation in Toronto | Moving United",
+    metaTitle: "Furniture Removal & Disposal Toronto | Moving United",
     metaDescription:
-      "Furniture disposal and donation help in Toronto and the GTA. Clear out items you no longer need during your move. Request a free quote.",
+      "Furniture removal in Toronto and the GTA during your move: couches, sofas, beds and more, with disposal or donation help. Get a free quote.",
     summary: "Responsible disposal and donation help for the things you are not taking with you.",
     intro: [
       "Moving fewer things makes a move quicker. If a sofa, mattress or old desk is not coming to the new place, we can take it away as part of your move, so it is not left for you to deal with after the truck has gone.",
@@ -178,6 +215,7 @@ export const services: Service[] = [
     ],
     faqs: [
       { q: "Can you take things away on moving day?", a: "Yes. List the items in your quote request so we can plan space on the truck." },
+      { q: "Can you take away a couch or sofa?", a: "Yes. Couch and sofa disposal can be part of your move. Send us a photo and the size, and mention any stairs or elevators." },
       { q: "What should I decide before you arrive?", a: "Sort items into keep, donate and discard, and label them. It prevents mix-ups and saves time on the day." },
     ],
   },

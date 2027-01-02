@@ -26,6 +26,8 @@ export const areas: Area[] = [
     ],
     nearby: ["north-york", "scarborough", "mississauga", "vaughan"],
     recentWork: ["TIFF VIP Lounge staging (September 2025)", "Metro Toronto Convention Centre delivery and setup (April 2025)", "Physiotherapy centre relocation (December 2024)"],
+    metaTitle: "Downtown Toronto Movers: Condos & Offices | Moving United",
+    metaDescription: "Movers for condos, houses, offices and pianos in downtown Toronto and across the city. Free, no-obligation quote: (437) 505-8275.",
   },
   {
     slug: "north-york",
@@ -39,6 +41,18 @@ export const areas: Area[] = [
     ],
     nearby: ["toronto", "scarborough", "vaughan", "markham"],
     recentWork: ["Luxury home move (September 2025)"],
+    metaTitle: "North York Movers: Condo & Office Moves | Moving United",
+    metaDescription: "Condo, house, office and piano movers in North York. Packing and furniture assembly too. Free, no-obligation quote: (437) 505-8275.",
+    sections: [
+      {
+        title: "Office moves in North York",
+        text: [
+          "Moving an office in a North York tower usually means two sets of building rules. Send us the loading dock hours, freight elevator bookings and any insurance requirements for both addresses, and we will plan the order of work around them.",
+          "Evening and weekend moves are available if you need to stay open during the day.",
+        ],
+        service: "office-movers",
+      },
+    ],
   },
   {
     slug: "scarborough",
@@ -51,6 +65,8 @@ export const areas: Area[] = [
       { title: "Reserve building access", text: "In apartment buildings, confirm the elevator and loading area with management before choosing a start time." },
     ],
     nearby: ["toronto", "north-york", "markham"],
+    metaTitle: "Scarborough Movers: Home & Apartment Moves | Moving United",
+    metaDescription: "Apartment, townhouse, house and piano movers in Scarborough. Packing, assembly and disposal too. Free, no-obligation quote: (437) 505-8275.",
   },
   {
     slug: "mississauga",
@@ -64,7 +80,7 @@ export const areas: Area[] = [
     ],
     nearby: ["toronto", "woodbridge", "orangeville"],
     metaTitle: "Mississauga Movers: Home & Office Moves | Moving United",
-    metaDescription: "House, condo and office movers in Mississauga. After-hours office moves, furniture assembly and disposal. Free, no-obligation quote: (437) 505-8275.",
+    metaDescription: "House, condo, office and piano movers in Mississauga. After-hours office moves and furniture assembly. Free, no-obligation quote: (437) 505-8275.",
     sections: [
       {
         title: "Office and commercial moves in Mississauga",
@@ -95,7 +111,7 @@ export const areas: Area[] = [
     ],
     nearby: ["woodbridge", "kleinburg", "richmond-hill", "north-york"],
     metaTitle: "Vaughan Movers: Home & Office Moves | Moving United",
-    metaDescription: "House, condo and office movers in Vaughan. After-hours office moves, furniture assembly and disposal. Free, no-obligation quote: (437) 505-8275.",
+    metaDescription: "House, condo, office and piano movers in Vaughan. After-hours office moves and furniture assembly. Free, no-obligation quote: (437) 505-8275.",
     sections: [
       {
         title: "Office and commercial moves in Vaughan",
@@ -125,6 +141,17 @@ export const areas: Area[] = [
       { title: "Plan driveway space", text: "Keep the driveway clear and tell neighbours if the truck may need room on the street." },
     ],
     nearby: ["vaughan", "kleinburg", "mississauga"],
+    metaTitle: "Woodbridge Movers: Home & Office Moves | Moving United",
+    metaDescription: "House, townhouse, office and piano movers in Woodbridge, Ontario. Furniture assembly too. Free, no-obligation quote: (437) 505-8275.",
+    sections: [
+      {
+        title: "Office and commercial moves in Woodbridge",
+        text: [
+          "If your business is in a commercial unit, tell us about loading doors, parking for the truck and anything heavy, such as shelving or equipment. We move and reassemble office furniture, and can work after hours so you lose less of the working day.",
+        ],
+        service: "office-movers",
+      },
+    ],
   },
   {
     slug: "kleinburg",
@@ -158,6 +185,8 @@ export const areas: Area[] = [
         service: "office-movers",
       },
     ],
+    metaTitle: "Richmond Hill Movers: Home & Office Moves | Moving United",
+    metaDescription: "House, condo, office and piano movers in Richmond Hill. Packing and furniture assembly too. Free, no-obligation quote: (437) 505-8275.",
   },
   {
     slug: "markham",
@@ -171,7 +200,7 @@ export const areas: Area[] = [
     ],
     nearby: ["richmond-hill", "stouffville", "scarborough", "north-york"],
     metaTitle: "Markham Movers: Home & Office Moves | Moving United",
-    metaDescription: "House, condo and office movers in Markham. After-hours office moves, furniture assembly and disposal. Free, no-obligation quote: (437) 505-8275.",
+    metaDescription: "House, condo, office and piano movers in Markham. After-hours office moves and furniture assembly. Free, no-obligation quote: (437) 505-8275.",
     sections: [
       {
         title: "Office and commercial moves in Markham",
@@ -202,6 +231,17 @@ export const areas: Area[] = [
     ],
     nearby: ["markham", "uxbridge", "aurora", "richmond-hill"],
     review: "Garth Fairman, Stouffville",
+    metaTitle: "Stouffville Movers: Home & Office Moves | Moving United",
+    metaDescription: "House, office and piano movers in Stouffville, Ontario. Packing, furniture assembly and disposal. Free, no-obligation quote: (437) 505-8275.",
+    sections: [
+      {
+        title: "Office and business moves in Stouffville",
+        text: [
+          "We move offices, clinics and stores in Stouffville, whether you are changing units in town or relocating to Markham or Toronto. Give us your opening hours and a list of furniture and equipment, and ask about an evening or weekend move.",
+        ],
+        service: "office-movers",
+      },
+    ],
   },
   {
     slug: "aurora",
@@ -215,7 +255,7 @@ export const areas: Area[] = [
     ],
     nearby: ["newmarket", "richmond-hill", "stouffville"],
     metaTitle: "Aurora Movers: Home & Office Moves | Moving United",
-    metaDescription: "House, condo and office movers in Aurora. After-hours office moves, furniture assembly and disposal. Free, no-obligation quote: (437) 505-8275.",
+    metaDescription: "House, condo, office and piano movers in Aurora. After-hours office moves and furniture assembly. Free, no-obligation quote: (437) 505-8275.",
     sections: [
       {
         title: "House and apartment moves in Aurora",
@@ -245,6 +285,8 @@ export const areas: Area[] = [
       { title: "Confirm parking", text: "Apartment and downtown addresses may need a reserved loading spot." },
     ],
     nearby: ["aurora", "uxbridge", "stouffville"],
+    metaTitle: "Newmarket Movers: Home & Apartment Moves | Moving United",
+    metaDescription: "House, apartment, business and piano movers in Newmarket, Ontario. Packing and assembly too. Free, no-obligation quote: (437) 505-8275.",
   },
   {
     slug: "uxbridge",
@@ -269,6 +311,8 @@ export const areas: Area[] = [
       { title: "Pack for the journey", text: "Cushion fragile items well and seal boxes fully before a longer trip." },
     ],
     nearby: ["kleinburg", "woodbridge", "mississauga"],
+    metaTitle: "Orangeville Movers: Local & Toronto Moves | Moving United",
+    metaDescription: "Orangeville movers for houses, businesses and pianos, in town or to and from the Toronto area. Free, no-obligation quote: (437) 505-8275.",
   },
 ];
 
