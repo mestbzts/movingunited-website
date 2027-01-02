@@ -60,7 +60,7 @@ const HeroVideo = () => {
         <div className="mu-copy">
           <h1>Home and office movers in Toronto and York Region</h1>
           <p className="mu-lede">
-            Packing, moving and reassembly by licensed, insured movers, with a free, no‑obligation estimate
+            Packing, moving and reassembly by insured movers, with a free, no‑obligation estimate
           </p>
           <div className="mu-actions">
             <a className="mu-btn mu-btn-primary" href={`#${QUOTE_ANCHOR}`}>Get a free quote</a>

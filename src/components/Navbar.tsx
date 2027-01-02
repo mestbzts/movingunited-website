@@ -63,6 +63,14 @@ const Navbar = () => {
               <Phone className="h-4 w-4" strokeWidth={1.5} />
               (437) 505-8275
             </a>
+            {/* the full number above is hidden on phones, so they get this button */}
+            <a
+              href="tel:4375058275"
+              aria-label="Call (437) 505-8275"
+              className="sm:hidden grid h-11 w-11 place-items-center rounded-full border border-foreground/15"
+            >
+              <Phone className="h-5 w-5" strokeWidth={1.5} aria-hidden />
+            </a>
             {/* the home page has the quote form on it; other pages link to Contact */}
             {isActive("/") ? (
               <a href={`#${QUOTE_ANCHOR}`} className="mu-btn mu-btn-primary">Get a free quote</a>

@@ -29,12 +29,12 @@ const steps = [
   { title: "Unload at destination", text: "We place everything where you need it" },
 ];
 
-const quotePoints = ["Free estimates", "Licensed and insured movers", "Packing, wrapping and assembly"];
+const quotePoints = ["Free estimates", "Insured movers", "Packing, wrapping and assembly"];
 
 const reasons = [
-  "Licensed and insured movers",
+  "Insured movers",
   "Open Monday to Saturday",
-  "Competitive pricing",
+  "$2 million liability insurance",
   "Free estimates",
   "Furniture disassembly and reassembly",
   "Insured moves",

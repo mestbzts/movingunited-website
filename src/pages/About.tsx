@@ -45,6 +45,10 @@ const About = () => {
           <h2 className="text-4xl md:text-6xl font-extrabold leading-[0.95] mb-6 text-center">Our <span className="accent">Story</span></h2>
           <div className="space-y-6 text-lg text-muted-foreground">
             <p>
+              Moving United started in 2024 and is run by Martin Greystone. If you read our reviews, you will see Martin
+              and the crew mentioned by name.
+            </p>
+            <p>
               Moving United began with a simple but powerful mission: Your Move. Our Mission. 
               We understand that every move represents a new chapter in life, and we're honored 
               to be part of that journey.
@@ -83,7 +87,7 @@ const About = () => {
               Convention Centre, staging for a TIFF VIP lounge and 150 chairs delivered and assembled for a university
               library.
             </li>
-            <li>Our movers are licensed and insured. We carry $2 million in liability insurance and $15,000 in coverage for your belongings in transit.</li>
+            <li>Our movers are insured. We carry $2 million in liability insurance and $15,000 in coverage for your belongings in transit.</li>
             <li>Quotes are free, with no obligation to book.</li>
             <li>We are open {HOURS.join("; ")}.</li>
             <li>

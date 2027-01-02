@@ -100,6 +100,12 @@ export const getPageMeta = (pathname: string): PageMeta => {
 
 const BUSINESS_ID = `${SITE_URL}/#business`; // defined in index.html
 
+const city = (name: string) => ({
+  "@type": "City",
+  name,
+  containedInPlace: { "@type": "AdministrativeArea", name: "Ontario" },
+});
+
 const breadcrumbs = (...trail: [string, string][]) => ({
   "@type": "BreadcrumbList",
   itemListElement: [["Home", "/"], ...trail].map(([name, path], i) => ({
@@ -124,12 +130,12 @@ export const getPageSchema = (pathname: string): string => {
 
   if (service) {
     graph = [
-      { "@type": "Service", name: service.name, description, url, provider: { "@id": BUSINESS_ID }, areaServed: areas.map((a) => a.name) },
+      { "@type": "Service", name: service.name, description, url, provider: { "@id": BUSINESS_ID }, areaServed: areas.map((a) => city(a.name)) },
       breadcrumbs(["Services", "/services"], [service.name, path]),
     ];
   } else if (area) {
     graph = [
-      { "@type": "Service", name: `Movers in ${area.name}`, serviceType: "Moving", description, url, provider: { "@id": BUSINESS_ID }, areaServed: area.name },
+      { "@type": "Service", name: `Movers in ${area.name}`, serviceType: "Moving", description, url, provider: { "@id": BUSINESS_ID }, areaServed: city(area.name) },
       breadcrumbs(["Service areas", "/service-areas"], [area.name, path]),
     ];
   } else if (post) {

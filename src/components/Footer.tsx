@@ -32,7 +32,7 @@ const Footer = () => (
         <div className="mu-cols">
           <div>
             <img src={logoDark} alt="Moving United" width={800} height={229} loading="lazy" />
-            <p>Home and office moves across Toronto and York Region, by licensed, insured movers</p>
+            <p>Home and office moves across Toronto and York Region, by insured movers</p>
             <div className="mu-social">
               <a href="https://www.facebook.com/profile.php?id=61580116989375" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <Facebook size={20} strokeWidth={1.5} aria-hidden />
